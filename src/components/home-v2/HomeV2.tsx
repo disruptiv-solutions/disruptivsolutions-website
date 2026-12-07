@@ -7,6 +7,7 @@ import { trackButtonClick, trackDisruptivVisit, trackFormSubmission } from "@/li
 import { IAN_COMMUNITY_URL } from "@/lib/ian-community";
 import styles from "./HomeV2.module.css";
 import { LAUNCH_AND_LEARN } from "@/lib/launch-and-learn";
+import { SESSION_BOOK_URL } from "@/lib/talks";
 
 const CALENDAR_URL = "https://calendar.app.google/J6uMiKkf3AM4zS9MA";
 const DISRUPTIV_URL = "https://www.disruptiv.solutions";
@@ -104,7 +105,7 @@ export default function HomeV2() {
 
     <section id="speaking" className={styles.routes} aria-labelledby="routes-title">
       <div className={styles.container}>
-        <header className={styles.routeHeading}><h2 id="routes-title">What brings you here?</h2><span>Three ways to work with Ian</span></header>
+        <header className={styles.routeHeading}><h2 id="routes-title">What brings you here?</h2><span>Four ways to work with Ian</span></header>
         <div className={styles.routeSheet}>
           <article id="talks" className={styles.routeRow}>
             <span className={styles.routeNumber}>01 / SPEAKING</span><div><h3>A room ready for something real.</h3><p>Keynotes, workshops, and live builds that make AI feel useful, possible, and worth trying.</p></div><Link className={styles.routeLink} href="/speaking">Bring Ian to your event <Arrow /></Link>
@@ -112,8 +113,11 @@ export default function HomeV2() {
           <article id="launchlearn" className={styles.routeRow}>
             <span className={styles.routeNumber}>02 / LEARNING</span><div><h3>Try it. Ask questions. Build.</h3><p>Start with a free lesson, bring a question to the weekly call, and keep building in the community.</p></div><Link className={styles.routeLink} href="/learn">Find your starting point <Arrow /></Link>
           </article>
+          <article id="work-with-me" className={styles.routeRow}>
+            <span className={styles.routeNumber}>03 / WORK WITH ME</span><div><h3>Work with me</h3><p>Want AI working in your business, not just talked about? In 90 minutes we set up one task that runs on its own, in your account. $297, guaranteed.</p></div><a className={styles.routeLink} href={SESSION_BOOK_URL} onClick={() => trackDisruptivVisit(SESSION_BOOK_URL, "home_v2_work_with_me")}>Book a session <Arrow /></a>
+          </article>
           <article id="disruptiv" className={styles.routeRow}>
-            <span className={styles.routeNumber}>03 / BUILDING</span><div><h3>Need it built?</h3><p>That’s what we do at Disruptiv Solutions. Websites, apps, AI workflows, video, and campaigns, built around your business.</p></div><Link className={styles.routeLink} href="/build" onClick={() => trackButtonClick("build_with_ian", "home_v2_routes")}>Build with Disruptiv <Arrow /></Link>
+            <span className={styles.routeNumber}>04 / BUILDING</span><div><h3>Need it built?</h3><p>That’s what we do at Disruptiv Solutions. Websites, apps, AI workflows, video, and campaigns, built around your business.</p></div><Link className={styles.routeLink} href="/build" onClick={() => trackButtonClick("build_with_ian", "home_v2_routes")}>Build with Disruptiv <Arrow /></Link>
           </article>
         </div>
         <p className={styles.routeFoot}>This is where I teach and share. Disruptiv is where we put it to work in your business.</p>
