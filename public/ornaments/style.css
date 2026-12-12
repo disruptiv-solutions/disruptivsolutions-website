@@ -223,7 +223,7 @@ html:has(.viewing){overflow:hidden}
 .viewing #closeView{top:max(14px,env(safe-area-inset-top));left:16px;padding:0}
 .viewing .controls .primary{margin-inline:auto}
 .viewing .controls button.link,.viewing #browse{padding-inline:12px;margin:0}
-.viewing #browse{display:block;margin:auto}
+.viewing #browse{display:block;margin:16px auto 0}
 .viewing.returning{pointer-events:none}
 body:has(.viewing) #status{z-index:11}
 @media(prefers-reduced-motion:no-preference){
