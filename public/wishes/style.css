@@ -218,3 +218,7 @@ h1{font-size:min(10vw,11svh);margin:6svh 0 2.5svh}
 #note.typing .eyebrow{display:none}
 #note.typing #paper{width:min(100%,max(210px,calc(var(--visible) - 162px)))}
 #note.typing #send{margin-top:4px}
+@media(max-width:749px){
+ #wish-total{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
+ #wish-total[hidden]{display:none}
+}

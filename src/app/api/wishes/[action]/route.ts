@@ -23,7 +23,7 @@ async function serve(request:Request, context:Context) {
 async function handle(request: Request, { params }: Context) {
   const { action } = await params;
   const post = request.method === 'POST';
-  if (!(post ? ['gallery', 'open', 'new'] : ['feed', 'wish']).includes(action)) {
+  if (!(post ? ['gallery', 'open', 'new'] : ['feed', 'wish', 'total']).includes(action)) {
     return Response.json({ error: 'Unknown action.' }, { status: 404 });
   }
   const src = new URL(request.url);

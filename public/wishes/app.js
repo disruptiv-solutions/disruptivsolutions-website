@@ -109,16 +109,30 @@ function draw(){
  const revisiting=items.length&&items.slice(offset,offset+4).every(w=>seen.has(w.id))
  $('hint').textContent=!items.length?'No wishes yet':revisiting?'Wishes you’ve opened':'Tap to open · Swipe for more'
 }
-let wishTotal
+let countRequest=0
 function showTotal(total){
  if(!Number.isSafeInteger(total)||total<0)return
- wishTotal=total
- $('wish-total').textContent=total.toLocaleString()+(total===1?' wish afloat':' wishes afloat')
+ const goal=document.createElement('span')
+ goal.textContent=total.toLocaleString('en-US')+' of 1,000'
+ $('wish-total').replaceChildren(goal,' wishes afloat')
  $('wish-total').hidden=false
 }
+async function refreshTotal(){
+ if(document.hidden)return
+ const request=++countRequest
+ try{
+  const {total}=await api('total')
+  if(request===countRequest)showTotal(total)
+ }catch{/* Keep the last confirmed total until the next refresh. */}
+}
+setInterval(refreshTotal,30000)
+document.addEventListener('visibilitychange',refreshTotal)
+window.addEventListener('pageshow',event=>{if(event.persisted)refreshTotal()})
+window.addEventListener('online',refreshTotal)
 async function more(refresh=false){
+ const request=refresh||!cursor?++countRequest:null
  const r=await api('feed'+(!refresh&&cursor?'?before='+cursor:''))
- showTotal(r.total)
+ if(request===countRequest)showTotal(r.total)
  cursor=r.next
  const ids=new Set(items.map(w=>w.id))
  const fresh=r.items.filter(w=>!blocked.includes(w.id)&&!ids.has(w.id))
@@ -335,7 +349,7 @@ $('send').onclick=async()=>{
  busy=true;words.blur();words.readOnly=true;$('send').disabled=true;$('return').disabled=true;$('send').textContent='Checking…'
  try{
   current=await api('new',{color,body:words.value})
-  showTotal(wishTotal+1)
+  refreshTotal()
   measure('wish_sent');items.unshift(current);offset=0;draw();words.value=''
   const box=paperBox();page('home');await animate(findCrane(),false,box)
   if(motion())$('wish-total').animate([{transform:'translateY(4px)',opacity:.35},{transform:'none',opacity:.8}],{duration:550,easing:'ease-out'})

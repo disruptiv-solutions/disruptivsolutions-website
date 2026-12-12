@@ -11,6 +11,17 @@ export async function wishes(root:DocumentReference, action:string, url:URL, raw
   const rows=root.collection('wishes');
   const db=root.firestore;
   const id=url.searchParams.get('id');
+  // Read both queries at one snapshot. Legacy visible records may lack a
+  // hidden flag. A hidden starter has already been excluded from the count.
+  const publicTotal=()=>db.runTransaction(async tx=>{
+    const count=await tx.get(rows.where('owner','!=','editor').count());
+    const flagged=await tx.get(rows.where('hidden','!=',0).select('owner','hidden'));
+    return count.data().count-flagged.docs.filter(doc=>{
+      const w=doc.data();
+      return w.hidden && w.owner!==undefined && w.owner!=='editor';
+    }).length;
+  },{readOnly:true});
+  if(action==='total')return json({total:await publicTotal()});
   if(action==='feed'){
     const cursor=Number(url.searchParams.get('before'))||Number.MAX_SAFE_INTEGER;
     const items=[];
@@ -24,11 +35,7 @@ export async function wishes(root:DocumentReference, action:string, url:URL, raw
       }
       if(snap.size<25)break;
     }
-    // Count all visitor submissions, independent of pagination and the starter cranes.
-    const total = url.searchParams.has('before') ? undefined :
-      await rows.where('owner','!=','editor').count().get()
-        .then(snapshot=>snapshot.data().count)
-        .catch(()=>undefined);
+    const total=url.searchParams.has('before')?undefined:await publicTotal().catch(()=>undefined);
     return json({items:items.slice(0,24),next:items.length>24?items[23].seq:null,total});
   }
   if(action==='wish'){
