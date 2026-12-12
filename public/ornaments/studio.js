@@ -3,11 +3,26 @@ export function surface(w,h=w){
  c.width=w;c.height=h
  return c.getContext('2d')
 }
+let idle,prepared
+function release(){
+ clearTimeout(idle)
+ prepared?.terminate()
+ prepared=null
+}
+export function warm(){
+ if(!prepared){
+  prepared=new Worker('/ornaments/segment.js?v=3')
+  prepared.onerror=release
+ }
+ clearTimeout(idle)
+ idle=setTimeout(release,60000)
+}
 function segment(data){
  return new Promise((resolve,reject)=>{
-  const worker=new Worker('/ornaments/segment.js')
+  warm();clearTimeout(idle)
+  const worker=prepared
   const finish=mask=>{
-   clearTimeout(timer);worker.terminate()
+   clearTimeout(timer);release()
    if(mask)resolve(mask)
    else reject(Error('The cutout tool couldn’t load. Check your connection and try again.'))
   }
@@ -17,14 +32,14 @@ function segment(data){
   worker.postMessage(data,[data.buffer])
  })
 }
-// Keep the main connected subject. Ignore loose background fragments.
+// Keep substantial subjects together. Ignore loose background fragments.
 export async function cut(photo){
  const n=320,ctx=surface(n)
  ctx.drawImage(photo,0,0,n,n)
  const pixels=ctx.getImageData(0,0,n,n)
  const mask=await segment(pixels.data)
  const seen=new Uint8Array(mask.length)
- let best=[]
+ const groups=[]
  for(let i=0;i<mask.length;i++){
   if(seen[i]||mask[i]<.35)continue
   const group=[i];seen[i]=1
@@ -34,8 +49,10 @@ export async function cut(photo){
     if(!seen[q]&&mask[q]>=.35&&Math.abs(p%n-q%n)<=1){group.push(q);seen[q]=1}
    }
   }
-  if(group.length>best.length)best=group
+  if(group.length>=500)groups.push(group)
  }
+ groups.sort((a,b)=>b.length-a.length)
+ const best=groups.slice(0,6).filter(group=>group.length>=groups[0].length*.22).flat()
  if(best.length<500||best.length>n*n*.97)throw Error('Try a photo with one clear subject and a little space around it.')
  let l=n,t=n,r=0,b=0
  const alpha=ctx.createImageData(n,n)
@@ -146,4 +163,26 @@ export function mount(canvas,image){
  }
  refresh()
  return ()=>cancelAnimationFrame(raf)
+}
+
+// Adjust midtones on the cutout only. Keep the source pixels and alpha mask intact.
+export function polish(photo){
+ const ctx=surface(photo.width,photo.height)
+ ctx.drawImage(photo,0,0)
+ const frame=ctx.getImageData(0,0,photo.width,photo.height),p=frame.data
+ const light=i=>.2126*p[i]+.7152*p[i+1]+.0722*p[i+2]
+ let sum=0,count=0
+ for(let i=0;i<p.length;i+=4){
+  if(p[i+3]<128)continue
+  sum+=light(i);count++
+ }
+ const lift=Math.max(-14,Math.min(32,(136-sum/Math.max(1,count))*.45))
+ for(let i=0;i<p.length;i+=4){
+  if(!p[i+3])continue
+  const y=light(i),mid=4*y*(255-y)/(255*255)
+  const delta=(lift+(y-120)*.105)*mid
+  for(let k=0;k<3;k++)p[i+k]+=delta+(p[i+k]-y)*.1
+ }
+ ctx.putImageData(frame,0,0)
+ return ctx.canvas
 }

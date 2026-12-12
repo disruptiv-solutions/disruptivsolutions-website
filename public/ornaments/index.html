@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/ornaments/style.css">
-<script type="module" src="/ornaments/app.js?v=2"></script>
+<link rel="stylesheet" href="/ornaments/style.css?v=3">
+<script type="module" src="/ornaments/app.js?v=3"></script>
 </head>
 <body>
 <header><a href="/play">Ian<br>McDonald <b>AI</b></a>
@@ -30,13 +30,20 @@
 <input id="photo" type="file" accept="image/*" hidden>
 <div id="start">
 <button class="primary" id="pick">Choose a photo</button>
-<small>One clear subject works best. Your photo stays on this device.</small>
+<small>Start with a clear photo. The first cut stays on your device.</small>
 </div>
 <div hidden id="selected">
 <button class="primary" id="cut">Make my ornament</button>
 <button class="link" id="replace">Change photo</button>
 </div>
 <div id="done" hidden>
+<div id="magicBar">
+<button id="magic">✦ Add a little magic</button>
+<span hidden role="status" id="working"></span>
+<div id="compare" role="group" aria-label="Choose your ornament">
+<button id="original">Original</button><button id="polished">Polished</button><button hidden id="enhanced">✦ Magic</button>
+</div>
+</div>
 <button class="primary" id="share">Share ornament</button>
 <small id="privacy">Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.</small>
 <div><button class="link" id="save">Save image</button><button class="link" id="hang">Hang on the tree</button></div>
@@ -60,6 +67,13 @@
 </section>
 <p role="status" id="status" hidden></p>
 </main>
+<dialog id="explain" aria-labelledby="magicTitle">
+<h2 id="magicTitle">A little magic<b>.</b></h2>
+<p>OpenAI can tidy the edges or fill in a clipped ear or paw. It may guess wrong. You can always switch back to the original.</p>
+<p>We’ll send a smaller copy of your photo to OpenAI for a safety check and edit. You can explore the tree while you wait.</p>
+<button class="primary" id="enhance">Enhance my photo</button>
+<button class="link" id="keep">Keep original</button>
+</dialog>
 <dialog id="consent" aria-labelledby="ask">
 <h2 id="ask">Hang it for everyone?</h2>
 <p>Anyone can see and save your ornament. We’ll send the cutout to OpenAI for a safety check before it goes on the tree.</p>

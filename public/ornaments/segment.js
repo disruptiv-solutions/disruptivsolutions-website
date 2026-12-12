@@ -4,9 +4,11 @@ importScripts('/ornaments/ort.wasm.min.js')
 const runtime=self.ort
 runtime.env.wasm.numThreads=1
 runtime.env.wasm.wasmPaths='/ornaments/'
+const ready=runtime.InferenceSession.create('/ornaments/u2netp.onnx',{executionProviders:['wasm']}).catch(()=>null)
 self.onmessage=async({data})=>{
  try{
-  const model=await runtime.InferenceSession.create('/ornaments/u2netp.onnx',{executionProviders:['wasm']})
+  const model=await ready
+  if(!model)throw Error('Model unavailable')
   const n=320*320,input=new Float32Array(n*3)
   const mean=[.485,.456,.406],std=[.229,.224,.225]
   for(let i=0;i<n;i++)for(let k=0;k<3;k++)input[i+k*n]=(data[i*4+k]/255-mean[k])/std[k]

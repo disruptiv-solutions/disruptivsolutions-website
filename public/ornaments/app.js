@@ -1,9 +1,9 @@
 import {attachCalendar} from '/calendar-return.js'
-import {cut,mount,ornament,surface} from './studio.js'
+import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=3'
 attachCalendar(document.querySelector('.calendar-return'))
 const $=id=>document.getElementById(id)
 const api='/api/ornaments'
-let photo,art,stop,active,selectedId,busy=false,notice,page=0,more=false,card
+let magicEnabled=false,project,photo,art,stop,active,selectedId,busy=false,notice,page=0,more=false,card
 const pages=['']
 function message(text){
  clearTimeout(notice);$('status').textContent=text;$('status').hidden=false
@@ -33,12 +33,17 @@ async function start(){
  const sample=await image('/ornaments/pup.webp')
  if(!$('start').hidden&&!art)display(sample)
 }
-function choose(){$('photo').click()}
+function choose(){$('photo').click();warm()}
 $('pick').onclick=$('replace').onclick=choose
 $('photo').onchange=async e=>{
  const file=e.target.files[0];e.target.value=''
  if(!file)return
  if(file.size>25*1024*1024||file.type.includes('svg'))return message('Choose a photo under 25 MB.')
+ warm()
+ request('/magic').then(data=>{
+  magicEnabled=data.enabled===true
+  refreshMagic()
+ }).catch(()=>{})
  const url=URL.createObjectURL(file)
  try{
   const pic=await image(url)
@@ -58,13 +63,74 @@ $('cut').onclick=async()=>{
  lock(true);$('cut').textContent='Cutting out…';$('tip').textContent='The first cut can take a moment.'
  try{
   art=await cut(photo)
-  card=postcard()
+  project={source:photo,version:'original',original:{canvas:art},polished:{}}
+  refreshMagic()
+  card=null
   photo=null;$('preview').removeAttribute('src')
   display(art);mode('done');setSaved(null)
  }catch(e){message(e.message);$('tip').textContent='Try again or choose another photo.'}
  finally{lock(false);$('cut').textContent='Make my ornament'}
 }
-$('again').onclick=$('mine').onclick=()=>{clearLink();art=null;photo=null;card=null;setSaved(null);start();choose()}
+$('again').onclick=$('mine').onclick=()=>{
+ project?.controller?.abort();project=null;refreshMagic()
+ clearLink();art=null;photo=null;card=null;setSaved(null);start();choose()}
+function refreshMagic(){
+ const pending=!!project?.controller
+ $('working').hidden=!pending
+ $('studio').classList.toggle('busy-magic',pending)
+ $('magic').hidden=!magicEnabled||pending||!!project?.enhanced
+ $('enhanced').hidden=!project?.enhanced
+ for(const key of ['original','polished','enhanced'])$(key).setAttribute('aria-pressed',String(project?.version===key))
+}
+function showVersion(key){
+ const item=project[key]
+ if(key==='polished')item.canvas??=polish(project.original.canvas)
+ project.version=key
+ art=item.canvas;card=null
+ display(art);setSaved(item.id,item.listed);refreshMagic()
+}
+$('polished').onclick=()=>showVersion('polished')
+$('original').onclick=()=>showVersion('original')
+$('enhanced').onclick=()=>showVersion('enhanced')
+$('magic').onclick=()=>$('explain').showModal()
+$('keep').onclick=()=>$('explain').close()
+$('enhance').onclick=async()=>{
+ $('explain').close()
+ const job=project
+ if(!job||job.controller||job.enhanced)return
+ const controller=job.controller=new AbortController()
+ const hints=['Checking your photo…','A little elf is on it…','You can still spin your original.','Take a peek at the tree while you wait.','Still working on the details…']
+ let tick=0
+ $('working').textContent=hints[0];refreshMagic()
+ const timer=setInterval(()=>{
+  if(project===job)$('working').textContent=hints[1+tick++%(hints.length-1)]
+ },6500)
+ const timeout=setTimeout(()=>controller.abort(),185000)
+ const fallback='The edit couldn’t finish. You can still use your original.'
+ try{
+  const src=job.source,scale=Math.min(1,1024/Math.max(src.width,src.height))
+  const ctx=surface(Math.max(1,Math.round(src.width*scale)),Math.max(1,Math.round(src.height*scale)))
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,ctx.canvas.width,ctx.canvas.height)
+  ctx.drawImage(src,0,0,ctx.canvas.width,ctx.canvas.height)
+  const body=await new Promise(resolve=>ctx.canvas.toBlob(resolve,'image/jpeg',.91))
+  if(!body)throw Error(fallback)
+  const res=await fetch(api+'/magic',{method:'POST',body,signal:controller.signal})
+  if(!res.ok)throw Error((await res.json().catch(()=>null))?.error||fallback)
+  const url=URL.createObjectURL(await res.blob())
+  try{const edited=await image(url)
+   const result=surface(640);result.drawImage(edited,0,0,640,640)
+   job.enhanced={canvas:result.canvas}}finally{URL.revokeObjectURL(url)}
+  job.source=null
+  if(project!==job)return
+  if(!busy&&!$('consent').open&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
+  else message('Your Magic version is ready. Compare it on your ornament.')
+ }catch(e){
+  if(project===job)message(e.name==='Error'?e.message:fallback)
+ }finally{
+  clearInterval(timer);clearTimeout(timeout);job.controller=null
+  if(project===job)refreshMagic()
+ }
+}
 function postcard(){
  const c=surface(1080,1350)
  const glow=c.createRadialGradient(540,560,50,540,560,860)
@@ -87,7 +153,7 @@ function download(file){
  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='my-ornament.png';a.click()
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-$('save').onclick=async()=>download(await card)
+$('save').onclick=async()=>download(await (card??=postcard()))
 function ornamentLink(id){
  const url=new URL(document.querySelector('link[rel=canonical]').href)
  url.searchParams.set('ornament',id)
@@ -113,6 +179,7 @@ async function shareLink(id){
 let listed=false
 function setSaved(id,isPublic=false){
  active=id;listed=isPublic
+ if(project)Object.assign(project[project.version],{id,listed})
  $('hang').textContent=listed?'View tree':'Hang on the tree'
  $('disable').hidden=!active||listed
  $('privacy').textContent=listed?'On the community tree.':active?'Only people with the link can view this ornament.':'Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.'
@@ -212,6 +279,9 @@ async function revoke(id,fromViewer){
  try{
   await request('','DELETE',{id,token:localStorage.getItem('ornament-'+id)})
   localStorage.removeItem('ornament-'+id)
+  for(const item of [project?.original,project?.polished,project?.enhanced]){
+   if(item?.id===id)Object.assign(item,{id:null,listed:false})
+  }
   if(active===id)setSaved(null)
   if(fromViewer){clearLink();if(art){mode('done');display(art)}else start()}
   message('Ornament link disabled.')
