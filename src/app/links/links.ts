@@ -12,7 +12,7 @@ const appDays = {
   },
   12: {
     id: 'ornaments',
-    title: 'The Ornament Tree',
+    title: 'A Thousand Ornaments',
     action: 'Make an ornament',
     href: '/play/ornaments',
     description: 'Turn one photo into a keepsake for our community tree.',

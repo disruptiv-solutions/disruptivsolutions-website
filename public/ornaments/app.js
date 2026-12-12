@@ -1,5 +1,5 @@
 import {attachCalendar} from '/calendar-return.js'
-import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=3'
+import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=4'
 attachCalendar(document.querySelector('.calendar-return'))
 const $=id=>document.getElementById(id)
 const api='/api/ornaments'
@@ -17,7 +17,7 @@ function mode(which){
  $('preview').hidden=which!=='selected'
  $('piece').hidden=which==='selected'
  $('tip').textContent=which==='selected'?'Ready to cut out your subject?':'↔  Drag to turn'
- $('caption').textContent={start:'Turn one photo into a keepsake.',selected:'Your photo stays on this device.',done:'Your ornament is ready.',visitor:'From the community tree.'}[which]
+ $('caption').textContent={start:'One photo. One ornament. One shared tree.',selected:'Your photo stays on this device.',done:'Your ornament is ready.',visitor:'From the community tree.'}[which]
  $('browse').textContent=which==='visitor'?'← Back to the tree':'See the community tree →'
 }
 async function image(src){
@@ -25,8 +25,8 @@ async function image(src){
  await img.decode()
  return img
 }
-function display(pic){
- stop?.();stop=mount($('piece'),pic)
+function display(pic,assemble=false){
+ stop?.();stop=mount($('piece'),pic,assemble)
 }
 async function start(){
  mode('start')
@@ -67,7 +67,7 @@ $('cut').onclick=async()=>{
   refreshMagic()
   card=null
   photo=null;$('preview').removeAttribute('src')
-  display(art);mode('done');setSaved(null)
+  display(art,true);mode('done');setSaved(null)
  }catch(e){message(e.message);$('tip').textContent='Try again or choose another photo.'}
  finally{lock(false);$('cut').textContent='Make my ornament'}
 }
@@ -146,7 +146,7 @@ function postcard(){
  ornament(art)(piece,.31,-.06,-.028)
  c.drawImage(piece.canvas,-60,0)
  c.font='600 34px M, sans-serif'
- c.fillText('The Ornament Tree  ·  ianmcdonald.ai',540,1290)
+ c.fillText('A Thousand Ornaments  ·  ianmcdonald.ai',540,1290)
  return new Promise(resolve=>c.canvas.toBlob(resolve,'image/png'))
 }
 function download(file){
@@ -163,7 +163,7 @@ async function shareLink(id){
  const url=ornamentLink(id)
  if(navigator.share){
   try{
-   await navigator.share({title:'The Ornament Tree',url})
+   await navigator.share({title:'A Thousand Ornaments',url})
    return
   }catch(error){
    if(error.name==='AbortError')return
@@ -208,20 +208,33 @@ async function request(path='',method='GET',body){
  return data
 }
 const slots=[[50,20],[35,35],[65,35],[22,52],[50,52],[78,52],[19,72],[50,72],[81,72]]
-async function tree(index=0){
+async function tree(index=0,arrival=null){
  if(busy)return
  lock(true)
  try{
   const data=await request(pages[index]?'?after='+pages[index]:'')
   clearLink();page=index;more=!!data.next;pages[index+1]=data.next
+  $('tree').getAnimations().forEach(animation=>animation.cancel())
   $('tree').replaceChildren()
-  $('tree-tip').textContent=data.items.length?'Tap an ornament to see it up close.':'Be the first to hang an ornament.'
+  $('goal').hidden=!Number.isInteger(data.total)
+  if(!$('goal').hidden)$('goal').textContent=data.total.toLocaleString()+' of 1,000 ornaments hung'
+  $('tree-tip').textContent=arrival&&data.items.some(item=>item.id===arrival)?'Your ornament is on the tree!':data.items.length?'Tap an ornament to see it up close.':'Be the first to hang an ornament.'
   data.items.forEach(({id,thumb},i)=>{
    const b=document.createElement('button'),pic=new Image()
    b.setAttribute('aria-label','Open ornament '+(i+1))
    b.style.left=slots[i][0]+'%';b.style.top=slots[i][1]+'%'
-   pic.src=thumb;pic.alt='';const mini=surface(200,208)
-   pic.onload=()=>{ornament(pic)(mini,.2,0,0)}
+   pic.alt='';const mini=surface(200,208)
+   pic.onload=()=>{
+    ornament(pic)(mini,.2,0,0)
+    if(id!==arrival||!b.isConnected)return
+    b.classList.add('arrival')
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
+    const [x,y]=slots[i]
+    $('tree').style.transformOrigin=x+'% '+y+'%'
+    $('tree').animate([{transform:'scale(1)'},{transform:'scale(1.27)',offset:.38},{transform:'scale(1.27)',offset:.55},{transform:'scale(1)'}],{duration:1850,easing:'ease-in-out'})
+    mini.canvas.animate([{transform:'translateY(-55%) scale(.6)',opacity:0},{transform:'translateY(0) rotate(11deg)',opacity:1,offset:.45},{transform:'rotate(-7deg)',offset:.7},{transform:'rotate(0)'}],{duration:1150,easing:'ease-out'})
+   }
+   pic.src=thumb
    b.append(mini.canvas);b.onclick=()=>view(id);$('tree').append(b)
   })
   $('newer').hidden=!page;$('older').hidden=!more
@@ -271,7 +284,7 @@ $('publish').onclick=async()=>{
   }else await storeOrnament('tree')
  }catch(e){message(e.message)}
  finally{$('consent').close();lock(false);$('publish').textContent='Hang publicly'}
- if(listed)await tree()
+ if(listed)await tree(0,active)
 }
 async function revoke(id,fromViewer){
  if(!confirm('Disable this link and remove the ornament from the tree if it’s hanging there?'))return

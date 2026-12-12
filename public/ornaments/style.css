@@ -73,3 +73,64 @@ dialog p{font-size:15px;margin-bottom:20px}
 #compare{order:-1}
 #compare button{padding-inline:clamp(9px,3.4vw,16px)}
 @media(min-width:820px) and (min-aspect-ratio:1/1){#magicBar{align-items:flex-start}}
+
+/* Paper landscape */
+body{position:relative;isolation:isolate;overflow-x:clip;padding-bottom:max(94px,13svh);background:radial-gradient(ellipse at 51% 41%,#2456469e,transparent 65%),linear-gradient(#041c19bd,#0a201fed),url(/links/night.webp)}
+.winter{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.snow,.snow:before,.snow:after{position:absolute;content:"";inset:-205px 0 0;background:radial-gradient(circle at 18px 27px,#fff9 1px,transparent 1.6px),radial-gradient(circle at 91px 134px,#ffe7bb7d 1.5px,transparent 2px);background-size:157px 205px}
+.snow:before{background-size:243px 205px;background-position:27px 56px;opacity:.54}
+.snow:after{background-size:313px 205px;background-position:80px 27px;opacity:.56}
+.grove{position:absolute;inset:auto 0 0;height:clamp(110px,20svh,235px);background:url(tree.webp) left -4vh bottom -4vh /auto 97% no-repeat,url(tree.webp) right -6vh bottom -6vh /auto 116% no-repeat}
+.grove:before,.grove:after{position:absolute;content:"";inset:0 -4%;background:#92b0a7 url(/learn/android-home/assets/brand/paper.webp) center/520px;background-blend-mode:multiply;clip-path:polygon(0 46%,12% 53%,24% 68%,41% 73%,57% 80%,73% 70%,87% 58%,100% 53%,100% 100%,0 100%)}
+.grove:after{background-color:#eae2cf;clip-path:polygon(0 68%,15% 65%,32% 81%,57% 90%,71% 85%,85% 73%,100% 72%,100% 100%,0 100%)}
+.winter img{position:absolute;width:clamp(62px,17vw,106px);height:auto;right:12%;bottom:clamp(21px,4.4svh,53px);filter:drop-shadow(2px 5px 3px #04130f42);transform-origin:50% 100%}
+#stage{background:radial-gradient(closest-side,#ffca6530,transparent)}
+#stage:before{left:5%;top:42%}
+#stage:after{right:8%;top:19%}
+#caption{max-width:30ch;margin-inline:auto;font-size:clamp(14px,3.6vw,17px)}
+button.primary{border-radius:4px;background:#d91d27 url(/links/night.webp);background-blend-mode:screen;box-shadow:0 4px 0 #801619;font-size:clamp(24px,3.1svh,32px)}
+button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
+#goal{color:#ffe1a8;font-size:14px;font-weight:600;letter-spacing:.02em}
+#tree{filter:drop-shadow(0 16px 16px #00151088)}
+#tree canvas{transform-origin:50% 0}
+#tree .arrival{filter:drop-shadow(0 0 7px #ffc155)}
+#forest{overflow:visible}
+#tree:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 7%,#ffd98760,transparent 10%),radial-gradient(circle at 36% 32%,#ffc54059,transparent 5%),radial-gradient(circle at 72% 63%,#ffdc6655,transparent 6%),radial-gradient(circle at 25% 79%,#ffdb5a55,transparent 6%)}
+@media(prefers-reduced-motion:no-preference){
+ .snow{animation:drift 19s linear infinite}
+ .snow:before{animation:drift 13s linear infinite}
+ .snow:after{animation:drift 8s linear infinite}
+ @keyframes drift{to{transform:translateY(205px)}}
+ .winter img{animation:land 1.5s ease-out both,nod 6s 1.5s ease-in-out infinite}
+ @keyframes land{0%{transform:translate(40vw,-15vh) rotate(14deg)}75%{transform:translate(2vw,-2vh) rotate(-10deg)}90%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+ @keyframes nod{0%,78%,100%{rotate:0deg}88%{rotate:-7deg}}
+ #tree:before{animation:glow 2s ease-in-out infinite alternate}
+ @keyframes glow{to{opacity:.32}}
+ #selected:has(#cut:disabled) .primary{animation:glow .85s ease-in-out infinite alternate}
+}
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+ #caption{margin-left:0}
+ #studio h1{font-size:clamp(50px,6.5vw,82px)}
+ #tip{position:static;margin-bottom:6px}
+ .controls{padding-top:17px}
+ .grove{height:18svh}
+}
+@media(max-height:750px) and (max-width:819px){
+ #studio:has(#start:not([hidden])) #stage{height:32svh;min-height:166px}
+}
+#goal{margin:8px auto 16px}
+#tree{width:min(100%,38svh,440px)}
+#tree-tip{margin-bottom:12px}
+#tree button{min-width:44px}
+@media(max-width:819px),(max-aspect-ratio:1/1){
+ body{padding-bottom:clamp(92px,12svh,136px)}
+ #studio:has(#start:not([hidden])) #stage{height:clamp(164px,34svh,418px)}
+ #studio:has(#done:not([hidden])) #stage{height:clamp(164px,26svh,362px)}
+ #caption{margin-top:9px}
+ #magicBar{margin-top:4px}
+ .winter img{right:10%;width:clamp(52px,16vw,85px)}
+}
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+ .grove{background-position:left -1vh bottom -2vh,right -2vh bottom -2vh}
+ .winter img{bottom:3.8svh}
+}

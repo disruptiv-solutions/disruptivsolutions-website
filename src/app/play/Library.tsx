@@ -6,7 +6,7 @@ import { trackEvent } from '@/lib/analytics';
 import s from '../calendar/paper.module.css';
 
 const experiences = [
-  { id:'ornaments', title:'The Ornament Tree', href:'/play/ornaments', image:'ornament', copy:'Turn a favorite photo into an ornament for our community tree.', action:'Make an ornament' },
+  { id:'ornaments', title:'A Thousand Ornaments', href:'/play/ornaments', image:'ornament', copy:'Turn a favorite photo into an ornament for our community tree.', action:'Make an ornament' },
   { id:'wishes', title:'A Thousand Wishes', href:'/play/wishes', image:'crane', copy:'Leave a wish for a stranger. Open one for yourself.', action:'Make a wish' },
   { id:'calendar', title:'25 Days of AI', href:'/calendar', image:'santa-crane', copy:'A December surprise behind every paper door.', action:'Pick a door' },
 ];

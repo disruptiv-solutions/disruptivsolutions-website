@@ -27,8 +27,12 @@ export async function GET(req:Request){
       const cursor=await rows.doc(after).get();
       if(cursor.exists&&cursor.get('created')!==undefined)query=query.startAfter(cursor);
     }
-    const docs=(await query.limit(10).get()).docs;
-    return json({items:docs.slice(0,9).map(d=>({id:d.id,thumb:d.get('thumb')})),next:docs.length>9?docs[8].id:null});
+    const [page, total] = await Promise.all([
+      query.limit(10).get(),
+      rows.where('created', '>', 0).count().get().then(snapshot => snapshot.data().count).catch(() => undefined),
+    ]);
+    const docs=page.docs;
+    return json({total,items:docs.slice(0,9).map(d=>({id:d.id,thumb:d.get('thumb')})),next:docs.length>9?docs[8].id:null});
   }catch{return unavailable();}
 }
 
