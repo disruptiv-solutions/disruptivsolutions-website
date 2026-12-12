@@ -138,3 +138,13 @@
 @container (max-width: 310px) {
   .advent .action {padding-inline:2cqw;gap:3px}
 }
+.list > .hero {aspect-ratio:4/3;width:100%;margin-bottom:0;gap:4cqw;min-height:230px}
+.list > .hero strong {font-size:12cqw}
+.list > .hero img {width:38%;right:2%}
+.list > .hero .action {font-size:clamp(14px,4cqw,17px)}
+.calendarSlide {overflow:hidden;border-radius:6px;flex:0 0 89%;container-type:inline-size;scroll-snap-align:start;margin-bottom:4px}
+.calendarSlide:only-child {flex-basis:100%}
+.calendarSlide .advent:focus-visible {outline-color:#ffce72;outline-offset:-4px}
+@container (max-width:280px) {
+  .advent .action svg {display:none}
+}

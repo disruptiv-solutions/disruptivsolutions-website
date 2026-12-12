@@ -45,31 +45,33 @@ function AdventCard({ day }: { day: number }) {
   </a>;
 }
 
-function Apps({ day }: { day: number }) {
+function Apps({ day, december }: { day: number; december: boolean }) {
   const rail = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState(0);
   const apps = Object.entries(calendarApps).flatMap(([n, app]) =>
-    app && Number(n) <= day ? [app] : []).reverse();
-  if (!apps.length) return null;
+    app && app.id !== 'wishes' && Number(n) <= day ? [app] : []).reverse();
+  const count = apps.length + Number(december);
+  if (!count) return null;
 
   function move(to: number) {
     const el = rail.current;
     if (!el) return;
-    el.scrollLeft = (el.scrollWidth - el.clientWidth) * to / (apps.length - 1);
+    el.scrollLeft = (el.scrollWidth - el.clientWidth) * to / (count - 1);
   }
 
-  return <section className={s.apps} aria-label="Featured apps">
+  return <section className={s.apps} aria-label="More to explore">
     <div className={s.controls}>
-      <h2>Try the apps</h2>
-      {apps.length > 1 && <>
+      <h2>More to explore</h2>
+      {count > 1 && <>
         <button type="button" aria-label="Previous app" disabled={index === 0} onClick={() => move(index - 1)}>←</button>
-        <button type="button" aria-label="Next app" disabled={index === apps.length - 1} onClick={() => move(index + 1)}>→</button>
+        <button type="button" aria-label="Next app" disabled={index === count - 1} onClick={() => move(index + 1)}>→</button>
       </>}
     </div>
     <div className={s.rail} ref={rail} onScroll={({ currentTarget: el }) => {
       const width = el.scrollWidth - el.clientWidth;
-      if (width) setIndex(Math.round(Math.max(0, Math.min(1, el.scrollLeft / width)) * (apps.length - 1)));
+      if (width) setIndex(Math.round(Math.max(0, Math.min(1, el.scrollLeft / width)) * (count - 1)));
     }}>
+      {december && <div className={s.calendarSlide}><AdventCard day={day} /></div>}
       {apps.map(app => <AppCard key={app.id} app={app} onLaunch={() => log(app.id, app.href)} />)}
     </div>
   </section>;
@@ -83,6 +85,7 @@ export default function Bio({ initialDay }: { initialDay: number }) {
     const timer = setInterval(update, 30000);
     return () => clearInterval(timer);
   }, []);
+  const featured = day >= 11 && calendarApps[11];
   const december = day > 0 && day <= 31;
 
   return <div className={s.page}>
@@ -93,8 +96,8 @@ export default function Bio({ initialDay }: { initialDay: number }) {
       </header>
       <p className={s.motto}>Build. Learn. Share.</p>
       <nav aria-label="Featured and useful links" className={s.list}>
-        {december && <AdventCard day={day} />}
-        <Apps day={day} />
+        {featured && <AppCard app={featured} titleId="featured-wishes" onLaunch={() => log(featured.id, featured.href)} />}
+        <Apps day={day} december={december} />
         {links.filter(link => !december || link.id !== 'calendar').map(({ id, title, href }) => (
           <a className={s.row} key={id} href={href} onClick={() => log(id, href)}>
             <Icon name={id} />{title}<Icon name="arrow" />
