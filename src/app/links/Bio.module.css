@@ -1,20 +1,33 @@
 .page {
-  background: #f6eee5;
-  color: #16171a;
+  --paper: #efe7e0;
+  --ink: #16181a;
+  --signal: #e2202a;
+  --graphite: #5b5653;
+  background: linear-gradient(#efe7e0cb, #efe7e0cb), url(/learn/android-home/assets/brand/paper.webp) center top / 640px var(--paper);
+  color: var(--ink);
   min-height: 100svh;
   font-family: var(--font-montserrat), sans-serif;
-  padding: clamp(22px, 5svh, 66px) 16px 24px;
+  padding: clamp(10px, 2svh, 36px) 16px 24px;
 }
 .stack { max-width: 468px; margin: auto; text-align: center; }
-.profile { display: flex; align-items: center; justify-content: center; gap: 16px; text-align: left; margin-bottom: 24px; }
-.profile img { width: clamp(60px, 19vw, 82px); aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
-.profile h1, .hero strong { font: 700 clamp(26px, 7.7vw, 36px)/1 var(--font-rosario), sans-serif; letter-spacing: -.047em; }
-.profile span { color: #c51c29; }
-.profile p { margin-top: 6px; font-size: clamp(12px, 3.4vw, 15px); }
+.profile { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.profile h1 { width: max(62%, 268px); flex: none; margin: -2% 0 -2% -2%; transform: rotate(-2deg); filter: drop-shadow(1px 3px 2px #16181a20); }
+.portrait {
+  width: clamp(64px, 20vw, 94px); aspect-ratio: 1; object-fit: cover; background: #fffaf4;
+  border: 4px solid #fffaf4; border-bottom-width: 10px;
+  transform: rotate(5deg); margin-right: 3%; filter: grayscale(1); box-shadow: 0 3px 6px #16181a28;
+}
+.motto { font-weight: 500; color: var(--graphite); font-size: 14px; margin: 0 0 18px; text-align: left; padding-left: 3%; }
+.hero strong { font: 700 40px/1 var(--font-rosario), sans-serif; letter-spacing: -.036em; -webkit-text-stroke: .036em; paint-order: stroke fill; }
+@media (max-width: 379px) {
+  .profile { flex-direction: column-reverse; gap: 0; padding-top: 8px; }
+  .profile h1 { margin-top: -14px; }
+  .motto { text-align: center; padding: 0; }
+}
 .page a { text-decoration: none; color: inherit; }
 .page a:focus-visible { outline: 3px solid #1768b2; outline-offset: 3px; }
-.list { display: grid; gap: 11px; text-align: left; }
-.hero, .row { border-radius: 16px; }
+.list { display: grid; text-align: left; }
+.hero { border-radius: 5px; margin-bottom: 9px; box-shadow: 0 3px 6px #16181a24; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
   background: #121519 url(/links/night.webp); padding: 24px 6%;
@@ -28,18 +41,18 @@
 .hero::after { inset: 84% -10% -30%; transform: scaleX(-1); z-index: -1; }
 .moon { position: absolute; width: 19%; aspect-ratio: 1; border-radius: 50%; background: #f5dfbd; right: 7%; top: 10%; z-index: -3; }
 .hero img { width: 34%; position: absolute; right: 5%; bottom: 11%; z-index: -2; }
-.action { display: inline-flex; align-items: center; gap: 7px; color: white; font-size: 14px; font-weight: 700; background: #c91c29; border-radius: 8px; padding: 10px 14px; }
+.action { display: inline-flex; align-items: center; gap: 7px; color: white; font-size: 14px; font-weight: 700; background: var(--signal); border-radius: 4px; padding: 10px 14px; }
 .action svg { width: 16px; }
-.row { background: #fffaf4; border: 1px solid #dfd3c6; min-height: 62px; display: flex; align-items: center; gap: 14px; padding: 12px 5%; font-weight: 600; font-size: clamp(14px, 3.9vw, 16px); }
+.row { border-bottom: 1px solid #5b565345; min-height: 59px; display: flex; align-items: center; gap: 14px; padding: 12px 3%; font-weight: 600; font-size: clamp(14px, 3.9vw, 16px); }
 .row svg { flex: none; }
-.row svg:first-child { color: #b71927; }
+.row svg:first-child { color: var(--signal); }
 .row svg:last-child { margin-left: auto; width: 18px; }
 .social { display: flex; justify-content: center; gap: 8px; margin: 17px 0 2px; }
 .social a { width: 46px; height: 46px; display: grid; place-items: center; }
 .social img { height: 23px; object-fit: contain; }
 .home { font-size: 14px; display: inline-block; padding: 11px; font-weight: 600; }
-.row:hover { border-color: #b71927; }
-.home:hover { text-decoration: underline; }
+.row:hover { border-color: var(--signal); }
+.home:hover { color: var(--graphite); }
 .social a:hover { background: #eadfd4; border-radius: 50%; }
 .hero:hover .action { background: #a6121d; }
 @media (prefers-reduced-motion: no-preference) {

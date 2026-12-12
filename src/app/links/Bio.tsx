@@ -29,9 +29,10 @@ export default function Bio() {
   return <div className={s.page}>
     <div className={s.stack}>
       <header className={s.profile}>
-        <Image src="/card/assets/ian-portrait.webp" alt="" width={82} height={82} priority />
-        <div><h1>Ian McDonald <span>AI</span></h1><p>Builder, founder &amp; speaker</p></div>
+        <h1><Image src="/links/wordmark.png" alt="Ian McDonald AI" width={1000} height={600} unoptimized priority /></h1>
+        <Image className={s.portrait} src="/card/assets/ian-portrait.webp" alt="" width={100} height={100} priority />
       </header>
+      <p className={s.motto}>Build. Learn. Share.</p>
       <nav aria-label="Featured and useful links" className={s.list}>
         <a className={s.hero} href={feature.href} onClick={() => log(feature.id, feature.href)}>
           <span className={s.moon} aria-hidden="true" />
