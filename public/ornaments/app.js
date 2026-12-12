@@ -9,6 +9,9 @@ function message(text){
  clearTimeout(notice);$('status').textContent=text;$('status').hidden=false
  notice=setTimeout(()=>$('status').hidden=true,5500)
 }
+function clearLink(){
+ if(location.search)history.replaceState(null,'',location.pathname)
+}
 function mode(which){
  for(const id of ['start','selected','done','visitor'])$(id).hidden=id!==which
  $('preview').hidden=which!=='selected'
@@ -57,11 +60,11 @@ $('cut').onclick=async()=>{
   art=await cut(photo)
   card=postcard()
   photo=null;$('preview').removeAttribute('src')
-  display(art);mode('done');$('hang').textContent='Hang on the tree';active=null
+  display(art);mode('done');setSaved(null)
  }catch(e){message(e.message);$('tip').textContent='Try again or choose another photo.'}
  finally{lock(false);$('cut').textContent='Make my ornament'}
 }
-$('again').onclick=$('mine').onclick=()=>{art=null;photo=null;card=null;active=null;start();choose()}
+$('again').onclick=$('mine').onclick=()=>{clearLink();art=null;photo=null;card=null;setSaved(null);start();choose()}
 function postcard(){
  const c=surface(1080,1350)
  const glow=c.createRadialGradient(540,560,50,540,560,860)
@@ -85,14 +88,52 @@ function download(file){
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
 $('save').onclick=async()=>download(await card)
-$('share').onclick=async()=>{
- try{
-  const files=[new File([await card],'my-ornament.png',{type:'image/png'})]
-  if(navigator.canShare?.({files}))await navigator.share({files,title:'My ornament'})
-  else{download(files[0]);message('Image saved. You can share it from your downloads.')}
- }catch(e){if(e.name!=='AbortError')message('Use Save image to share this ornament.')}
+function ornamentLink(id){
+ const url=new URL(document.querySelector('link[rel=canonical]').href)
+ url.searchParams.set('ornament',id)
+ return url.href
 }
-
+async function shareLink(id){
+ const url=ornamentLink(id)
+ if(navigator.share){
+  try{
+   await navigator.share({title:'The Ornament Tree',url})
+   return
+  }catch(error){
+   if(error.name==='AbortError')return
+   if(error.name==='NotAllowedError'&&!navigator.userActivation?.isActive){
+    message('Your link is ready. Tap Share ornament again to send it.')
+    return
+   }
+  }
+ }
+ try{await navigator.clipboard.writeText(url);message('Ornament link copied')}
+ catch{prompt('Copy your ornament link',url)}
+}
+let listed=false
+function setSaved(id,isPublic=false){
+ active=id;listed=isPublic
+ $('hang').textContent=listed?'View tree':'Hang on the tree'
+ $('disable').hidden=!active||listed
+ $('privacy').textContent=listed?'On the community tree.':active?'Only people with the link can view this ornament.':'Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.'
+}
+async function storeOrnament(visibility){
+ const id=crypto.randomUUID(),token=crypto.randomUUID()
+ try{localStorage.setItem('ornament-'+id,token)}catch{throw Error('Allow browser storage so you can remove your ornament later.')}
+ await request('','POST',{id,token,visibility,photo:art.toDataURL('image/webp',.88)})
+ setSaved(id,visibility==='tree')
+}
+$('share').onclick=async()=>{
+ if(busy)return
+ if(!active){
+  lock(true);$('share').textContent='Making a link…'
+  try{await storeOrnament('link')}
+  catch(e){message(e.message);return}
+  finally{lock(false);$('share').textContent='Share ornament'}
+ }
+ await shareLink(active)
+}
+$('reshare').onclick=()=>shareLink(selectedId)
 async function request(path='',method='GET',body){
  const response=await fetch(api+path,{method,headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
  const data=await response.json().catch(()=>{throw Error('Couldn’t reach the tree. Please try again.')})
@@ -105,7 +146,7 @@ async function tree(index=0){
  lock(true)
  try{
   const data=await request(pages[index]?'?after='+pages[index]:'')
-  page=index;more=!!data.next;pages[index+1]=data.next
+  clearLink();page=index;more=!!data.next;pages[index+1]=data.next
   $('tree').replaceChildren()
   $('tree-tip').textContent=data.items.length?'Tap an ornament to see it up close.':'Be the first to hang an ornament.'
   data.items.forEach(({id,thumb},i)=>{
@@ -122,16 +163,24 @@ async function tree(index=0){
  }catch(e){message(e.message)}
  finally{lock(false)}
 }
-async function view(id){
+async function view(id,direct=false){
  lock(true)
  try{
-  const {photo}=await request('?id='+id)
+  const {photo,listed:publiclyVisible}=await request('?id='+encodeURIComponent(id))
   const pic=await image(photo)
   selectedId=id;mode('visitor');$('forest').hidden=true;$('studio').hidden=false
+  if(direct){
+   $('caption').textContent='Someone shared this ornament with you.'
+   $('browse').textContent='See the community tree →'
+  }
+  $('remove').textContent=publiclyVisible?'Take mine down':'Disable link'
   display(pic);scrollTo(0,0)
   $('remove').hidden=true
   try{$('remove').hidden=!localStorage.getItem('ornament-'+id)}catch{}
- }catch{message('This ornament is no longer available.')}
+ }catch{
+  if(direct){clearLink();start()}
+  message('Couldn’t open that ornament. It may have been removed.')
+ }
  finally{lock(false)}
 }
 $('browse').onclick=()=>tree($('visitor').hidden?0:page)
@@ -143,27 +192,36 @@ $('back').onclick=()=>{
  else if(photo)mode('selected')
  else start()
 }
-$('hang').onclick=()=>active?tree():$('consent').showModal()
+$('hang').onclick=()=>listed?tree():$('consent').showModal()
 $('cancel').onclick=()=>$('consent').close()
 $('publish').onclick=async()=>{
  if(busy)return
  lock(true);$('publish').textContent='Checking…'
  try{
-  const token=crypto.randomUUID(),id=crypto.randomUUID()
-  try{localStorage.setItem('ornament-'+id,token)}catch{throw Error('Allow browser storage so you can take your ornament down later.')}
-  await request('','POST',{id,token,photo:art.toDataURL('image/webp',.88)})
-  active=id;$('hang').textContent='View tree'
+  if(active){
+   await request('','PATCH',{id:active,token:localStorage.getItem('ornament-'+active)})
+   setSaved(active,true)
+  }else await storeOrnament('tree')
  }catch(e){message(e.message)}
  finally{$('consent').close();lock(false);$('publish').textContent='Hang publicly'}
- if(active)await tree()
+ if(listed)await tree()
 }
-$('remove').onclick=async()=>{
- if(!confirm('Take this ornament off the public tree?'))return
+async function revoke(id,fromViewer){
+ if(!confirm('Disable this link and remove the ornament from the tree if it’s hanging there?'))return
+ lock(true)
  try{
-  await request('','DELETE',{id:selectedId,token:localStorage.getItem('ornament-'+selectedId)})
-  localStorage.removeItem('ornament-'+selectedId)
-  if(active===selectedId){active=null;$('hang').textContent='Hang on the tree'}
-  await tree()
+  await request('','DELETE',{id,token:localStorage.getItem('ornament-'+id)})
+  localStorage.removeItem('ornament-'+id)
+  if(active===id)setSaved(null)
+  if(fromViewer){clearLink();if(art){mode('done');display(art)}else start()}
+  message('Ornament link disabled.')
  }catch(e){message(e.message)}
+ finally{lock(false)}
 }
-start()
+$('remove').onclick=()=>revoke(selectedId,true)
+$('disable').onclick=()=>revoke(active,false)
+const inbound=new URLSearchParams(location.search).get('ornament')
+if(inbound){
+ $('tip').textContent='Opening your ornament…'
+ view(inbound,true)
+}else start()

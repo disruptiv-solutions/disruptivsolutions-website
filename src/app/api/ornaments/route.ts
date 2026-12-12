@@ -19,13 +19,13 @@ export async function GET(req:Request){
     if(id){
       if(!uuid.test(id))return fail('Invalid ornament.');
       const doc=await rows.doc(id).get();
-      return doc.exists?json({photo:doc.get('photo')}):fail('Ornament removed.',404);
+      return doc.exists?json({photo:doc.get('photo'),listed:doc.get('created')!==undefined}):fail('Ornament removed.',404);
     }
     let query=rows.orderBy('created','desc').select('thumb','created');
     if(after){
       if(!uuid.test(after))return fail('Invalid page.');
       const cursor=await rows.doc(after).get();
-      if(cursor.exists)query=query.startAfter(cursor);
+      if(cursor.exists&&cursor.get('created')!==undefined)query=query.startAfter(cursor);
     }
     const docs=(await query.limit(10).get()).docs;
     return json({items:docs.slice(0,9).map(d=>({id:d.id,thumb:d.get('thumb')})),next:docs.length>9?docs[8].id:null});
@@ -41,9 +41,14 @@ async function mutate(req:Request){
   if(!rows)return unavailable();
   const ref=rows.doc(data.id),owner=hash(data.token);
   try{
-    if(req.method==='DELETE'){
+    if(req.method==='DELETE'||req.method==='PATCH'){
       const doc=await ref.get();
       if(doc.get('owner')!==owner)return fail('Use the browser you hung it from.',403);
+      if(req.method==='PATCH'){
+        // Only the owner can list an already moderated, immutable cutout.
+        if(doc.get('created')===undefined)await ref.update({created:Date.now()},{lastUpdateTime:doc.updateTime});
+        return json({id:ref.id});
+      }
       await ref.delete({lastUpdateTime:doc.updateTime});
       return json({removed:true});
     }
@@ -75,8 +80,10 @@ async function mutate(req:Request){
     if(verdict!==false)return fail('We couldn’t check this photo. Your ornament is still private. Try again later.',503);
     const photo='data:image/webp;base64,'+cutout.toString('base64');
     const thumb='data:image/webp;base64,'+(await sharp(cutout).resize(180).webp().toBuffer()).toString('base64');
-    await ref.create({photo,thumb,owner,created:Date.now()});
+    // Firestore orderBy('created') excludes unlisted links, which have no such field.
+    const time=data.visibility==='link'?{savedAt:Date.now()}:{created:Date.now()};
+    await ref.create({photo,thumb,owner,...time});
     return json({id:ref.id},201);
   }catch{return unavailable();}
 }
-export {mutate as POST,mutate as DELETE};
+export {mutate as POST,mutate as PATCH,mutate as DELETE};

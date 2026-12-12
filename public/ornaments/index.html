@@ -5,10 +5,11 @@
 <title>The Ornament Tree · Ian McDonald AI</title>
 <meta name="description" content="Turn one photo into a holiday ornament. Give it a spin, share it, or hang it on our community tree.">
 <meta name="theme-color" content="#091e1c">
+<meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
 <link rel="stylesheet" href="/ornaments/style.css">
-<script type="module" src="/ornaments/app.js"></script>
+<script type="module" src="/ornaments/app.js?v=2"></script>
 </head>
 <body>
 <header><a href="/play">Ian<br>McDonald <b>AI</b></a>
@@ -37,11 +38,14 @@
 </div>
 <div id="done" hidden>
 <button class="primary" id="share">Share ornament</button>
+<small id="privacy">Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.</small>
 <div><button class="link" id="save">Save image</button><button class="link" id="hang">Hang on the tree</button></div>
+<button class="link" id="disable" hidden>Disable link</button>
 <button class="link" id="again">Make another</button>
 </div>
 <div id="visitor" hidden>
 <button class="primary" id="mine">Make my own</button>
+<button class="link" id="reshare">Share ornament</button>
 <button class="link" id="remove" hidden>Take mine down</button>
 </div>
 <button class="tree-link" id="browse">See the community tree →</button>
@@ -61,6 +65,6 @@
 <p>Anyone can see and save your ornament. We’ll send the cutout to OpenAI for a safety check before it goes on the tree.</p>
 <p>Only share photos you have permission to post. You can take it down using this browser.</p>
 <button class="primary" id="publish">Hang publicly</button>
-<button class="link" id="cancel">Keep private</button>
+<button class="link" id="cancel">Cancel</button>
 </dialog>
 </body></html>
