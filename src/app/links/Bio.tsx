@@ -1,5 +1,6 @@
 'use client';
 
+import AppCard from './AppCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import { trackCommunityVisit, trackEvent } from '@/lib/analytics';
@@ -14,7 +15,6 @@ const paths = {
   newsletter: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
   email: 'M2 5h20v14H2zM2 6l10 8L22 6',
   speaking: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',
-  arrow: 'M5 19 19 5M6 5h13v13',
 };
 
 function Icon({ name }: { name: keyof typeof paths }) {
@@ -35,12 +35,7 @@ export default function Bio() {
       </header>
       <p className={s.motto}>Build. Learn. Share.</p>
       <nav aria-label="Featured and useful links" className={s.list}>
-        <a className={s.hero} href={feature.href} onClick={() => log(feature.id, feature.href)}>
-          <span className={s.moon} aria-hidden="true" />
-          <Image src="/links/crane.webp" width={260} height={226} alt="" priority />
-          <strong>{feature.title}</strong>
-          <span className={s.action}>{feature.action} <Icon name="arrow" /></span>
-        </a>
+        <AppCard app={feature} onLaunch={() => log(feature.id, feature.href)} />
         {links.map(({ id, title, href }) => (
           <a className={s.row} key={id} href={href} onClick={() => log(id, href)}>
             <Icon name={id} />{title}<Icon name="arrow" />

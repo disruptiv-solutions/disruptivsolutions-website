@@ -1,5 +1,7 @@
 'use client';
 
+import AppCard from '../links/AppCard';
+import { calendarApps } from '../links/links';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { trackEvent } from '@/lib/analytics';
@@ -49,10 +51,9 @@ export default function Calendar() {
   }
 
   const locked = day > today;
-  const title = locked ? 'Still wrapped.' : day <= 10 ? 'We were naughty.' :
-    day === 11 ? 'A Thousand Wishes' : day === 12 ? 'The Ornament Tree' : gifts[day-13][0];
-  const message = day <= 10 ? excuses[day-1] : day === 11 ? 'Send a paper crane across the water. Open a wish from a stranger.' :
-    day === 12 ? 'Turn one photo into a keepsake. Share it with someone you love or hang it on our community tree.' : gifts[day-13][1];
+  const app = locked ? undefined : calendarApps[day];
+  const title = locked ? 'Still wrapped.' : day <= 10 ? 'We were naughty.' : gifts[day-13]?.[0];
+  const message = day <= 10 ? excuses[day-1] : gifts[day-13]?.[1];
 
   async function copy() {
     try {
@@ -86,26 +87,25 @@ export default function Calendar() {
           </button>;
         })}
       </div>
-      {today >= 12 && <button type="button" className={s.shortcut} onClick={() => open(12)}>12 · The Ornament Tree →</button>}
-      {today >= 11 && <button type="button" className={s.shortcut} onClick={() => open(11)}>11 · A Thousand Wishes →</button>}
+      {Object.entries(calendarApps).reverse().map(([n, item]) => item && today >= Number(n) &&
+        <button key={n} type="button" className={s.shortcut} onClick={() => open(Number(n))}>{n} · {item.title} →</button>)}
       <p className={s.note}>{today > 25 ? 'All 25 doors are open.' : 'New doors open at midnight Central.'}</p>
       <a className={s.community} href="/community" onClick={() => trackEvent('play_community_click',{experience:'calendar'})}>Learn to build with me →</a>
     </div>
-    <dialog ref={dialog} className={s.gift} aria-labelledby="gift-title" onClick={e => { if(e.target === dialog.current) dialog.current.close(); }}>
+    <dialog ref={dialog} className={app ? s.preview : s.gift} aria-labelledby="gift-title" onClick={e => { if(e.target === dialog.current) dialog.current.close(); }}>
       <article key={day}>
         <button type="button" className={s.close} aria-label="Close door" onClick={() => dialog.current?.close()}>×</button>
         <small>DECEMBER {day}</small>
-        <h2 id="gift-title">{title}</h2>
-        {!locked && day === 11 && <Image src="/links/crane.webp" width={128} height={111} alt="" />}
-        {!locked && day === 12 && <Image src="/links/ornament.webp" width={130} height={130} alt="Golden retriever ornament" />}
-        <p>{locked ? 'Come back December ' + day + ' to open this one.' : message}</p>
-        {!locked && day <= 10 && <button className={s.cta} onClick={() => open(day + 1)}>Next door →</button>}
-        {!locked && day === 11 && <a className={s.cta} href="/play/wishes" onClick={() => trackEvent('play_launch',{experience:'wishes',source:'calendar'})}>Open the ocean →</a>}
-        {!locked && day === 12 && <a className={s.cta} href="/play/ornaments" onClick={() => trackEvent('play_launch',{experience:'ornaments',source:'calendar'})}>Make an ornament →</a>}
-        {!locked && day > 12 && <>
-          <button className={s.cta} onClick={copy}>Copy prompt</button>
-          <p role="status">{status}</p>
-          <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Try it in ChatGPT →</a>
+        {app ? <AppCard app={app} titleId="gift-title"
+          onLaunch={() => trackEvent('play_launch', { experience: app.id, source: 'calendar' })} /> : <>
+          <h2 id="gift-title">{title}</h2>
+          <p>{locked ? 'Come back December ' + day + ' to open this one.' : message}</p>
+          {!locked && day <= 10 && <button className={s.cta} onClick={() => open(day + 1)}>Next door →</button>}
+          {!locked && day > 12 && <>
+            <button className={s.cta} onClick={copy}>Copy prompt</button>
+            <p role="status">{status}</p>
+            <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Try it in ChatGPT →</a>
+          </>}
         </>}
       </article>
     </dialog>

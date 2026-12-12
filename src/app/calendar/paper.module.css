@@ -94,3 +94,11 @@
 .door { scroll-margin-block: 30svh }
 .door:target:focus { outline: 3px solid #fff; outline-offset: 2px }
 .door:target:focus::after { border-top-color:#ffcf84; border-left-color:#ffcf84 }
+.preview {margin:auto;border:0;background:none;color:var(--cream);width:min(92vw,480px);max-height:94dvh;padding:0}
+.preview::backdrop {background:#03130fdb;backdrop-filter:blur(5px)}
+.preview article {padding:5px}
+.preview small {display:flex;height:46px;align-items:center;letter-spacing:.16em;font-size:12px;font-weight:600}
+.preview .close {top:4px;right:0;cursor:pointer;line-height:1}
+.preview a {margin:0;box-shadow:0 18px 38px #0004;padding-block:clamp(26px,5svh,45px)}
+.preview a:focus-visible,.preview button:focus-visible {outline:2px solid #ffeab5;outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){.preview[open] article{animation:unfold .3s ease-out}}

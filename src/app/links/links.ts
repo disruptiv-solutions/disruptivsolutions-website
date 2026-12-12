@@ -1,12 +1,26 @@
 import { IAN_COMMUNITY_URL } from '@/lib/ian-community';
 
-// Change the featured destination here. The order below is the display order.
-export const feature = {
-  id: 'wishes',
-  title: 'A Thousand Wishes',
-  action: 'Make a wish',
-  href: '/play/wishes',
-};
+import type { AppDetails } from './AppCard';
+
+const appDays = {
+  11: {
+    id: 'wishes',
+    title: 'A Thousand Wishes',
+    action: 'Make a wish',
+    href: '/play/wishes',
+    description: 'Leave a wish for a stranger. Open one for yourself.',
+  },
+  12: {
+    id: 'ornaments',
+    title: 'The Ornament Tree',
+    action: 'Make an ornament',
+    href: '/play/ornaments',
+    description: 'Turn one photo into a keepsake for our community tree.',
+  },
+} satisfies Record<number, AppDetails>;
+
+export const feature = appDays[11];
+export const calendarApps: Partial<Record<number, AppDetails>> = appDays;
 
 const email = 'ian@ianmcdonald.ai';
 
