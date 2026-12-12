@@ -113,7 +113,7 @@ let wishTotal
 function showTotal(total){
  if(!Number.isSafeInteger(total)||total<0)return
  wishTotal=total
- $('wish-total').textContent=total.toLocaleString()+(total===1?' wish made':' wishes made')
+ $('wish-total').textContent=total.toLocaleString()+(total===1?' wish afloat':' wishes afloat')
  $('wish-total').hidden=false
 }
 async function more(refresh=false){
@@ -338,6 +338,7 @@ $('send').onclick=async()=>{
   showTotal(wishTotal+1)
   measure('wish_sent');items.unshift(current);offset=0;draw();words.value=''
   const box=paperBox();page('home');await animate(findCrane(),false,box)
+  if(motion())$('wish-total').animate([{transform:'translateY(4px)',opacity:.35},{transform:'none',opacity:.8}],{duration:550,easing:'ease-out'})
   toast('Your wish is afloat.')
   if(inviteOnce()){
    $('social').classList.add('inviting')

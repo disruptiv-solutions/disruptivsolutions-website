@@ -56,7 +56,7 @@ export function attachCalendar(link) {
 
   const refresh = () => render();
   refresh();
-  const timer = setInterval(() => { if (!document.hidden) render(true); }, 5000);
+  const timer = setInterval(() => { if (!document.hidden) render(true); }, link.closest('.ocean-header') && matchMedia('(max-width:749px)').matches ? 6500 : 5000);
   const controller = new AbortController();
   const options = { signal: controller.signal };
   for (const event of ['storage', 'pageshow', 'focus']) window.addEventListener(event, refresh, options);

@@ -184,3 +184,19 @@ h1{font-size:min(10vw,11svh);margin:6svh 0 2.5svh}
  #share{font-size:12px}
  #reading .read-actions .action{font-size:20px}
 }
+
+/* The paper moon balances the right-hand controls on narrow screens. */
+@media(max-width:749px){
+ #wish-actions,#social{justify-content:flex-end}
+ #wish-actions{margin-top:4.5svh}
+ #make{font-size:clamp(23px,min(7.3vw,4svh),34px)}
+ #social{margin-top:2px;gap:10px}
+ #wish-total{padding-left:10px}
+ .moon{right:auto;left:5%;width:min(30vw,16svh);top:-3%}
+}
+@media(max-width:749px) and (max-height:740px){
+ #wish-actions{margin-top:3svh}
+ #social{margin-top:0;gap:7px}
+ #wish-total{padding-left:7px}
+ .moon{width:min(27vw,15svh);left:4%;top:0}
+}
