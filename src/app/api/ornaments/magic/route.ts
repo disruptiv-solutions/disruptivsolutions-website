@@ -4,7 +4,7 @@ import { initFirebaseAdmin } from '@/lib/firebase-admin';
 
 export const maxDuration=180;
 // Keep the public sharing key independent of paid image editing.
-const magicKey=process.env.ORNAMENT_OPENAI_API_KEY;
+const magicKey=process.env.ORNAMENT_OPENAI_API_KEY?.trim() || process.env.ornamentimagekey?.trim();
 const reply=(data:object,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
 const fail=(error:string,status=422)=>reply({error},status);
 const unavailable=()=>fail('Magic is taking a break. Your original is still available.',503);
