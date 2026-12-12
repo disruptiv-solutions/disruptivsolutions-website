@@ -13,6 +13,8 @@ export function attachCalendar(link) {
   const home = link.getAttribute('href');
   const badge = date.textContent;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const paper = new Image();
+  if (!motion.matches && decemberDay(new Date()) <= 25) paper.src = "/calendar-paper.webp";
   let index = 0;
   let lastDay;
   let opened = false;
@@ -48,7 +50,7 @@ export function attachCalendar(link) {
       if (date.textContent !== number) date.textContent = number;
       if (label.textContent !== title) label.textContent = title;
     };
-    if (advance && !motion.matches && label.textContent !== title) crumple(link, swap);
+    if (advance && !motion.matches && paper.naturalWidth && label.textContent !== title) crumple(link, paper, swap);
     else swap();
   }
 
@@ -62,74 +64,38 @@ export function attachCalendar(link) {
   return () => { clearInterval(timer); controller.abort(); };
 }
 
-// A small, deterministic mesh keeps the same creases on the way in and out.
-function crumple(link, swap) {
+// Eight illustrated stops, played forward and backward with a hold at the ball.
+function crumple(link, paper, swap) {
   const sheet = document.createElement('canvas');
   const ctx = sheet.getContext('2d');
   if (!ctx) { swap(); return; }
-  const w = link.clientWidth, h = link.clientHeight;
-  sheet.width = w * 2;
-  sheet.height = h * 2;
+  const width = sheet.width = link.clientWidth * 2;
+  sheet.height = 112;
   sheet.setAttribute('aria-hidden', 'true');
   link.append(sheet);
-  let seed = 71;
-  const noise = () => (seed = seed * 16807 % 2147483647) / 2147483647 - .5;
-  const cols = 10, rows = 5;
-  const vertices = [];
-  for (let y = 0; y <= rows; y++) {
-    for (let x = 0; x <= cols; x++) {
-      const u = (x + (x && x < cols ? noise() * .8 : 0)) / cols - .5;
-      const v = (y + (y && y < rows ? noise() * .8 : 0)) / rows - .5;
-      const radius = 37 / Math.max(1, Math.hypot(u, v) * 1.85);
-      vertices.push({ x: u*w, y: v*h, endX: u*radius + noise()*8,
-        endY: v*radius + noise()*7, depth: noise()*12, shade: noise()*75 - v*34 });
-    }
-  }
-  function draw(t) {
-    ctx.setTransform(2, 0, 0, 2, w, h);
-    ctx.clearRect(-w/2, -h/2, w, h);
-    ctx.rotate(-.21*t);
-    const points = vertices.map(p => [
-      p.x*(1-t) + p.endX*t + p.depth*Math.sin(Math.PI*t),
-      p.y*(1-t) + p.endY*t + p.depth*Math.sin(Math.PI*t)*.5
-    ]);
-    function facet(a,b,c,red=false) {
-      const shade = Math.round(vertices[a].shade * Math.sqrt(t));
-      ctx.fillStyle = ctx.strokeStyle = red ? '#e2202a' :
-        'rgb(' + (239+shade) + ',' + (231+shade) + ',' + (224+shade) + ')';
-      ctx.lineWidth = .75;
-      ctx.beginPath();
-      ctx.moveTo(...points[a]);
-      ctx.lineTo(...points[b]);
-      ctx.lineTo(...points[c]);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-    }
-    for (let i=0; i<rows*(cols+1); i++) {
-      if (i%(cols+1)===cols) continue;
-      const j=i+cols+1;
-      facet(i,i+1,j);
-      facet(j+1,j,i+1,j+1===points.length-1);
-    }
-    link.style.setProperty('--ink-opacity', Math.max(0, 1-t*3));
-    link.style.setProperty('--ink-scale', 1-t);
-  }
   link.setAttribute('data-folding','');
   const start = performance.now();
   let frame = -1;
   function tick(now) {
-    const next = Math.max(0, Math.min(16, Math.floor((now-start)/50)));
-    if (next >= 8 && frame < 8) swap();
-    if (next === 16) {
+    const step = Math.max(0, Math.floor((now - start) / 60));
+    if (step >= 8 && frame < 8) swap();
+    if (step >= 17) {
       sheet.remove();
       link.removeAttribute('data-folding');
-      link.style.removeProperty('--ink-scale');
       link.style.removeProperty('--ink-opacity');
+      link.style.removeProperty('--ink-scale');
       return;
     }
-    if (next !== frame) draw(Math.sin(Math.PI*next/16) ** 2);
-    frame = next;
+    if (step !== frame) {
+      const pose = Math.min(step, 7, 16-step);
+      // Fit the flat ticket to the link, preserving the round silhouette at the end.
+      const size = width + (360 - width) * (pose / 7) ** 2;
+      ctx.clearRect(0, 0, width, 112);
+      ctx.drawImage(paper, 0, pose * 112, 360, 112, (width-size)/2, 0, size, 112);
+      link.style.setProperty('--ink-opacity', Math.max(0, 1-pose/3));
+      link.style.setProperty('--ink-scale', 1-pose*.05);
+      frame = step;
+    }
     requestAnimationFrame(tick);
   }
   tick(start);

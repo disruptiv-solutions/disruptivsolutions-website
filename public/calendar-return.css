@@ -3,7 +3,7 @@ a.calendar-return {
   position:relative;display:inline-flex;align-items:center;justify-content:center;
   flex:none;gap:9px;min-height:44px;padding:8px 18px 8px 12px;
   box-sizing:border-box;pointer-events:auto;white-space:nowrap;
-  background:#efe7e0;color:#16181a;text-decoration:none;
+  background:#efe7e0 url(/calendar-ticket.webp) center/100% 100% no-repeat;color:#16181a;text-decoration:none;
   font:600 14px/1.2 var(--font-montserrat,M),sans-serif;letter-spacing:-.02em;
   border-radius:5px 5px 0 5px;box-shadow:inset 0 0 0 1px #16181a24;
   clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);
@@ -17,7 +17,7 @@ a.calendar-return {
   border:1px solid #16181a54;border-top:6px solid #e2202a;border-radius:3px;
   background:#fffcf8;font:700 14px/1 var(--font-rosario,R),sans-serif;
 }
-a.calendar-return:hover { background:#fffbf7 }
+a.calendar-return:hover { filter:brightness(1.05) }
 a.calendar-return:focus-visible { outline:3px solid #1972af;outline-offset:-4px }
 a.calendar-return {width:216px;height:46px}
 .calendar-return .calendar-date {flex:none;position:relative;transform-origin:50% 15%}
@@ -34,4 +34,4 @@ a.calendar-return {width:216px;height:46px}
 a.calendar-return[data-folding] {background:transparent;box-shadow:none;clip-path:none}
 .calendar-return[data-folding]::after {display:none}
 .calendar-return[data-folding] span {z-index:1;opacity:var(--ink-opacity);transform:scaleX(var(--ink-scale))}
-.calendar-return canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.calendar-return canvas {position:absolute;left:0;top:50%;transform:translateY(-50%);width:100%;height:56px;pointer-events:none}
