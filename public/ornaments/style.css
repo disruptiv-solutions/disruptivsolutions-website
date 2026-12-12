@@ -237,3 +237,44 @@ body:has(.viewing) #status{z-index:11}
  #dock,#treetop{transition:opacity .2s}
  .viewing.returning ~ #forest :is(#dock,#treetop){opacity:1}
 }
+
+/* Keep publishing prominent and editing optional. */
+#customize{font-size:14px;color:#ffdfa2;margin:0 auto 6px}
+#customize span{display:inline-block;margin-left:4px}
+#customize[aria-expanded=true] span{transform:rotate(180deg)}
+#hang,.secondary{width:100%;max-width:390px;margin-inline:auto}
+#hang{font-size:clamp(19px,6vw,25px);padding:15px 6px}
+.secondary{display:flex;gap:10px;margin-top:12px}
+#done .secondary button{display:flex;align-items:center;justify-content:center;gap:10px;margin:0;padding:0 10px;border:1px solid #f6ede34f;border-radius:8px;background:#05251f75}
+#share{flex:1}
+#more{width:50px;letter-spacing:2px}
+#options button{display:block;width:100%;min-height:50px}
+#options button:not(.link){border-bottom:1px solid #13292222}
+#options h2{margin-bottom:18px}
+#done:not([hidden]) ~ #browse{font-size:14px;margin-top:12px}
+#celebrate{position:relative;margin-bottom:10px}
+#celebrate #shareTree{min-width:min(70vw,276px)}
+#dismiss{position:absolute;top:50%;transform:translateY(-50%);left:100%;font-size:24px;width:44px}
+#forest:has(#celebrate:not([hidden])) #tree-tip{color:#ffda92;font-weight:600;font-size:16px}
+@media(prefers-reduced-motion:no-preference){
+ #celebrate{animation:appear .4s .85s backwards}
+}
+@media(max-width:819px),(max-aspect-ratio:1/1){
+ #studio:has(#done:not([hidden])) #stage{height:clamp(164px,34svh,390px)}
+ #compare button{padding-inline:clamp(10px,4vw,19px)}
+ body:has(#studio:not([hidden]) #done:not([hidden])){padding-bottom:max(24px,env(safe-area-inset-bottom))}
+}
+@media(max-height:700px) and (max-width:819px){
+ #studio:has(#done:not([hidden])) #stage{height:29svh;min-height:140px}
+ #studio:has(#done:not([hidden])) h1 br{display:none}
+ #studio:has(#done:not([hidden])) h1{font-size:clamp(23px,7vw,34px)}
+ #done:not([hidden]) ~ #browse{margin-top:3px}
+}
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+ #hang,.secondary{margin-left:0}
+}
+@media(max-width:819px){
+ body:has(#studio:not([hidden]) #done:not([hidden])) .winter img{right:4%;bottom:1svh;width:clamp(44px,13vw,70px)}
+ body:has(#forest:not([hidden]) #celebrate:not([hidden])) .winter img{bottom:18px;right:3%}
+}
+#dismiss{border-radius:50%;background:#062822ee;border:1px solid #ffdfa24a;margin-left:2px}

@@ -12,7 +12,18 @@ function message(text){
 function clearLink(){
  if(location.search)history.replaceState(null,'',location.pathname)
 }
+function customize(open){
+ $('magicBar').hidden=!open
+ $('customize').setAttribute('aria-expanded',String(open))
+}
+$('customize').onclick=()=>customize($('magicBar').hidden)
+$('more').onclick=()=>$('options').showModal()
+$('options').addEventListener('click',e=>{
+ if(e.target.closest('button'))$('options').close()
+},true)
 function mode(which){
+ customize(false)
+ $('browse').hidden=which==='done'&&listed
  for(const id of ['selected','done','visitor'])$(id).hidden=id!==which
  $('preview').hidden=which!=='selected'
  $('piece').hidden=which==='selected'
@@ -121,7 +132,7 @@ $('enhance').onclick=async()=>{
    job.enhanced={canvas:result.canvas}}finally{URL.revokeObjectURL(url)}
   job.source=null
   if(project!==job)return
-  if(!busy&&!$('consent').open&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
+  if(!busy&&!document.querySelector('dialog[open]')&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
   else message('Your Magic version is ready. Compare it on your ornament.')
  }catch(e){
   if(project===job)message(e.name==='Error'?e.message:fallback)
@@ -179,9 +190,9 @@ let listed=false
 function setSaved(id,isPublic=false){
  active=id;listed=isPublic
  if(project)Object.assign(project[project.version],{id,listed})
- $('hang').textContent=listed?'View tree':'Hang on the tree'
+ $('hang').textContent=listed?'View community tree':'Hang on the community tree'
  $('disable').hidden=!active||listed
- $('privacy').textContent=listed?'On the community tree.':active?'Only people with the link can view this ornament.':'Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.'
+ if(!$('done').hidden)$('browse').hidden=listed
 }
 async function storeOrnament(visibility){
  const id=crypto.randomUUID(),token=crypto.randomUUID()
@@ -189,13 +200,16 @@ async function storeOrnament(visibility){
  await request('','POST',{id,token,visibility,photo:art.toDataURL('image/webp',.88)})
  setSaved(id,visibility==='tree')
 }
-$('share').onclick=async()=>{
+$('share').onclick=()=>active?shareLink(active):$('linkConsent').showModal()
+$('cancelLink').onclick=()=>$('linkConsent').close()
+$('makeLink').onclick=async()=>{
+ $('linkConsent').close()
  if(busy)return
  if(!active){
-  lock(true);$('share').textContent='Making a link…'
+  lock(true);$('shareLabel').textContent='Making a link…'
   try{await storeOrnament('link')}
   catch(e){message(e.message);return}
-  finally{lock(false);$('share').textContent='Share ornament'}
+  finally{lock(false);$('shareLabel').textContent='Share ornament'}
  }
  await shareLink(active)
 }
@@ -220,6 +234,12 @@ function sound(){
   tone.start(start);tone.stop(start+1.45)
  }
 }
+function celebration(show){
+ $('celebrate').hidden=!show
+ $('pick').hidden=show
+}
+$('shareTree').onclick=()=>shareLink(active)
+$('dismiss').onclick=()=>{celebration(false);$('pick').focus({preventScroll:true})}
 function arrive(button){
  button.classList.add('arrival')
  sound()
@@ -227,7 +247,7 @@ function arrive(button){
  const crown=button.parentElement
  crown.style.transformOrigin=button.style.left+' '+button.style.top
  crown.animate([{transform:'scale(1)'},{transform:'scale(1.24)',offset:.4},{transform:'scale(1.24)',offset:.58},{transform:'scale(1)'}],{duration:1900,easing:'ease-in-out'})
- button.animate([{translate:'0 -65%',opacity:0},{translate:'0 0',opacity:1}],{duration:850,easing:'ease-out'})
+ button.animate([{translate:'0 -65%',opacity:0,rotate:'-15deg'},{translate:'0 0',opacity:1,rotate:'8deg',offset:.52},{rotate:'-4deg',offset:.78},{rotate:'0deg'}],{duration:1200,easing:'ease-out'})
 }
 
 // Keep canvases only near the viewport. The button remains in place while offscreen.
@@ -335,7 +355,7 @@ addEventListener('scroll',scheduleScroll,{passive:true})
 addEventListener('resize',scheduleScroll)
 $('treetop').onclick=()=>scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
 async function tree(arrival=null){
- clearLink();leaveViewer()
+ clearLink();leaveViewer();celebration(false)
  nearby.disconnect();branches.disconnect()
  const state=grove={seen:new Set(),rows:[],arrival}
  $('tree').replaceChildren()
@@ -360,7 +380,10 @@ async function tree(arrival=null){
   $('tree').classList.toggle('growing',!!data.next||data.items.length>9)
   $('goal').hidden=!Number.isInteger(data.total)
   if(!$('goal').hidden)$('goal').textContent=data.total.toLocaleString()+' of 1,000 ornaments hung'
-  $('tree-tip').textContent=arrival&&data.items.some(item=>item.id===arrival)?'Your ornament is on the tree!':data.next?'Tap to open · Scroll for more':'Tap an ornament to open it'
+  if(arrival){
+   celebration(true)
+   $('tree-tip').textContent='You’re part of the tree. ❤️'
+  }else $('tree-tip').textContent=data.next?'Tap to open · Scroll for more':'Tap an ornament to open it'
   if(!data.next&&data.items.length<4)data.items.push({id:'example',thumb:'/ornaments/pup.webp'})
   appendBatch(state,data)
   scheduleScroll()

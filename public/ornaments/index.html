@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/ornaments/style.css?v=8">
-<script type="module" src="/ornaments/app.js?v=7"></script>
+<link rel="stylesheet" href="/ornaments/style.css?v=9">
+<script type="module" src="/ornaments/app.js?v=9"></script>
 </head>
 <body>
 <div class="winter" aria-hidden="true"><div class="snow"></div><div class="grove"></div><img src="/ornaments/crane.webp" width="96" height="96" alt=""></div>
@@ -35,18 +35,19 @@
 <button class="link" id="replace">Change photo</button>
 </div>
 <div id="done" hidden>
-<div id="magicBar">
+<button id="customize" aria-expanded="false" aria-controls="magicBar">✦ Customize <span aria-hidden="true">⌄</span></button>
+<div id="magicBar" hidden>
 <button id="magic">✦ Add a little magic</button>
 <span hidden role="status" id="working"></span>
 <div id="compare" role="group" aria-label="Choose your ornament">
 <button id="original">Original</button><button id="polished">Polished</button><button hidden id="enhanced">✦ Magic</button>
 </div>
 </div>
-<button class="primary" id="share">Share ornament</button>
-<small id="privacy">Sharing saves the cutout after an OpenAI safety check. Anyone with the link can view it.</small>
-<div><button class="link" id="save">Save image</button><button class="link" id="hang">Hang on the tree</button></div>
-<button class="link" id="disable" hidden>Disable link</button>
-<button class="link" id="again">Make another</button>
+<button class="primary" id="hang">Hang on the community tree</button>
+<div class="secondary">
+<button id="share"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg><span id="shareLabel">Share ornament</span></button>
+<button id="more" aria-label="More options" aria-haspopup="dialog">•••</button>
+</div>
 </div>
 <div id="visitor" hidden>
 <button id="closeView" aria-label="Close ornament" hidden>×</button>
@@ -66,6 +67,10 @@
 <div id="tree"></div>
 <div id="loadPoint" hidden><span id="progress" role="status"></span><button id="retry" class="link" hidden>Try again</button></div>
 <div id="dock">
+<div id="celebrate" hidden>
+<button id="shareTree" class="primary">Share my ornament</button>
+<button id="dismiss" aria-label="Dismiss share suggestion">×</button>
+</div>
 <button class="link" id="back" hidden>Back to my ornament</button>
 <button class="primary" id="pick">+ Make an ornament</button>
 </div>
@@ -73,6 +78,19 @@
 </section>
 <p role="status" id="status" hidden></p>
 </main>
+<dialog id="options" aria-labelledby="optionsTitle">
+<h2 id="optionsTitle">More options<b>.</b></h2>
+<button id="save">Save image</button>
+<button id="again">Make another</button>
+<button id="disable" hidden>Disable link</button>
+<button class="link" id="closeOptions">Close</button>
+</dialog>
+<dialog id="linkConsent" aria-labelledby="linkTitle">
+<h2 id="linkTitle">Share by link?</h2>
+<p>We’ll send the cutout to OpenAI for a safety check and save it. Anyone with the link can see it. It stays off the public tree until you hang it.</p>
+<button class="primary" id="makeLink">Create link and share</button>
+<button class="link" id="cancelLink">Cancel</button>
+</dialog>
 <dialog id="explain" aria-labelledby="magicTitle">
 <h2 id="magicTitle">A little magic<b>.</b></h2>
 <p>OpenAI can tidy the edges or fill in a clipped ear or paw. It may guess wrong. You can always switch back to the original.</p>
