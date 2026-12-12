@@ -130,15 +130,7 @@ h1{font-size:min(10vw,11svh);margin:6svh 0 2.5svh}
  #ocean .waves{top:10%;height:125%}
 }
 @media(prefers-reduced-motion:reduce){#ocean{--pull:0px!important}}
-#sound{position:fixed;z-index:4;top:max(2.8svh,env(safe-area-inset-top));right:5vw;display:flex;align-items:center;gap:7px;padding:0 10px;min-height:44px;font-size:14px;font-weight:600}
 
-#sound i{display:none;height:16px;gap:3px;align-items:center}
-#sound b{display:block;width:2px;height:14px;background:var(--cream);animation:levels .92s ease-in-out infinite alternate}
-#sound b:nth-child(2){animation-delay:-.68s;height:18px}
-#sound b:last-child{animation-delay:-.35s;height:12px}
-#sound[aria-pressed=true] i{display:flex}
-#sound[aria-pressed=true] svg{display:none}
-@keyframes levels{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 .moon{overflow:hidden;pointer-events:none;animation:moonrise 9s ease-in-out alternate infinite}
 @keyframes moonrise{from{transform:translateY(-46%)}to{transform:translateY(-58%)}}
 .passing{position:absolute;left:0;top:22%;width:22%;aspect-ratio:1.15;background:center/contain url('/wishes/c0.webp') no-repeat;filter:brightness(.14) saturate(.45);transform:translateX(-120%);animation:passMoon 24s linear infinite}
@@ -168,15 +160,12 @@ h1{font-size:min(10vw,11svh);margin:6svh 0 2.5svh}
 .ocean-header{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #wish-actions{display:flex;align-items:center;gap:clamp(12px,4vw,28px);margin-top:3.7svh}
 #wish-actions .action{margin:0}
-#wish-actions #sound{position:static;justify-content:center;width:94px;padding:0}
 @media(max-width:540px){
  .ocean-header .calendar-return{width:clamp(144px,44vw,190px);font-size:13px}
  .ocean-header .calendar-label{max-width:none}
 }
 @media(max-width:365px){
  .hero .logo{font-size:6vw}
- #wish-actions #sound{width:44px}
- #wish-actions #sound span{display:none}
 }
 #social{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:14px;line-height:1.35}
 #share-app{display:flex;align-items:center;text-align:left;min-height:44px;gap:7px;font-weight:600}

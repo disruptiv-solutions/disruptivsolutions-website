@@ -25,8 +25,6 @@ function toast(t){
 function page(name){
  if(name==='choose')measure('wish_start')
  if(name==='gallery')measure('wish_gallery')
- if(name==='home')$('wish-actions').append($('sound'))
- else document.body.prepend($('sound'))
  document.body.dataset.page=name
  for(const id of ['home','choose','note','gallery'])$(id).hidden=id!==name
  $('toast').hidden=true
@@ -365,26 +363,33 @@ function resetShare(){
  $('social').classList.remove('inviting')
  shareLabel.textContent='Share'
 }
-$('share-app').onclick=async()=>{
- const url=document.querySelector('link[rel=canonical]').href
+async function shareLink(wishId){
+ const link=new URL(document.querySelector('link[rel=canonical]').href)
+ if(wishId)link.searchParams.set('wish',wishId)
+ const payload={title:'A Thousand Wishes',url:link.href}
+ // Invoke the native sheet within the tap so the browser retains user activation.
  try{
-  await navigator.clipboard.writeText(url)
-  toast('App link copied')
-  measure('wish_app_copy')
- }catch{
-  prompt('Copy the A Thousand Wishes link',url)
+  if(navigator.share && (!navigator.canShare||navigator.canShare(payload))){
+   await navigator.share(payload)
+   measure(wishId?'wish_share':'wish_app_share')
+   return true
+  }
+ }catch(e){
+  if(e.name==='AbortError')return false
  }
- inviteOnce()
- resetShare()
-}
-$('share').onclick=async()=>{
- const url=location.origin+'/play/wishes?wish='+encodeURIComponent(current.id)
  try{
-  if(navigator.share)await navigator.share({title:'A Thousand Wishes',url})
-  else{await navigator.clipboard.writeText(url);toast('Link copied')}
-  measure('wish_share')
- }catch(e){if(e.name!=='AbortError')prompt('Copy this wish link',url)}
+  await navigator.clipboard.writeText(link.href)
+  toast(wishId?'Wish link copied':'App link copied')
+  measure(wishId?'wish_share':'wish_app_copy')
+ }catch{
+  prompt(wishId?'Copy this wish link':'Copy the A Thousand Wishes link',link.href)
+ }
+ return true
 }
+$('share-app').onclick=async()=>{
+ if(await shareLink()){inviteOnce();resetShare()}
+}
+$('share').onclick=()=>shareLink(current.id)
 document.addEventListener('keydown',e=>{
  if(busy)return
  if(e.key==='Escape'&&!$('note').hidden)$('return').click()
