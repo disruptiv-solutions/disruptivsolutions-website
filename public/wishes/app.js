@@ -25,6 +25,8 @@ function toast(t){
 function page(name){
  if(name==='choose')measure('wish_start')
  if(name==='gallery')measure('wish_gallery')
+ if(name==='home')$('wish-actions').append($('sound'))
+ else document.body.prepend($('sound'))
  document.body.dataset.page=name
  for(const id of ['home','choose','note','gallery'])$(id).hidden=id!==name
  $('toast').hidden=true

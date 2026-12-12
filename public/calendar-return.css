@@ -30,3 +30,8 @@ a.calendar-return {width:216px;height:46px}
   a.calendar-return {width:134px;font-size:12px;gap:7px;padding:4px 12px 4px 8px}
   .calendar-return .calendar-label {max-width:83px}
 }
+/* Keep the hit area still while the paper folds inside it. */
+a.calendar-return[data-folding] {background:transparent;box-shadow:none;clip-path:none}
+.calendar-return[data-folding]::after {display:none}
+.calendar-return[data-folding] span {z-index:1;opacity:var(--ink-opacity);transform:scaleX(var(--ink-scale))}
+.calendar-return canvas {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
