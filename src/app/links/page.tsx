@@ -1,9 +1,11 @@
 import type { Metadata } from 'next';
 import Bio from './Bio';
-import { feature } from './links';
+import { decemberDay } from '../../../public/calendar-return.js';
+
+export const dynamic = 'force-dynamic';
 
 const title = 'Ian McDonald AI | Links';
-const description = 'Explore ' + feature.title + ', join my community, grab free AI guides or book a talk.';
+const description = 'Explore the 25 Days of AI calendar, try my apps, join my community, grab free AI guides or book a talk.';
 export const metadata: Metadata = {
   title, description,
   alternates: { canonical: '/links' },
@@ -11,5 +13,5 @@ export const metadata: Metadata = {
 };
 
 export default function LinksPage() {
-  return <Bio />;
+  return <Bio initialDay={decemberDay(new Date())} />;
 }

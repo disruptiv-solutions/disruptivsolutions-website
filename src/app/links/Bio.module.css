@@ -81,3 +81,60 @@
   .hero[data-app=ornaments] img{animation:swing 4.6s ease-in-out infinite alternate}
   @keyframes swing {from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
 }
+
+.list { grid-template-columns:minmax(0,1fr); container-type:inline-size }
+.page .advent {
+  display:flex; flex-direction:column; align-items:flex-start;
+  position:relative; isolation:isolate; overflow:hidden;
+  aspect-ratio:4/3; width:100%; padding:7cqw 6cqw; color:#fff3e4;
+  border-radius:6px; box-shadow:0 4px 8px #16181a26;
+  background:radial-gradient(ellipse at 76% 32%,#41705b85,transparent 63%),
+    linear-gradient(130deg,#153b30df,#08201ce8),url(/links/night.webp);
+}
+.date {font-size:clamp(10px,3.25cqw,14px); text-transform:uppercase; letter-spacing:.15em; font-weight:600}
+.advent strong {
+  font:700 14.4cqw/.91 var(--font-rosario),sans-serif;
+  letter-spacing:-.055em; -webkit-text-stroke:.035em; margin-top:4cqw;
+}
+.advent b {color:#ff5156}
+.advent img {position:absolute;width:39%;height:auto;right:3%;top:0;filter:drop-shadow(1px 5px 4px #04181270)}
+.doors {
+  position:absolute;display:grid;grid-template-columns:repeat(5,1fr);
+  gap:.72cqw;width:36%;right:5%;bottom:6%;rotate:4deg;
+  filter:drop-shadow(0 4px 3px #00140f80);
+}
+.doors span {
+  display:grid;place-items:center;aspect-ratio:1.08;
+  font:700 3.7cqw/1 var(--font-rosario),sans-serif;
+  background:var(--paper) url(/learn/android-home/assets/brand/paper.webp) center/230px;
+  background-blend-mode:multiply; color:var(--ink);clip-path:polygon(0 0,100% 1%,100% 80%,82% 100%,1% 99%);
+}
+.doors span:nth-child(even),.doors span:last-child {background-color:#db2029;color:white}
+.doors span[data-today=true] {background-color:#ffd27b;color:var(--ink);scale:1.19;rotate:-8deg;z-index:1}
+.advent .action {margin-top:auto;font-size:clamp(12px,3.7cqw,16px);padding:10px 3cqw;min-height:44px}
+.advent:hover .action {background:#b81722}
+.snow,.snow::after {position:absolute;content:'';inset:-120px 0 0;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle at 9px 28px,#fff9 1px,transparent 1.6px),radial-gradient(circle at 60px 80px,#fff7 .8px,transparent 1.3px);
+  background-size:99px 120px}
+.snow::after {background-size:156px 120px;background-position:26px 22px}
+.controls {display:flex;align-items:center;margin:9px 0 4px}
+.controls h2 {font:700 24px/1 var(--font-rosario),sans-serif;letter-spacing:-.04em;margin-right:auto}
+.controls button {font:500 23px/1 sans-serif;width:44px;height:44px;cursor:pointer}
+.controls button:disabled {opacity:.3;cursor:default}
+.rail {display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar {display:none}
+.rail .hero {flex:0 0 89%;scroll-snap-align:start;gap:12px;padding:21px 5%;margin-bottom:4px}
+.rail .hero:only-child {flex-basis:100%}
+.rail .hero:focus-visible {outline-color:#ffce72;outline-offset:-4px}
+.rail .hero strong {font-size:10cqw}
+.rail .hero[data-app=ornaments] strong {font-size:8.8cqw;width:60%}
+.rail .action {font-size:clamp(12px,3.65cqw,14px);padding:10px 3cqw}
+@media(prefers-reduced-motion:no-preference) {
+  .snow,.snow::after {animation:fall 12s linear infinite}
+  .snow::after {animation-duration:17s}
+  @keyframes fall {to{transform:translateY(120px)}}
+  .rail {scroll-behavior:smooth}
+}
+@container (max-width: 310px) {
+  .advent .action {padding-inline:2cqw;gap:3px}
+}

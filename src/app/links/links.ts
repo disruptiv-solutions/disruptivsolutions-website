@@ -19,7 +19,6 @@ const appDays = {
   },
 } satisfies Record<number, AppDetails>;
 
-export const feature = appDays[11];
 export const calendarApps: Partial<Record<number, AppDetails>> = appDays;
 
 const email = 'ian@ianmcdonald.ai';

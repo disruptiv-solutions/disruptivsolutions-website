@@ -4,7 +4,7 @@ const central = new Intl.DateTimeFormat('en-US', {
 
 export function decemberDay(date) {
   const [month, day, year] = central.format(date).split('/').map(Number);
-  return year > 2026 ? 26 : year === 2026 && month === 12 ? Math.min(day, 26) : 0;
+  return year > 2026 ? 32 : year === 2026 && month === 12 ? day : 0;
 }
 
 export function attachCalendar(link) {

@@ -1,11 +1,13 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
+import { decemberDay } from '../../../public/calendar-return.js';
 import AppCard from './AppCard';
 import Image from 'next/image';
 import Link from 'next/link';
 import { trackCommunityVisit, trackEvent } from '@/lib/analytics';
 import { IAN_SOCIAL_URLS } from '@/lib/ian-social-links';
-import { feature, links } from './links';
+import { calendarApps, links } from './links';
 import s from './Bio.module.css';
 
 const paths = {
@@ -27,7 +29,62 @@ function log(id: string, href: string) {
   if (id === 'community') trackCommunityVisit('links');
 }
 
-export default function Bio() {
+function AdventCard({ day }: { day: number }) {
+  const today = day <= 25;
+  const href = today ? '/calendar#today' : '/calendar';
+  return <a className={s.advent} href={href} onClick={() => log('calendar', href)}>
+    <span className={s.snow} aria-hidden="true" />
+    <span className={s.date}>{today ? 'December ' + day : 'December 2026'}</span>
+    <strong>25 Days<br/>of AI<b>.</b></strong>
+    <Image src="/links/santa-crane.webp" alt="" width={320} height={320} priority />
+    <span className={s.doors} aria-hidden="true">
+      {Array.from({ length: 25 }, (_, i) =>
+        <span key={i} data-today={day === i + 1}>{i + 1}</span>)}
+    </span>
+    <span className={s.action}>{today ? 'Open today’s gift' : 'Open calendar'} <Icon name="arrow"/></span>
+  </a>;
+}
+
+function Apps({ day }: { day: number }) {
+  const rail = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const apps = Object.entries(calendarApps).flatMap(([n, app]) =>
+    app && Number(n) <= day ? [app] : []).reverse();
+  if (!apps.length) return null;
+
+  function move(to: number) {
+    const el = rail.current;
+    if (!el) return;
+    el.scrollLeft = (el.scrollWidth - el.clientWidth) * to / (apps.length - 1);
+  }
+
+  return <section className={s.apps} aria-label="Featured apps">
+    <div className={s.controls}>
+      <h2>Try the apps</h2>
+      {apps.length > 1 && <>
+        <button type="button" aria-label="Previous app" disabled={index === 0} onClick={() => move(index - 1)}>←</button>
+        <button type="button" aria-label="Next app" disabled={index === apps.length - 1} onClick={() => move(index + 1)}>→</button>
+      </>}
+    </div>
+    <div className={s.rail} ref={rail} onScroll={({ currentTarget: el }) => {
+      const width = el.scrollWidth - el.clientWidth;
+      if (width) setIndex(Math.round(Math.max(0, Math.min(1, el.scrollLeft / width)) * (apps.length - 1)));
+    }}>
+      {apps.map(app => <AppCard key={app.id} app={app} onLaunch={() => log(app.id, app.href)} />)}
+    </div>
+  </section>;
+}
+
+export default function Bio({ initialDay }: { initialDay: number }) {
+  const [day, setDay] = useState(initialDay);
+  useEffect(() => {
+    const update = () => setDay(decemberDay(new Date()));
+    update();
+    const timer = setInterval(update, 30000);
+    return () => clearInterval(timer);
+  }, []);
+  const december = day > 0 && day <= 31;
+
   return <div className={s.page}>
     <div className={s.stack}>
       <header className={s.profile}>
@@ -36,8 +93,9 @@ export default function Bio() {
       </header>
       <p className={s.motto}>Build. Learn. Share.</p>
       <nav aria-label="Featured and useful links" className={s.list}>
-        <AppCard app={feature} onLaunch={() => log(feature.id, feature.href)} />
-        {links.map(({ id, title, href }) => (
+        {december && <AdventCard day={day} />}
+        <Apps day={day} />
+        {links.filter(link => !december || link.id !== 'calendar').map(({ id, title, href }) => (
           <a className={s.row} key={id} href={href} onClick={() => log(id, href)}>
             <Icon name={id} />{title}<Icon name="arrow" />
           </a>
