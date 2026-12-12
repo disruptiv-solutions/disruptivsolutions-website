@@ -24,7 +24,12 @@ export async function wishes(root:DocumentReference, action:string, url:URL, raw
       }
       if(snap.size<25)break;
     }
-    return json({items:items.slice(0,24),next:items.length>24?items[23].seq:null});
+    // Count all visitor submissions, independent of pagination and the starter cranes.
+    const total = url.searchParams.has('before') ? undefined :
+      await rows.where('owner','!=','editor').count().get()
+        .then(snapshot=>snapshot.data().count)
+        .catch(()=>undefined);
+    return json({items:items.slice(0,24),next:items.length>24?items[23].seq:null,total});
   }
   if(action==='wish'){
     const w=valid(id)?(await rows.doc(id).get()).data():null;

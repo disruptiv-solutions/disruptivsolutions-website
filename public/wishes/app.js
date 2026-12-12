@@ -111,8 +111,16 @@ function draw(){
  const revisiting=items.length&&items.slice(offset,offset+4).every(w=>seen.has(w.id))
  $('hint').textContent=!items.length?'No wishes yet':revisiting?'Wishes you’ve opened':'Tap to open · Swipe for more'
 }
+let wishTotal
+function showTotal(total){
+ if(!Number.isSafeInteger(total)||total<0)return
+ wishTotal=total
+ $('wish-total').textContent=total.toLocaleString()+(total===1?' wish made':' wishes made')
+ $('wish-total').hidden=false
+}
 async function more(refresh=false){
  const r=await api('feed'+(!refresh&&cursor?'?before='+cursor:''))
+ showTotal(r.total)
  cursor=r.next
  const ids=new Set(items.map(w=>w.id))
  const fresh=r.items.filter(w=>!blocked.includes(w.id)&&!ids.has(w.id))
@@ -285,7 +293,7 @@ async function openWish(w,b,fromGallery=false){
  $('note').hidden=false;$('compose').hidden=true;$('reading').hidden=false;$('return').textContent='×'
  const box=paperBox()
  $('note').hidden=true;$('note').style.cssText=''
- try{await animate(b,true,box)}finally{remember(w.id);note(false);busy=false;$('close').focus({preventScroll:true})}
+ try{await animate(b,true,box)}finally{remember(w.id);note(false);$('share').textContent=inviteOnce()?'Share this wish with someone who needs it':'Share wish';busy=false;$('close').focus({preventScroll:true})}
 }
 async function foldBack(){
  if(busy)return
@@ -329,11 +337,45 @@ $('send').onclick=async()=>{
  busy=true;words.blur();words.readOnly=true;$('send').disabled=true;$('return').disabled=true;$('send').textContent='Checking…'
  try{
   current=await api('new',{color,body:words.value})
+  showTotal(wishTotal+1)
   measure('wish_sent');items.unshift(current);offset=0;draw();words.value=''
   const box=paperBox();page('home');await animate(findCrane(),false,box)
-  toast('Your wish is afloat. Tap a crane to read one.')
+  toast('Your wish is afloat.')
+  if(inviteOnce()){
+   $('social').classList.add('inviting')
+   shareLabel.textContent='Share with someone who needs it'
+   setTimeout(resetShare,9000)
+  }
  }catch(e){$('error').textContent=e.message}
  finally{busy=false;words.readOnly=false;$('return').disabled=false;$('send').disabled=false;$('send').textContent='Fold my wish'}
+}
+// One invitation total, whichever happens first. Keep both links available afterwards.
+let invited=false
+function inviteOnce(){
+ if(invited)return false
+ invited=true
+ try{
+  if(localStorage.wishShareInvited)return false
+  localStorage.wishShareInvited='1'
+ }catch{}
+ return true
+}
+const shareLabel=$('share-app').querySelector('span')
+function resetShare(){
+ $('social').classList.remove('inviting')
+ shareLabel.textContent='Share'
+}
+$('share-app').onclick=async()=>{
+ const url=document.querySelector('link[rel=canonical]').href
+ try{
+  await navigator.clipboard.writeText(url)
+  toast('App link copied')
+  measure('wish_app_copy')
+ }catch{
+  prompt('Copy the A Thousand Wishes link',url)
+ }
+ inviteOnce()
+ resetShare()
 }
 $('share').onclick=async()=>{
  const url=location.origin+'/play/wishes?wish='+encodeURIComponent(current.id)
