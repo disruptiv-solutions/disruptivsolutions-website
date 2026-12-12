@@ -48,14 +48,8 @@ dialog p{font-size:15px;margin-bottom:20px}
  .tree-link{font-size:14px}
 }
 @media(max-width:350px){header>a:first-child{font-size:18px}}
-#magicBar{color:#ffdb97;margin-bottom:12px;min-height:44px}
-#working{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
-#working:before{content:"✦";margin-right:9px;font-size:20px}
-#compare{display:inline-flex;background:#03191688;border-radius:24px}
-#compare button{padding-inline:19px;margin:0;border-radius:24px;font-size:14px}
-#compare [aria-pressed=true]{background:#f9e7ca;color:#132922}
 @media(prefers-reduced-motion:no-preference){
- #working:before,.busy-magic #stage:before,.busy-magic #stage:after{animation:twinkle 1.5s ease-in-out infinite alternate}
+ .busy-magic #enhance span:first-child,.busy-magic #stage:before,.busy-magic #stage:after{animation:twinkle 1.5s ease-in-out infinite alternate}
  .busy-magic #stage:after{animation-delay:-1.5s}
  @keyframes twinkle{from{opacity:.45;transform:scale(.65)}to{transform:scale(1.3) rotate(90deg)}}
 }
@@ -63,11 +57,7 @@ dialog p{font-size:15px;margin-bottom:20px}
  #studio:has(#done:not([hidden])) #stage{height:clamp(176px,31svh,420px)}
  #studio:has(#done:not([hidden])) #tip{margin-bottom:0}
  #studio:has(#done:not([hidden])) h1{font-size:clamp(34px,5svh,54px)}
- #magicBar{margin-bottom:7px}
 }
-#magicBar{display:flex;flex-direction:column;align-items:center}
-#compare{order:-1}
-#compare button{padding-inline:clamp(9px,3.4vw,16px)}
 @media(min-width:820px) and (min-aspect-ratio:1/1){#magicBar{align-items:flex-start}}
 
 /* Paper landscape */
@@ -113,7 +103,6 @@ button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
  body{padding-bottom:clamp(92px,12svh,136px)}
  #studio:has(#done:not([hidden])) #stage{height:clamp(164px,26svh,362px)}
  #caption{margin-top:9px}
- #magicBar{margin-top:4px}
  .winter img{right:10%;width:clamp(52px,16vw,85px)}
 }
 @media(min-width:820px) and (min-aspect-ratio:1/1){
@@ -238,10 +227,18 @@ body:has(.viewing) #status{z-index:11}
  .viewing.returning ~ #forest :is(#dock,#treetop){opacity:1}
 }
 
-/* Keep publishing prominent and editing optional. */
-#customize{font-size:14px;color:#ffdfa2;margin:0 auto 6px}
-#customize span{display:inline-block;margin-left:4px}
-#customize[aria-expanded=true] span{transform:rotate(180deg)}
+/* Two styles, one primary action. */
+#magicBar{display:flex;flex-direction:column;align-items:center;margin:8px auto 11px;max-width:390px}
+#compare{display:flex;align-items:center;padding:3px;background:#031916ad;border:1px solid #f6ede33b;border-radius:28px;width:min(100%,296px)}
+#compare button{flex:1;min-height:44px;white-space:nowrap;font-size:15px;padding:0 4px;margin:0;border-radius:24px}
+#compare #enhance{flex:1.22;color:#ffdb97}
+#compare :is(#original,#enhance)[aria-pressed=true]{background:#faead3;color:#102824}
+#enhance span:first-child{display:inline-block;font-size:18px}
+.busy-magic #enhance{opacity:1}
+#working{font-size:12px;color:#eee4d5;margin-top:6px;min-height:18px}
+@media(min-width:820px) and (min-aspect-ratio:1/1){
+ #magicBar{margin-left:0;align-items:flex-start}
+}
 #hang,.secondary{width:100%;max-width:390px;margin-inline:auto}
 #hang{font-size:clamp(19px,6vw,25px);padding:15px 6px}
 .secondary{display:flex;gap:10px;margin-top:12px}
@@ -251,7 +248,7 @@ body:has(.viewing) #status{z-index:11}
 #options button{display:block;width:100%;min-height:50px}
 #options button:not(.link){border-bottom:1px solid #13292222}
 #options h2{margin-bottom:18px}
-#done:not([hidden]) ~ #browse{font-size:14px;margin-top:12px}
+#done:not([hidden]) ~ #browse{font-size:14px;margin-top:6px;text-shadow:0 1px 4px #001712}
 #celebrate{position:relative;margin-bottom:10px}
 #celebrate #shareTree{min-width:min(70vw,276px)}
 #dismiss{position:absolute;top:50%;transform:translateY(-50%);left:100%;font-size:24px;width:44px}
@@ -261,7 +258,6 @@ body:has(.viewing) #status{z-index:11}
 }
 @media(max-width:819px),(max-aspect-ratio:1/1){
  #studio:has(#done:not([hidden])) #stage{height:clamp(164px,34svh,390px)}
- #compare button{padding-inline:clamp(10px,4vw,19px)}
  body:has(#studio:not([hidden]) #done:not([hidden])){padding-bottom:max(24px,env(safe-area-inset-bottom))}
 }
 @media(max-height:700px) and (max-width:819px){
@@ -278,3 +274,4 @@ body:has(.viewing) #status{z-index:11}
  body:has(#forest:not([hidden]) #celebrate:not([hidden])) .winter img{bottom:18px;right:3%}
 }
 #dismiss{border-radius:50%;background:#062822ee;border:1px solid #ffdfa24a;margin-left:2px}
+@media(max-width:819px){body:has(#studio:not([hidden]) #done:not([hidden])) .grove{height:10svh}}

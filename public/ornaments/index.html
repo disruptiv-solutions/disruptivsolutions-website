@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/ornaments/style.css?v=9">
-<script type="module" src="/ornaments/app.js?v=9"></script>
+<link rel="stylesheet" href="/ornaments/style.css?v=10">
+<script type="module" src="/ornaments/app.js?v=10"></script>
 </head>
 <body>
 <div class="winter" aria-hidden="true"><div class="snow"></div><div class="grove"></div><img src="/ornaments/crane.webp" width="96" height="96" alt=""></div>
@@ -35,13 +35,12 @@
 <button class="link" id="replace">Change photo</button>
 </div>
 <div id="done" hidden>
-<button id="customize" aria-expanded="false" aria-controls="magicBar">✦ Customize <span aria-hidden="true">⌄</span></button>
 <div id="magicBar" hidden>
-<button id="magic">✦ Add a little magic</button>
-<span hidden role="status" id="working"></span>
-<div id="compare" role="group" aria-label="Choose your ornament">
-<button id="original">Original</button><button id="polished">Polished</button><button hidden id="enhanced">✦ Magic</button>
+<div id="compare" role="group" aria-label="Ornament style">
+<button id="original" aria-pressed="true">Original</button>
+<button id="enhance" aria-pressed="false" aria-describedby="working"><span aria-hidden="true">✦</span> <span id="editLabel">Enhance</span></button>
 </div>
+<span role="status" id="working">Enhance sends your photo to OpenAI.</span>
 </div>
 <button class="primary" id="hang">Hang on the community tree</button>
 <div class="secondary">
@@ -90,13 +89,6 @@
 <p>We’ll send the cutout to OpenAI for a safety check and save it. Anyone with the link can see it. It stays off the public tree until you hang it.</p>
 <button class="primary" id="makeLink">Create link and share</button>
 <button class="link" id="cancelLink">Cancel</button>
-</dialog>
-<dialog id="explain" aria-labelledby="magicTitle">
-<h2 id="magicTitle">A little magic<b>.</b></h2>
-<p>OpenAI can tidy the edges or fill in a clipped ear or paw. It may guess wrong. You can always switch back to the original.</p>
-<p>We’ll send a smaller copy of your photo to OpenAI for a safety check and edit. You can explore the tree while you wait.</p>
-<button class="primary" id="enhance">Enhance my photo</button>
-<button class="link" id="keep">Keep original</button>
 </dialog>
 <dialog id="consent" aria-labelledby="ask">
 <h2 id="ask">Hang it for everyone?</h2>

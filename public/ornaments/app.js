@@ -1,5 +1,5 @@
 import {attachCalendar} from '/calendar-return.js'
-import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=5'
+import {warm,cut,mount,ornament,surface} from './studio.js?v=6'
 attachCalendar(document.querySelector('.calendar-return'))
 const $=id=>document.getElementById(id)
 const api='/api/ornaments'
@@ -12,17 +12,11 @@ function message(text){
 function clearLink(){
  if(location.search)history.replaceState(null,'',location.pathname)
 }
-function customize(open){
- $('magicBar').hidden=!open
- $('customize').setAttribute('aria-expanded',String(open))
-}
-$('customize').onclick=()=>customize($('magicBar').hidden)
 $('more').onclick=()=>$('options').showModal()
 $('options').addEventListener('click',e=>{
  if(e.target.closest('button'))$('options').close()
 },true)
 function mode(which){
- customize(false)
  $('browse').hidden=which==='done'&&listed
  for(const id of ['selected','done','visitor'])$(id).hidden=id!==which
  $('preview').hidden=which!=='selected'
@@ -68,6 +62,7 @@ $('photo').onchange=async e=>{
 function lock(value){
  busy=value
  for(const el of document.querySelectorAll('button'))el.disabled=value
+ if(!value)refreshMagic()
 }
 $('cut').onclick=makeCutout
 async function makeCutout(){
@@ -75,7 +70,7 @@ async function makeCutout(){
  lock(true);$('cut').textContent='Cutting out…';$('tip').textContent='The first cut can take a moment.'
  try{
   art=await cut(photo)
-  project={source:photo,version:'original',original:{canvas:art},polished:{}}
+  project={source:photo,version:'original',original:{canvas:art}}
   refreshMagic()
   card=null
   photo=null;$('preview').removeAttribute('src')
@@ -86,30 +81,33 @@ async function makeCutout(){
 $('again').onclick=$('mine').onclick=choose
 function refreshMagic(){
  const pending=!!project?.controller
- $('working').hidden=!pending
+ const ready=!!project?.enhanced
+ const selected=project?.version==='enhanced'
+ $('magicBar').hidden=!magicEnabled&&!ready&&!pending
  $('studio').classList.toggle('busy-magic',pending)
- $('magic').hidden=!magicEnabled||pending||!!project?.enhanced
- $('enhanced').hidden=!project?.enhanced
- for(const key of ['original','polished','enhanced'])$(key).setAttribute('aria-pressed',String(project?.version===key))
+ $('original').setAttribute('aria-pressed',String(!selected))
+ $('enhance').setAttribute('aria-pressed',String(selected))
+ $('enhance').disabled=busy||pending
+ $('editLabel').textContent=pending?'Enhancing…':ready?'Enhanced':'Enhance'
+ if(!pending)$('working').textContent=ready?'':'Enhance sends your photo to OpenAI.'
 }
 function showVersion(key){
  const item=project[key]
- if(key==='polished')item.canvas??=polish(project.original.canvas)
  project.version=key
  art=item.canvas;card=null
  display(art);setSaved(item.id,item.listed);refreshMagic()
 }
-$('polished').onclick=()=>showVersion('polished')
-$('original').onclick=()=>showVersion('original')
-$('enhanced').onclick=()=>showVersion('enhanced')
-$('magic').onclick=()=>$('explain').showModal()
-$('keep').onclick=()=>$('explain').close()
+$('original').onclick=()=>{
+ project.keepOriginal=true
+ if(project.version!=='original')showVersion('original')
+}
 $('enhance').onclick=async()=>{
- $('explain').close()
  const job=project
- if(!job||job.controller||job.enhanced)return
+ if(!job||job.controller||busy)return
+ if(job.enhanced)return showVersion('enhanced')
+ job.keepOriginal=false
  const controller=job.controller=new AbortController()
- const hints=['Checking your photo…','A little elf is on it…','You can still spin your original.','Take a peek at the tree while you wait.','Still working on the details…']
+ const hints=['Checking your photo…','Refining your ornament…','You can still turn the original.','You can browse the tree while you wait.']
  let tick=0
  $('working').textContent=hints[0];refreshMagic()
  const timer=setInterval(()=>{
@@ -132,8 +130,11 @@ $('enhance').onclick=async()=>{
    job.enhanced={canvas:result.canvas}}finally{URL.revokeObjectURL(url)}
   job.source=null
   if(project!==job)return
-  if(!busy&&!document.querySelector('dialog[open]')&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
-  else message('Your Magic version is ready. Compare it on your ornament.')
+  if(!job.keepOriginal&&!busy&&!document.querySelector('dialog[open]')&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
+  else{
+   job.previewOnReturn=!job.keepOriginal&&$('studio').hidden
+   message('Your enhanced ornament is ready.')
+  }
  }catch(e){
   if(project===job)message(e.name==='Error'?e.message:fallback)
  }finally{
@@ -490,7 +491,11 @@ async function view(id,direct=false,button=null){
 $('browse').onclick=()=>returnSpot?closeView():tree()
 $('back').onclick=()=>{
  $('studio').hidden=false;$('forest').hidden=true;scrollTo(0,0)
- if(art){mode('done');display(art)}
+ if(art){
+  mode('done')
+  if(project.previewOnReturn){project.previewOnReturn=false;showVersion('enhanced')}
+  else display(art)
+ }
  else if(photo)mode('selected')
  else tree()
 }
@@ -518,7 +523,7 @@ async function revoke(id,fromViewer){
  try{
   await request('','DELETE',{id,token:localStorage.getItem('ornament-'+id)})
   localStorage.removeItem('ornament-'+id)
-  for(const item of [project?.original,project?.polished,project?.enhanced]){
+  for(const item of [project?.original,project?.enhanced]){
    if(item?.id===id)Object.assign(item,{id:null,listed:false})
   }
   if(active===id)setSaved(null)

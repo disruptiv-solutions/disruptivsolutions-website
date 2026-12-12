@@ -213,25 +213,3 @@ export function mount(canvas,image,assemble=false){
  refresh()
  return ()=>cancelAnimationFrame(raf)
 }
-
-// Adjust midtones on the cutout only. Keep the source pixels and alpha mask intact.
-export function polish(photo){
- const ctx=surface(photo.width,photo.height)
- ctx.drawImage(photo,0,0)
- const frame=ctx.getImageData(0,0,photo.width,photo.height),p=frame.data
- const light=i=>.2126*p[i]+.7152*p[i+1]+.0722*p[i+2]
- let sum=0,count=0
- for(let i=0;i<p.length;i+=4){
-  if(p[i+3]<128)continue
-  sum+=light(i);count++
- }
- const lift=Math.max(-14,Math.min(32,(136-sum/Math.max(1,count))*.45))
- for(let i=0;i<p.length;i+=4){
-  if(!p[i+3])continue
-  const y=light(i),mid=4*y*(255-y)/(255*255)
-  const delta=(lift+(y-120)*.105)*mid
-  for(let k=0;k<3;k++)p[i+k]+=delta+(p[i+k]-y)*.1
- }
- ctx.putImageData(frame,0,0)
- return ctx.canvas
-}
