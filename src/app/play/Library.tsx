@@ -1,6 +1,6 @@
 'use client';
 
-import Link from "next/link";
+import CalendarReturn from '@/components/CalendarReturn';
 import Image from 'next/image';
 import { trackEvent } from '@/lib/analytics';
 import s from '../calendar/paper.module.css';
@@ -12,7 +12,7 @@ const experiences = [
 
 export default function Library() {
   return <div className={s.library}><div className={s.wrap}>
-    <header className={s.bar}><a href="/links">Ian McDonald <b>AI</b></a><Link href="/">Home →</Link></header>
+    <header className={s.bar}><a href="/links">Ian McDonald <b>AI</b></a><CalendarReturn /></header>
     <h1>AI Playground<span>.</span></h1>
     {experiences.map(item => <a className={s.card} key={item.id} href={item.href}
       onClick={() => trackEvent('play_launch', { experience:item.id, source:'playground' })}>

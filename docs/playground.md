@@ -1,9 +1,9 @@
-# Playground and December 2026
+# Calendar navigation
 
-The public library is src/app/play/Library.tsx. Add a destination there and link to it in the matching door in src/app/calendar/Calendar.tsx. Days 13–25 currently offer copyable AI prompts from gifts.ts. They unlock at midnight in America/Chicago, based on the visitor's device clock. This is a presentation rule. Do not bundle secrets or private prizes.
+Place the return tab in the app header beside the wordmark. Keep it off screens where leaving would discard a draft. Include it in collection views where visitors finish exploring.
 
-A Thousand Wishes is served by a Next rewrite from /play/wishes to public/wishes/index.html. Use ordinary anchors to enter the standalone experience. The source artwork, browser code and sound live in public/wishes. /api/wishes/[action] forwards only the five supported endpoints to the existing Sites worker. Keep that site published and its API key active. The shared database and two moderation calls remain there. No second database or API key is required. Test moderation with checkOnly set to true.
+For React apps, import `CalendarReturn` from `@/components/CalendarReturn` and render `<CalendarReturn day={13} />` using the app’s December day. Omit the day on the Playground index. The component includes the stylesheet and sends the `calendar_return` analytics event.
 
-Existing shared URLs continue working on Sites. Use the transfer link in Opened cranes in the same browser to copy public IDs via a fragment from the original domain. No identity token is transferred. New shares point to /play/wishes?wish=ID. The transfer is a copy, not continuous synchronization.
+For standalone apps served on this domain, link `/calendar-return.css` and use the anchor in `public/wishes/index.html`. Update the fragment, accessible name, visible date and analytics day together. Use a normal link so the visitor can return even when arriving directly from social media.
 
-GA4 custom events include play_launch, advent_open, advent_excuse, advent_prompt_copy, play_community_click, wish_start, wish_sent, wish_open, wish_gallery and wish_share. These are actions, not verified downstream signups or deliveries. Never send wish text, gallery lists or anonymous tokens in analytics.
+Check at 320px and on desktop. Returning should bring the matching door into view without reopening it.

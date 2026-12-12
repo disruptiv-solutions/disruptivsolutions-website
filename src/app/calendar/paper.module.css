@@ -12,11 +12,11 @@
   font:700 1em/1 var(--font-rosario),sans-serif;
 }
 .bar{display:flex;align-items:center;justify-content:space-between;padding:14px 0 0}
-.bar a{padding:12px 0;font-size:23px;letter-spacing:-.05em}
-.bar a:last-child,.community,.intro p,.gift small,.note,.card strong{
+.bar a:first-child,.winter .bar a{padding:12px 0;font-size:23px;letter-spacing:-.05em}
+.winter .bar a:last-child,.community,.intro p,.gift small,.note,.card strong{
   font:600 14px/1.4 var(--font-montserrat),sans-serif;letter-spacing:0;
 }
-.bar b,.library span{color:var(--red)}
+.bar b,.library h1 span{color:var(--red)}
 .winter b,.intro span{color:#ff6668}
 .intro{position:relative;margin:clamp(16px,3vh,30px) 0 14px}
 .intro p,.gift small{letter-spacing:.16em;font-size:12px}
@@ -91,3 +91,6 @@
   .winter::after{animation-duration:21s}
   @keyframes snow{to{transform:translateY(160px)}}
 }
+.door { scroll-margin-block: 30svh }
+.door:target:focus { outline: 3px solid #fff; outline-offset: 2px }
+.door:target:focus::after { border-top-color:#ffcf84; border-left-color:#ffcf84 }

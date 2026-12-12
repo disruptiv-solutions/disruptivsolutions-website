@@ -1,0 +1,25 @@
+/* Shared by the standalone ocean and React playground experiences. */
+a.calendar-return {
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  flex:none;gap:9px;min-height:44px;padding:8px 18px 8px 12px;
+  box-sizing:border-box;pointer-events:auto;white-space:nowrap;
+  background:#efe7e0;color:#16181a;text-decoration:none;
+  font:600 14px/1.2 var(--font-montserrat,M),sans-serif;letter-spacing:-.02em;
+  border-radius:5px 5px 0 5px;box-shadow:inset 0 0 0 1px #16181a24;
+  clip-path:polygon(0 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%);
+}
+.calendar-return::after {
+  content:"";position:absolute;bottom:0;right:0;width:12px;height:12px;
+  background:#e2202a;box-shadow:-1px -1px 3px #16181a22;
+}
+.calendar-return .calendar-date {
+  display:grid;place-items:center;box-sizing:border-box;width:24px;height:24px;
+  border:1px solid #16181a54;border-top:6px solid #e2202a;border-radius:3px;
+  background:#fffcf8;font:700 14px/1 var(--font-rosario,R),sans-serif;
+}
+a.calendar-return:hover { background:#fffbf7 }
+a.calendar-return:focus-visible { outline:3px solid #1972af;outline-offset:-4px }
+@media(max-width:540px){
+  a.calendar-return {font-size:13px;gap:7px;padding:7px 15px 7px 9px}
+  .calendar-return .calendar-prefix {display:none}
+}

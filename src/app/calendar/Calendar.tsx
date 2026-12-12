@@ -26,6 +26,10 @@ export default function Calendar() {
   useEffect(() => {
     const update = () => setToday(decemberDay(new Date()));
     update();
+    const target = location.hash.slice(1);
+    if (/^day-([1-9]|1[0-9]|2[0-5])$/.test(target)) {
+      document.getElementById(target)?.focus({ preventScroll: true });
+    }
     const clock = setInterval(update, 30000);
     try {
       const saved = JSON.parse(localStorage.advent2026 || '[]');
@@ -76,7 +80,7 @@ export default function Calendar() {
         {Array.from({ length: 25 }, (_, i) => {
           const n = i + 1;
           const visited = opened.includes(n);
-          return <button type="button" key={n} className={s.door} onClick={() => open(n)}
+          return <button type="button" key={n} id={'day-' + n} className={s.door} onClick={() => open(n)}
             data-future={n > today} data-gift={n > 10} data-seen={visited}
             aria-current={today === n ? 'date' : undefined}
             aria-label={'December ' + n + (n > today ? ', locked' : visited ? ', opened' : ', open door')}>

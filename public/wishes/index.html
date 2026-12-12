@@ -5,6 +5,7 @@
 <meta name="theme-color" content="#121519"><meta name="description" content="Fold a wish for 2027 into a paper crane. Open a wish from someone else.">
 <link rel="preload" as="font" type="font/woff" href="/wishes/f2.woff" crossorigin>
 <link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css"><script defer src="/wishes/app.js"></script>
+<link rel="stylesheet" href="/calendar-return.css">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/wishes">
 <script src="/wishes/session.js"></script>
 </head>
@@ -17,7 +18,13 @@
 <main>
 <section id="home">
 <div class="hero">
-<a class="logo" href="/play" aria-label="Back to Ian’s AI Playground">Ian<br>McDonald <em>AI</em></a><a id="library" href="/calendar">Calendar</a>
+<header class="ocean-header">
+<a class="logo" href="/play" aria-label="Back to Ian’s AI Playground">Ian<br>McDonald <em>AI</em></a>
+<a class="calendar-return" href="/calendar#day-11" aria-label="Back to calendar, day 11">
+<span class="calendar-date" aria-hidden="true">11</span>
+<span><span class="calendar-prefix">Back to </span>Calendar</span>
+</a>
+</header>
 <h1>A Thousand<br>Wishes<em>.</em></h1>
 <p>Leave a wish for a stranger.<br>Find one for yourself.</p>
 <button id="make" class="action">Make a wish</button>
@@ -33,7 +40,10 @@
 <button id="toOcean">↓ &nbsp; Back to the ocean</button>
 <h2 id="galleryTitle">Opened cranes<em>.</em></h2>
 <p id="galleryStatus" role="status"></p>
-<a class="transfer" href="https://a-thousand-wishes.disruptivsolutions.chatgpt.site/transfer.html">Bring over cranes from the original site ↗</a><br><a class="transfer" href="/calendar">Open the Christmas calendar →</a>
+<a class="transfer" href="https://a-thousand-wishes.disruptivsolutions.chatgpt.site/transfer.html">Bring over cranes from the original site ↗</a><br><a class="calendar-return" href="/calendar#day-11" aria-label="Back to calendar, day 11">
+<span class="calendar-date" aria-hidden="true">11</span>
+<span><span class="calendar-prefix">Back to </span>Calendar</span>
+</a>
 <div id="collection"></div>
 <button id="older" hidden>Show earlier cranes</button>
 </div>

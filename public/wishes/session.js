@@ -19,3 +19,6 @@ gtag('config','G-F7F28TQPBP',{page_location:location.origin+'/play/wishes',page_
 const analytics=document.createElement('script')
 analytics.src='https://www.googletagmanager.com/gtag/js?id=G-F7F28TQPBP'
 document.head.append(analytics)
+document.addEventListener('click', event => {
+ if(event.target.closest('.calendar-return'))gtag('event','calendar_return',{day:11})
+})
