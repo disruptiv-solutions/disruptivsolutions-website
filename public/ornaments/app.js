@@ -46,7 +46,7 @@ $('photo').onchange=async e=>{
   const ctx=surface(Math.max(1,Math.round(pic.width*scale)),Math.max(1,Math.round(pic.height*scale)))
   ctx.drawImage(pic,0,0,ctx.canvas.width,ctx.canvas.height)
   if(busy)return
-  returnSpot=null;project?.controller?.abort();project=null;refreshMagic()
+  leaveViewer();project?.controller?.abort();project=null;refreshMagic()
   clearLink();art=null;card=null;setSaved(null)
   $('studio').hidden=false;$('forest').hidden=true;scrollTo(0,0)
   photo=ctx.canvas;$('preview').src=photo.toDataURL('image/jpeg',.85);mode('selected')
@@ -335,7 +335,7 @@ addEventListener('scroll',scheduleScroll,{passive:true})
 addEventListener('resize',scheduleScroll)
 $('treetop').onclick=()=>scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
 async function tree(arrival=null){
- clearLink();returnSpot=null
+ clearLink();leaveViewer()
  nearby.disconnect();branches.disconnect()
  const state=grove={seen:new Set(),rows:[],arrival}
  $('tree').replaceChildren()
@@ -371,45 +371,98 @@ async function tree(arrival=null){
   $('progress').textContent=''
  }
 }
-function closeView(){
+// Keep the real tree in place while its ornament is in the foreground.
+const studio=$('studio'),piece=$('piece'),header=document.querySelector('header')
+function branchPose(button){
+ const from=button.getBoundingClientRect(),to=piece.getBoundingClientRect()
+ const x=from.left+from.width/2-to.left-to.width/2
+ const y=from.top+from.height/2-to.top-to.height/2
+ return 'translate('+x+'px,'+y+'px) scale('+from.width/to.width+')'
+}
+function lift(button){
+ const spot=returnSpot={button}
+ const ctx=piece.getContext('2d')
+ ctx.clearRect(0,0,piece.width,piece.height)
+ if(button.firstChild)ctx.drawImage(button.firstChild,0,0,piece.width,piece.height)
+ button.classList.add('lifted')
+ header.inert=$('forest').inert=true
+ studio.classList.add('viewing')
+ studio.setAttribute('role','dialog')
+ studio.setAttribute('aria-modal','true')
+ studio.setAttribute('aria-label','Community ornament')
+ studio.scrollTop=0
+ $('closeView').focus({preventScroll:true})
+ if(!reduced.matches){
+  spot.motion=piece.animate([{transform:branchPose(button)},{transform:'none'}],
+   {duration:460,easing:'cubic-bezier(.19,.78,.27,1)'})
+ }
+ return spot
+}
+function leaveViewer(){
  if(!returnSpot)return
- const {y,button}=returnSpot
+ const {button,motion}=returnSpot
  returnSpot=null
+ motion?.cancel()
  stop?.()
- $('studio').hidden=true;$('forest').hidden=false
- scrollTo(0,y);button.focus({preventScroll:true})
+ studio.hidden=true
+ studio.classList.remove('viewing','returning')
+ for(const key of ['role','aria-modal','aria-label'])studio.removeAttribute(key)
+ button.classList.remove('lifted')
+ header.inert=$('forest').inert=false
+}
+async function closeView(){
+ const spot=returnSpot
+ if(!spot||spot.closing||busy)return
+ spot.closing=true
+ const {button}=spot
+ studio.classList.add('returning')
+ if(!reduced.matches){
+  const start=getComputedStyle(piece).transform
+  spot.motion?.cancel()
+  spot.motion=piece.animate([{transform:start},{transform:branchPose(button)}],
+   {duration:320,easing:'cubic-bezier(.4,0,.22,1)',fill:'forwards'})
+  await spot.motion.finished.catch(()=>{})
+ }
+ if(spot!==returnSpot)return
+ leaveViewer()
+ button.focus({preventScroll:true})
  scheduleScroll()
 }
 $('closeView').onclick=closeView
+studio.onclick=e=>{
+ if(returnSpot&&(e.target===studio||e.target===$('stage')))closeView()
+}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&returnSpot)closeView()})
 async function view(id,direct=false,button=null){
- lock(true)
+ if(returnSpot||busy)return
+ const example=id==='example'
+ if(direct)lock(true)
+ selectedId=id;mode('visitor')
+ $('closeView').hidden=!button
+ $('reshare').hidden=true
+ $('remove').hidden=true
+ studio.hidden=false
+ const spot=button?lift(button):null
+ if(direct){
+  $('caption').textContent='Someone shared this ornament with you.'
+  $('browse').textContent='See the community tree →'
+ }
+ $('tip').textContent='Opening ornament…'
  try{
-  const example=id==='example'
   const {photo,listed:publiclyVisible}=example?{photo:'/ornaments/pup.webp'}:await request('?id='+encodeURIComponent(id))
   const pic=await image(photo)
-  returnSpot=button?{y:scrollY,button}:null
-  $('closeView').hidden=!button
-  selectedId=id;mode('visitor');$('forest').hidden=true;$('studio').hidden=false
+  if(spot&&(spot!==returnSpot||spot.closing))return
+  display(pic)
+  $('tip').textContent='↔  Drag to turn'
   $('reshare').hidden=example
-  if(example)$('caption').textContent='An example made from one dog photo.'
-  if(direct){
-   $('caption').textContent='Someone shared this ornament with you.'
-   $('browse').textContent='See the community tree →'
-  }
   $('remove').textContent=publiclyVisible?'Take mine down':'Disable link'
-  display(pic);scrollTo(0,0)
-  if(button){
-   $('closeView').focus({preventScroll:true})
-   if(!reduced.matches)$('piece').animate([{scale:.64,opacity:0},{scale:1,opacity:1}],{duration:330,easing:'ease-out'})
-  }
-  $('remove').hidden=true
   try{$('remove').hidden=!localStorage.getItem('ornament-'+id)}catch{}
  }catch{
+  if(spot&&(spot!==returnSpot||spot.closing))return
   if(direct)tree()
+  else await closeView()
   message('Couldn’t open that ornament. It may have been removed.')
- }
- finally{lock(false)}
+ }finally{if(direct)lock(false)}
 }
 $('browse').onclick=()=>returnSpot?closeView():tree()
 $('back').onclick=()=>{
@@ -446,7 +499,11 @@ async function revoke(id,fromViewer){
    if(item?.id===id)Object.assign(item,{id:null,listed:false})
   }
   if(active===id)setSaved(null)
-  if(fromViewer){returnSpot=null;clearLink();if(art){mode('done');display(art)}else tree()}
+  if(fromViewer){
+   leaveViewer();clearLink()
+   if(art){$('forest').hidden=true;$('studio').hidden=false;scrollTo(0,0);mode('done');display(art)}
+   else tree()
+  }
   message('Ornament link disabled.')
  }catch(e){message(e.message)}
  finally{lock(false)}

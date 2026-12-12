@@ -206,3 +206,34 @@ body:has(#forest:not([hidden])) .winter img{right:2%;bottom:86px;width:clamp(52p
  #tree .fall{animation:dropIn .59s var(--drop) cubic-bezier(.24,.74,.32,1.14) backwards}
  @keyframes dropIn{0%{translate:0 -52%;opacity:0;rotate:-14deg}70%{rotate:6deg}100%{translate:0 0;rotate:0deg;opacity:1}}
 }
+
+/* One continuous view from the branch to the interactive canvas. */
+html:has(.viewing){overflow:hidden}
+#tree .lifted{opacity:0}
+#studio.viewing{
+ position:fixed;inset:0;z-index:10;max-width:none;overflow:auto;overscroll-behavior:contain;
+ display:flex;flex-direction:column;align-items:center;justify-content:safe center;
+ padding:max(58px,env(safe-area-inset-top)) 12px max(16px,env(safe-area-inset-bottom));text-align:center;
+}
+.viewing:before{content:"";position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,#082e2477,#021713e8);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.viewing .intro,.viewing #stage:before,.viewing #stage:after{display:none}
+.viewing #stage{width:min(96%,540px);height:min(54svh,90vw,540px);min-height:145px;flex:none;margin:0 auto}
+.viewing .controls{position:relative;width:min(100%,370px);padding:0;min-height:202px}
+.viewing #tip{position:static;margin:0 auto 14px;font-size:13px}
+.viewing #closeView{top:max(14px,env(safe-area-inset-top));left:16px;padding:0}
+.viewing .controls .primary{margin-inline:auto}
+.viewing .controls button.link,.viewing #browse{padding-inline:12px;margin:0}
+.viewing #browse{display:block;margin:auto}
+.viewing.returning{pointer-events:none}
+body:has(.viewing) #status{z-index:11}
+@media(prefers-reduced-motion:no-preference){
+ .viewing:before,.viewing .controls{animation:appear .32s both}
+ .viewing.returning:before,.viewing.returning .controls{animation:fadeAway .28s both}
+ @keyframes appear{from{opacity:0}}
+ @keyframes fadeAway{to{opacity:0}}
+}
+.viewing ~ #forest :is(#dock,#treetop){opacity:0}
+@media(prefers-reduced-motion:no-preference){
+ #dock,#treetop{transition:opacity .2s}
+ .viewing.returning ~ #forest :is(#dock,#treetop){opacity:1}
+}
