@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/ornaments/style.css?v=4">
-<script type="module" src="/ornaments/app.js?v=4"></script>
+<link rel="stylesheet" href="/ornaments/style.css?v=5">
+<script type="module" src="/ornaments/app.js?v=5"></script>
 </head>
 <body>
 <div class="winter" aria-hidden="true"><div class="snow"></div><div class="grove"></div><img src="/ornaments/crane.webp" width="96" height="96" alt=""></div>
@@ -52,6 +52,7 @@
 <button class="link" id="again">Make another</button>
 </div>
 <div id="visitor" hidden>
+<button id="closeView" aria-label="Close ornament" hidden>×</button>
 <button class="primary" id="mine">Make my own</button>
 <button class="link" id="reshare">Share ornament</button>
 <button class="link" id="remove" hidden>Take mine down</button>
@@ -61,11 +62,13 @@
 </section>
 <section id="forest" hidden>
 <h1>Our tree<b>.</b></h1>
-<p id="tree-tip">Tap an ornament to see it up close.</p>
-<div id="tree"></div>
 <p id="goal" hidden></p>
-<div id="pages"><button class="link" id="newer">← Newer</button><button class="link" id="older">Older →</button></div>
+<p id="tree-tip" role="status"></p>
+<button class="link" id="makeFromTop" hidden>Make an ornament</button>
+<div id="tree"></div>
+<div id="loadPoint"><span id="progress" role="status"></span><button id="retry" class="link" hidden>Try again</button></div>
 <button class="primary" id="back">Back to my ornament</button>
+<button id="treetop" hidden>↑ Treetop</button>
 </section>
 <p role="status" id="status" hidden></p>
 </main>

@@ -1,10 +1,10 @@
 import {attachCalendar} from '/calendar-return.js'
-import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=4'
+import {polish,warm,cut,mount,ornament,surface} from './studio.js?v=5'
 attachCalendar(document.querySelector('.calendar-return'))
 const $=id=>document.getElementById(id)
 const api='/api/ornaments'
-let magicEnabled=false,project,photo,art,stop,active,selectedId,busy=false,notice,page=0,more=false,card
-const pages=['']
+let magicEnabled=false,project,photo,art,stop,active,selectedId,busy=false,notice,card
+let grove,returnSpot,chime
 function message(text){
  clearTimeout(notice);$('status').textContent=text;$('status').hidden=false
  notice=setTimeout(()=>$('status').hidden=true,5500)
@@ -72,7 +72,7 @@ $('cut').onclick=async()=>{
  finally{lock(false);$('cut').textContent='Make my ornament'}
 }
 $('again').onclick=$('mine').onclick=()=>{
- project?.controller?.abort();project=null;refreshMagic()
+ returnSpot=null;project?.controller?.abort();project=null;refreshMagic()
  clearLink();art=null;photo=null;card=null;setSaved(null);start();choose()}
 function refreshMagic(){
  const pending=!!project?.controller
@@ -207,47 +207,171 @@ async function request(path='',method='GET',body){
  if(!response.ok)throw Error(data.error||'Please try again.')
  return data
 }
-const slots=[[50,20],[35,35],[65,35],[22,52],[50,52],[78,52],[19,72],[50,72],[81,72]]
-async function tree(index=0,arrival=null){
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function sound(){
+ if(!chime||chime.state!=='running')return
+ for(const [hz,delay] of [[659,0],[988,.13]]){
+  const start=chime.currentTime+delay
+  const tone=chime.createOscillator(),volume=chime.createGain()
+  tone.frequency.value=hz
+  volume.gain.setValueAtTime(0,start)
+  volume.gain.linearRampToValueAtTime(.026,start+.035)
+  volume.gain.exponentialRampToValueAtTime(.0001,start+1.4)
+  tone.connect(volume).connect(chime.destination)
+  tone.start(start);tone.stop(start+1.45)
+ }
+}
+function arrive(button){
+ button.classList.add('arrival')
+ sound()
+ if(reduced.matches)return
+ const crown=button.parentElement
+ crown.style.transformOrigin=button.style.left+' '+button.style.top
+ crown.animate([{transform:'scale(1)'},{transform:'scale(1.24)',offset:.4},{transform:'scale(1.24)',offset:.58},{transform:'scale(1)'}],{duration:1900,easing:'ease-in-out'})
+ button.animate([{translate:'0 -65%',opacity:0},{translate:'0 0',opacity:1}],{duration:850,easing:'ease-out'})
+}
+
+// Keep canvases only near the viewport. The button remains in place while offscreen.
+const nearby=new IntersectionObserver(entries=>{
+ for(const {target:b,isIntersecting} of entries){
+  if(!b.isConnected||!grove)continue
+  if(!isIntersecting){b.replaceChildren();continue}
+  if(b.firstChild)continue
+  const pic=new Image(),mini=surface(184,191)
+  b.append(mini.canvas)
+  pic.onload=()=>{
+   if(!mini.canvas.isConnected)return
+   ornament(pic,192)(mini,.18,0,0)
+   if(grove.arrival===b.dataset.id){
+    grove.arrival=null
+    arrive(b)
+   }
+  }
+  pic.src=b.thumbnail
+ }
+},{rootMargin:'280px'})
+const branches=new IntersectionObserver(entries=>{
+ for(const {target,isIntersecting} of entries)target.classList.toggle('near',isIntersecting)
+},{rootMargin:'550px'})
+const slots=[[50,19],[36,34],[64,34],[25,51],[50,51],[75,51],[22,71],[50,71],[78,71]]
+function branch(state){
+ const row=document.createElement('div')
+ const level=state.rows.length
+ row.className=level?'bough':'crown'
+ row.style.setProperty('--level',Math.min(level,5))
+ row.style.setProperty('--flip',level%2?-1:1)
+ if(level%6===3){
+  const crane=new Image()
+  crane.src='/ornaments/crane.webp';crane.alt='';crane.className='perched'
+  row.append(crane)
+ }
+ state.rows.push(row)
+ $('tree').append(row)
+ if(level)branches.observe(row)
+ return row
+}
+function appendBatch(state,data){
+ for(const {id,thumb} of data.items){
+  if(state.seen.has(id))continue
+  const i=state.seen.size
+  state.seen.add(id)
+  const top=i<9,col=i%3
+  const row=i===0||(!top&&!col)?branch(state):state.rows.at(-1)
+  const b=document.createElement('button')
+  b.dataset.id=id;b.thumbnail=thumb
+  b.setAttribute('aria-label','Open ornament '+(i+1))
+  const [x,y]=top?slots[i]:[50+(col-1)*30+3*Math.sin(i*1.6),38+10*Math.sin(i*2.4)]
+  b.style.left=x+'%';b.style.top=y+'%'
+  b.style.setProperty('--delay',-(i*1.73%4)+'s')
+  b.style.setProperty('--period',(4+i%5*.53)+'s')
+  b.onclick=()=>view(id,false,b)
+  row.append(b);nearby.observe(b)
+ }
+ state.cursor=data.next
+ $('loadPoint').hidden=!state.cursor
+ $('progress').textContent=''
+}
+async function older(){
+ const state=grove
+ if(!state?.cursor||state.pending||$('forest').hidden)return
+ state.pending=true
+ $('retry').hidden=true
+ $('progress').textContent='Loading more ornaments…'
+ try{
+  const data=await request('?after='+encodeURIComponent(state.cursor))
+  if(state!==grove)return
+  if(data.next===state.cursor)throw Error()
+  appendBatch(state,data)
+  if(state.cursor)requestAnimationFrame(checkScroll)
+ }catch{
+  if(state===grove){
+   $('progress').textContent='Couldn’t load the next branches.'
+   $('retry').hidden=false
+  }
+ }finally{state.pending=false}
+}
+$('retry').onclick=older
+let scrollFrame
+function checkScroll(){
+ scrollFrame=null
+ if($('forest').hidden||!grove)return
+ $('treetop').hidden=scrollY<innerHeight*.55
+ if(grove.cursor&&$('retry').hidden&&$('loadPoint').getBoundingClientRect().top<innerHeight+400)older()
+ if(!reduced.matches&&grove.rows.length>1){
+  const h=grove.rows[1].offsetHeight
+  const y=grove.rows[1].getBoundingClientRect().top
+  const start=Math.max(0,Math.floor(-y/h)-1)
+  for(let i=start;i<Math.min(grove.rows.length-1,start+Math.ceil(innerHeight/h)+4);i++){
+   grove.rows[i+1].style.setProperty('--depth',Math.round((y+i*h-innerHeight/2)*.045)+'px')
+  }
+ }
+}
+function scheduleScroll(){scrollFrame??=requestAnimationFrame(checkScroll)}
+addEventListener('scroll',scheduleScroll,{passive:true})
+addEventListener('resize',scheduleScroll)
+$('treetop').onclick=()=>scrollTo({top:0,behavior:reduced.matches?'instant':'smooth'})
+async function tree(arrival=null){
  if(busy)return
  lock(true)
  try{
-  const data=await request(pages[index]?'?after='+pages[index]:'')
-  clearLink();page=index;more=!!data.next;pages[index+1]=data.next
-  $('tree').getAnimations().forEach(animation=>animation.cancel())
+  const data=await request()
+  clearLink();returnSpot=null
+  nearby.disconnect();branches.disconnect()
+  grove={seen:new Set(),rows:[],arrival}
   $('tree').replaceChildren()
+  $('tree').classList.toggle('growing',!!data.next||data.items.length>9)
+  $('retry').hidden=true
   $('goal').hidden=!Number.isInteger(data.total)
   if(!$('goal').hidden)$('goal').textContent=data.total.toLocaleString()+' of 1,000 ornaments hung'
-  $('tree-tip').textContent=arrival&&data.items.some(item=>item.id===arrival)?'Your ornament is on the tree!':data.items.length?'Tap an ornament to see it up close.':'Be the first to hang an ornament.'
-  data.items.forEach(({id,thumb},i)=>{
-   const b=document.createElement('button'),pic=new Image()
-   b.setAttribute('aria-label','Open ornament '+(i+1))
-   b.style.left=slots[i][0]+'%';b.style.top=slots[i][1]+'%'
-   pic.alt='';const mini=surface(200,208)
-   pic.onload=()=>{
-    ornament(pic)(mini,.2,0,0)
-    if(id!==arrival||!b.isConnected)return
-    b.classList.add('arrival')
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return
-    const [x,y]=slots[i]
-    $('tree').style.transformOrigin=x+'% '+y+'%'
-    $('tree').animate([{transform:'scale(1)'},{transform:'scale(1.27)',offset:.38},{transform:'scale(1.27)',offset:.55},{transform:'scale(1)'}],{duration:1850,easing:'ease-in-out'})
-    mini.canvas.animate([{transform:'translateY(-55%) scale(.6)',opacity:0},{transform:'translateY(0) rotate(11deg)',opacity:1,offset:.45},{transform:'rotate(-7deg)',offset:.7},{transform:'rotate(0)'}],{duration:1150,easing:'ease-out'})
-   }
-   pic.src=thumb
-   b.append(mini.canvas);b.onclick=()=>view(id);$('tree').append(b)
-  })
-  $('newer').hidden=!page;$('older').hidden=!more
+  $('tree-tip').textContent=arrival&&data.items.some(item=>item.id===arrival)?'Your ornament is on the tree!':data.next?'Newest at the top. Scroll down to explore.':data.items.length?'Tap an ornament to see it up close.':'Be the first to hang an ornament.'
+  if(!data.items.length)branch(grove)
+  appendBatch(grove,data)
   $('back').textContent=art?'Back to my ornament':'Make an ornament'
+  $('makeFromTop').hidden=!data.next
+  $('makeFromTop').textContent=$('back').textContent
   $('studio').hidden=true;$('forest').hidden=false;scrollTo(0,0)
+  scheduleScroll()
  }catch(e){message(e.message)}
  finally{lock(false)}
 }
-async function view(id,direct=false){
+function closeView(){
+ if(!returnSpot)return
+ const {y,button}=returnSpot
+ returnSpot=null
+ stop?.()
+ $('studio').hidden=true;$('forest').hidden=false
+ scrollTo(0,y);button.focus({preventScroll:true})
+ scheduleScroll()
+}
+$('closeView').onclick=closeView
+addEventListener('keydown',e=>{if(e.key==='Escape'&&returnSpot)closeView()})
+async function view(id,direct=false,button=null){
  lock(true)
  try{
   const {photo,listed:publiclyVisible}=await request('?id='+encodeURIComponent(id))
   const pic=await image(photo)
+  returnSpot=button?{y:scrollY,button}:null
+  $('closeView').hidden=!button
   selectedId=id;mode('visitor');$('forest').hidden=true;$('studio').hidden=false
   if(direct){
    $('caption').textContent='Someone shared this ornament with you.'
@@ -255,6 +379,10 @@ async function view(id,direct=false){
   }
   $('remove').textContent=publiclyVisible?'Take mine down':'Disable link'
   display(pic);scrollTo(0,0)
+  if(button){
+   $('closeView').focus({preventScroll:true})
+   if(!reduced.matches)$('piece').animate([{scale:.64,opacity:0},{scale:1,opacity:1}],{duration:330,easing:'ease-out'})
+  }
   $('remove').hidden=true
   try{$('remove').hidden=!localStorage.getItem('ornament-'+id)}catch{}
  }catch{
@@ -263,11 +391,9 @@ async function view(id,direct=false){
  }
  finally{lock(false)}
 }
-$('browse').onclick=()=>tree($('visitor').hidden?0:page)
-$('older').onclick=()=>tree(page+1)
-$('newer').onclick=()=>tree(page-1)
-$('back').onclick=()=>{
- $('studio').hidden=false;$('forest').hidden=true
+$('browse').onclick=()=>returnSpot?closeView():tree()
+$('makeFromTop').onclick=$('back').onclick=()=>{
+ $('studio').hidden=false;$('forest').hidden=true;scrollTo(0,0)
  if(art){mode('done');display(art)}
  else if(photo)mode('selected')
  else start()
@@ -276,6 +402,10 @@ $('hang').onclick=()=>listed?tree():$('consent').showModal()
 $('cancel').onclick=()=>$('consent').close()
 $('publish').onclick=async()=>{
  if(busy)return
+ try{
+  chime??=new AudioContext()
+  chime.resume().catch(()=>{})
+ }catch{}
  lock(true);$('publish').textContent='Checking…'
  try{
   if(active){
@@ -284,7 +414,7 @@ $('publish').onclick=async()=>{
   }else await storeOrnament('tree')
  }catch(e){message(e.message)}
  finally{$('consent').close();lock(false);$('publish').textContent='Hang publicly'}
- if(listed)await tree(0,active)
+ if(listed)await tree(active)
 }
 async function revoke(id,fromViewer){
  if(!confirm('Disable this link and remove the ornament from the tree if it’s hanging there?'))return
@@ -296,7 +426,7 @@ async function revoke(id,fromViewer){
    if(item?.id===id)Object.assign(item,{id:null,listed:false})
   }
   if(active===id)setSaved(null)
-  if(fromViewer){clearLink();if(art){mode('done');display(art)}else start()}
+  if(fromViewer){returnSpot=null;clearLink();if(art){mode('done');display(art)}else start()}
   message('Ornament link disabled.')
  }catch(e){message(e.message)}
  finally{lock(false)}

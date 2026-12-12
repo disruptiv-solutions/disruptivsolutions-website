@@ -1,6 +1,7 @@
 import { initFirebaseAdmin } from '@/lib/firebase-admin';
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
+import { FieldPath } from 'firebase-admin/firestore';
 
 export const maxDuration=30;
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[a-f0-9]{4}-[a-f0-9]{12}$/;
@@ -21,18 +22,25 @@ export async function GET(req:Request){
       const doc=await rows.doc(id).get();
       return doc.exists?json({photo:doc.get('photo'),listed:doc.get('created')!==undefined}):fail('Ornament removed.',404);
     }
-    let query=rows.orderBy('created','desc').select('thumb','created');
+    // An explicit tie-breaker keeps the cursor usable even after an ornament is removed.
+    let query=rows.orderBy('created','desc').orderBy(FieldPath.documentId(),'desc').select('thumb','created');
     if(after){
-      if(!uuid.test(after))return fail('Invalid page.');
-      const cursor=await rows.doc(after).get();
-      if(cursor.exists&&cursor.get('created')!==undefined)query=query.startAfter(cursor);
+      const [key,time,...rest]=after.split('.');
+      if(!uuid.test(key)||rest.length)return fail('Invalid page.');
+      if(time===undefined){
+        const cursor=await rows.doc(key).get();
+        if(cursor.exists&&cursor.get('created')!==undefined)query=query.startAfter(cursor);
+      }else{
+        if(!/^\d{1,14}$/.test(time))return fail('Invalid page.');
+        query=query.startAfter(Number(time),key);
+      }
     }
     const [page, total] = await Promise.all([
       query.limit(10).get(),
-      rows.where('created', '>', 0).count().get().then(snapshot => snapshot.data().count).catch(() => undefined),
+      after ? undefined : rows.where('created', '>', 0).count().get().then(snapshot => snapshot.data().count).catch(() => undefined),
     ]);
     const docs=page.docs;
-    return json({total,items:docs.slice(0,9).map(d=>({id:d.id,thumb:d.get('thumb')})),next:docs.length>9?docs[8].id:null});
+    return json({total,items:docs.slice(0,9).map(d=>({id:d.id,thumb:d.get('thumb')})),next:docs.length>9?docs[8].id+'.'+docs[8].get('created'):null});
   }catch{return unavailable();}
 }
 

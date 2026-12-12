@@ -75,34 +75,37 @@ export async function cut(photo){
 
 // Orthographic projection of a die-cut slab. Each slice has the photo's
 // silhouette, and the cord attaches to the highest point near the middle.
-export function ornament(image){
- const face=surface(640),rim=surface(640)
- face.drawImage(image,0,0,640,640)
- const pixels=face.getImageData(0,0,640,640).data
- let x=320,y=640,score=Infinity
+export function ornament(image,size=640){
+ const face=surface(size),rim=surface(size)
+ face.drawImage(image,0,0,size,size)
+ const pixels=face.getImageData(0,0,size,size).data
+ let x=size/2,y=size,score=Infinity
  for(let i=3;i<pixels.length;i+=4){
   if(pixels[i]<160)continue
-  const u=(i>>2)%640,v=i>>2
-  const height=Math.floor(v/640),cost=height+Math.abs(u-320)*.65
+  const u=(i>>2)%size,v=i>>2
+  const height=Math.floor(v/size),cost=height+Math.abs(u-size/2)*.65
   if(cost<score){score=cost;x=u;y=height}
  }
+ const ratio=size/640
+ x/=ratio;y/=ratio
  const metal=(c,x1,y1,x2,y2)=>{
   const g=c.createLinearGradient(x1,y1,x2,y2)
   ;['#9e5a20','#fff1af','#c18943','#f8ce79','#83501b','#ffe6a1'].forEach((s,i)=>g.addColorStop(i/5,s))
   return g
  }
  function outline(c,r,color){
-  for(let i=0;i<36;i++)c.drawImage(image,Math.sin(i*Math.PI/18)*r,Math.cos(i*Math.PI/18)*r,640,640)
-  c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,640,640)
+  r*=ratio
+  for(let i=0;i<36;i++)c.drawImage(image,Math.sin(i*Math.PI/18)*r,Math.cos(i*Math.PI/18)*r,size,size)
+  c.globalCompositeOperation='source-in';c.fillStyle=color;c.fillRect(0,0,size,size)
   c.globalCompositeOperation='source-over'
  }
- outline(rim,25,metal(rim,0,0,530,600))
- const edge=surface(640)
+ outline(rim,25,metal(rim,0,0,530*ratio,600*ratio))
+ const edge=surface(size)
  edge.drawImage(rim.canvas,0,0)
- edge.globalCompositeOperation='source-atop';edge.fillStyle='#58250d85';edge.fillRect(0,0,640,640)
- const trim=surface(640)
+ edge.globalCompositeOperation='source-atop';edge.fillStyle='#58250d85';edge.fillRect(0,0,size,size)
+ const trim=surface(size)
  outline(trim,21,'#fff1d9')
- const paper=trim.getImageData(0,0,640,640)
+ const paper=trim.getImageData(0,0,size,size)
  for(let i=0;i<paper.data.length;i+=4){
   if(!paper.data[i+3])continue
   const tint=Math.random()*22-14
@@ -143,7 +146,7 @@ export function ornament(image){
   for(let z=-37;z<=1;z+=2){
    ctx.save()
    ctx.transform(a,b*d,0,c,z*b,-z*a*d)
-   ctx.drawImage(z===1?rim.canvas:edge.canvas,-x,24-y)
+   ctx.drawImage(z===1?rim.canvas:edge.canvas,-x,24-y,640,640)
    ctx.restore()
   }
   ctx.restore()
@@ -153,7 +156,7 @@ export function ornament(image){
    ctx.beginPath()
    ctx.rect(-x,24-y,640,640*ease(0,.27))
    ctx.clip()
-   ctx.drawImage(face.canvas,-x,24-y)
+   ctx.drawImage(face.canvas,-x,24-y,640,640)
    ctx.restore()
   }
   ctx.translate(0,21)

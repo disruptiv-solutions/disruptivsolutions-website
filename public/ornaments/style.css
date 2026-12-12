@@ -24,10 +24,6 @@ button.primary:hover{background:#ef2c32}
 button.link{text-decoration:underline;text-underline-offset:4px;font-size:14px}
 button.tree-link{color:#ffdfa2;margin-top:1svh}
 small{display:block;margin:12px auto 0;max-width:305px;font-size:12px;color:#e4e6de;text-wrap:balance}
-#tree{position:relative;margin:auto;width:min(100%,42svh,440px);aspect-ratio:2/3;background:url(tree.webp) center/contain no-repeat}
-#tree button{position:absolute;transform:translate(-50%,-20%);padding:0;width:22%;aspect-ratio:1;min-width:44px;min-height:44px;filter:drop-shadow(1px 5px 4px #011c14);transition:scale .2s}
-#tree button:is(:focus-visible,:hover){scale:1.1;z-index:2}
-#tree canvas{width:100%;height:100%;object-fit:contain}
 dialog{max-width:min(90vw,420px);text-align:center;padding:32px 22px 12px;border:0;border-radius:10px;background:#efe7de;color:#17191b}
 dialog::backdrop{background:#00100edb}
 h2{font-size:38px}
@@ -91,11 +87,7 @@ body{position:relative;isolation:isolate;overflow-x:clip;padding-bottom:max(94px
 button.primary{border-radius:4px;background:#d91d27 url(/links/night.webp);background-blend-mode:screen;box-shadow:0 4px 0 #801619;font-size:clamp(24px,3.1svh,32px)}
 button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
 #goal{color:#ffe1a8;font-size:14px;font-weight:600;letter-spacing:.02em}
-#tree{filter:drop-shadow(0 16px 16px #00151088)}
-#tree canvas{transform-origin:50% 0}
 #tree .arrival{filter:drop-shadow(0 0 7px #ffc155)}
-#forest{overflow:visible}
-#tree:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 7%,#ffd98760,transparent 10%),radial-gradient(circle at 36% 32%,#ffc54059,transparent 5%),radial-gradient(circle at 72% 63%,#ffdc6655,transparent 6%),radial-gradient(circle at 25% 79%,#ffdb5a55,transparent 6%)}
 @media(prefers-reduced-motion:no-preference){
  .snow{animation:drift 19s linear infinite}
  .snow:before{animation:drift 13s linear infinite}
@@ -104,7 +96,6 @@ button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
  .winter img{animation:land 1.5s ease-out both,nod 6s 1.5s ease-in-out infinite}
  @keyframes land{0%{transform:translate(40vw,-15vh) rotate(14deg)}75%{transform:translate(2vw,-2vh) rotate(-10deg)}90%{transform:rotate(6deg)}100%{transform:rotate(0)}}
  @keyframes nod{0%,78%,100%{rotate:0deg}88%{rotate:-7deg}}
- #tree:before{animation:glow 2s ease-in-out infinite alternate}
  @keyframes glow{to{opacity:.32}}
  #selected:has(#cut:disabled) .primary{animation:glow .85s ease-in-out infinite alternate}
 }
@@ -119,9 +110,6 @@ button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
  #studio:has(#start:not([hidden])) #stage{height:32svh;min-height:166px}
 }
 #goal{margin:8px auto 16px}
-#tree{width:min(100%,38svh,440px)}
-#tree-tip{margin-bottom:12px}
-#tree button{min-width:44px}
 @media(max-width:819px),(max-aspect-ratio:1/1){
  body{padding-bottom:clamp(92px,12svh,136px)}
  #studio:has(#start:not([hidden])) #stage{height:clamp(164px,34svh,418px)}
@@ -134,3 +122,49 @@ button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
  .grove{background-position:left -1vh bottom -2vh,right -2vh bottom -2vh}
  .winter img{bottom:3.8svh}
 }
+
+/* One star, then increasingly wide tiers of paper branches. */
+body:has(#forest:not([hidden])) .snow{position:fixed}
+#forest{max-width:none}
+#tree-tip{font-size:14px;margin:6px auto 18px}
+#goal{margin:9px auto 0}
+#tree{position:relative;isolation:isolate;--span:min(100vw,560px);margin:0 auto 14px}
+.crown,.bough{position:relative;margin-inline:auto}
+.crown{width:min(100%,39svh,440px);aspect-ratio:2/3;background:url(tree.webp) center/contain no-repeat}
+.crown:before,.bough:after{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:radial-gradient(circle at 50% 7%,#ffd98760,transparent 10%),radial-gradient(circle at 36% 32%,#ffc54059,transparent 5%),radial-gradient(circle at 72% 63%,#ffdc6655,transparent 6%),radial-gradient(circle at 25% 79%,#ffdb5a55,transparent 6%)
+}
+#tree button{position:absolute;transform:translate(-50%,-20%);padding:0;width:26%;aspect-ratio:1;min-width:44px;min-height:44px;z-index:2;transition:scale .2s}
+#tree button:is(:focus-visible,:hover){scale:1.08;z-index:3}
+#tree canvas{display:block;width:100%;height:100%;transform-origin:50% 0;filter:drop-shadow(1px 5px 4px #011c14)}
+#tree.growing{width:100vw;margin-left:calc(50% - 50vw);overflow:clip;padding-bottom:calc(var(--span)*.12)}
+.growing .crown{width:var(--span);margin-bottom:calc(var(--span)*-.18)}
+.bough{width:min(100vw,820px,calc(var(--span) * (1 + var(--level)*.14)));height:calc(var(--span)*.36);isolation:auto}
+.bough:before{
+ content:"";position:absolute;left:50%;top:-62%;height:194%;
+ width:min(168vw,calc(var(--span)*1.04 + var(--level)*19vw));
+ transform:translate(-50%,var(--depth,0px)) scaleX(var(--flip));
+ background:url(tree.webp) center 96% /100% 410% no-repeat;
+ mask-image:linear-gradient(transparent,#000 26%,#000 85%,transparent);
+ pointer-events:none;
+}
+.bough:last-child:before{mask-image:linear-gradient(transparent,#000 26%);background-position:center bottom}
+.bough:after{transform:scaleX(var(--flip))}
+#tree .bough button{width:min(31%,calc(var(--span)*.31))}
+.perched{position:absolute;width:12%;right:28%;top:82%;z-index:1;transform:rotate(-6deg);pointer-events:none}
+#loadPoint{min-height:48px;font-size:14px;color:#ffdfa2}
+#treetop,#closeView{position:fixed;z-index:6;color:#fff3df;background:#092c26ed;border:1px solid #ffdfa272;box-shadow:0 4px 16px #051e19aa;border-radius:30px}
+#treetop{right:16px;bottom:max(18px,env(safe-area-inset-bottom));padding:10px 16px}
+#closeView{left:12px;top:calc(64px + 3.4svh);width:44px;font:26px/1 M,sans-serif}
+#forest:has(.growing) #back{margin-bottom:62px}
+@media(prefers-reduced-motion:no-preference){
+ .crown:before,.bough:after{animation:glow 2.3s ease-in-out infinite alternate}
+ #tree canvas{animation:sway var(--period) var(--delay) ease-in-out infinite alternate}
+ @keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
+}
+#makeFromTop{color:#ffdfa2;margin:-13px 0 6px}
+@media(max-width:440px){
+ #studio:has(#visitor:not([hidden]) #closeView:not([hidden])) h1{font-size:clamp(30px,10vw,43px)}
+}
+.bough:not(.near):before,.bough:not(.near):after{display:none}
