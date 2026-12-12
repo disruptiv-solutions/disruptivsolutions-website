@@ -8,8 +8,8 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/ornaments/style.css?v=5">
-<script type="module" src="/ornaments/app.js?v=5"></script>
+<link rel="stylesheet" href="/ornaments/style.css?v=6">
+<script type="module" src="/ornaments/app.js?v=6"></script>
 </head>
 <body>
 <div class="winter" aria-hidden="true"><div class="snow"></div><div class="grove"></div><img src="/ornaments/crane.webp" width="96" height="96" alt=""></div>
@@ -17,9 +17,10 @@
 <a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
 <span class="calendar-date" aria-hidden="true">12</span><span class="calendar-label">25 Days of AI</span></a></header>
 <main>
-<section id="studio">
+<input id="photo" type="file" accept="image/*" hidden>
+<section id="studio" hidden>
 <div class="intro">
-<h1>A Thousand<br>Ornaments<b>.</b></h1>
+<h1>A Thousand <br>Ornaments<b>.</b></h1>
 <p id="caption">One photo. One ornament. One shared tree.</p>
 </div>
 <div id="stage">
@@ -28,11 +29,7 @@
 </div>
 <div class="controls">
 <p id="tip">↔ &nbsp;Drag to turn</p>
-<input id="photo" type="file" accept="image/*" hidden>
-<div id="start">
-<button class="primary" id="pick">Choose a photo</button>
-<small>Start with a clear photo. The first cut stays on your device.</small>
-</div>
+
 <div hidden id="selected">
 <button class="primary" id="cut">Make my ornament</button>
 <button class="link" id="replace">Change photo</button>
@@ -61,13 +58,17 @@
 </div>
 </section>
 <section id="forest" hidden>
-<h1>Our tree<b>.</b></h1>
+<h1>A Thousand <br>Ornaments<b>.</b></h1>
+<p id="invite">Help us decorate the world’s Christmas tree.</p>
 <p id="goal" hidden></p>
 <p id="tree-tip" role="status"></p>
-<button class="link" id="makeFromTop" hidden>Make an ornament</button>
+
 <div id="tree"></div>
-<div id="loadPoint"><span id="progress" role="status"></span><button id="retry" class="link" hidden>Try again</button></div>
-<button class="primary" id="back">Back to my ornament</button>
+<div id="loadPoint" hidden><span id="progress" role="status"></span><button id="retry" class="link" hidden>Try again</button></div>
+<div id="dock">
+<button class="link" id="back" hidden>Back to my ornament</button>
+<button class="primary" id="pick">+ Make an ornament</button>
+</div>
 <button id="treetop" hidden>↑ Treetop</button>
 </section>
 <p role="status" id="status" hidden></p>

@@ -107,12 +107,10 @@ button.primary:active{transform:translateY(2px);box-shadow:0 2px 0 #801619}
  .grove{height:18svh}
 }
 @media(max-height:750px) and (max-width:819px){
- #studio:has(#start:not([hidden])) #stage{height:32svh;min-height:166px}
 }
 #goal{margin:8px auto 16px}
 @media(max-width:819px),(max-aspect-ratio:1/1){
  body{padding-bottom:clamp(92px,12svh,136px)}
- #studio:has(#start:not([hidden])) #stage{height:clamp(164px,34svh,418px)}
  #studio:has(#done:not([hidden])) #stage{height:clamp(164px,26svh,362px)}
  #caption{margin-top:9px}
  #magicBar{margin-top:4px}
@@ -157,14 +155,54 @@ body:has(#forest:not([hidden])) .snow{position:fixed}
 #treetop,#closeView{position:fixed;z-index:6;color:#fff3df;background:#092c26ed;border:1px solid #ffdfa272;box-shadow:0 4px 16px #051e19aa;border-radius:30px}
 #treetop{right:16px;bottom:max(18px,env(safe-area-inset-bottom));padding:10px 16px}
 #closeView{left:12px;top:calc(64px + 3.4svh);width:44px;font:26px/1 M,sans-serif}
-#forest:has(.growing) #back{margin-bottom:62px}
 @media(prefers-reduced-motion:no-preference){
  .crown:before,.bough:after{animation:glow 2.3s ease-in-out infinite alternate}
  #tree canvas{animation:sway var(--period) var(--delay) ease-in-out infinite alternate}
  @keyframes sway{from{rotate:-3deg}to{rotate:3deg}}
 }
-#makeFromTop{color:#ffdfa2;margin:-13px 0 6px}
 @media(max-width:440px){
  #studio:has(#visitor:not([hidden]) #closeView:not([hidden])) h1{font-size:clamp(30px,10vw,43px)}
 }
 .bough:not(.near):before,.bough:not(.near):after{display:none}
+
+/* The tree is the landing screen. Keep creation in thumb reach. */
+body:has(#forest:not([hidden])){padding-bottom:calc(108px + env(safe-area-inset-bottom))}
+body:has(#forest:not([hidden])) header{margin-bottom:2svh}
+#forest h1{font-size:clamp(36px,min(12.4vw,6svh),64px)}
+#invite{font-size:clamp(13px,3.6vw,16px);margin-top:10px}
+#goal{font-size:13px;margin-top:5px}
+#tree-tip{font-size:13px;color:#f9ebd4;margin:6px auto 0}
+#tree-tip:empty::after,#goal:empty::after{content:'\00a0'}
+#tree{margin-top:1svh;margin-bottom:0}
+#tree:not(.growing) .crown{width:min(100%,36svh,455px)}
+#dock{display:flex;position:fixed;z-index:5;inset:auto 0 0;padding:38px 16px max(24px,calc(env(safe-area-inset-bottom) + 14px));align-items:center;justify-content:center;flex-direction:column;background:linear-gradient(transparent,#031a18cc 79%);pointer-events:none}
+#dock button{pointer-events:auto}
+#pick{min-width:min(84vw,320px);box-shadow:0 4px 0 #801619,0 9px 25px #02161180}
+#back{background:#062822f2;border-radius:24px;padding-inline:18px;margin-bottom:9px}
+#treetop{bottom:calc(96px + env(safe-area-inset-bottom))}
+#forest:has(#back:not([hidden])) #treetop{bottom:calc(147px + env(safe-area-inset-bottom))}
+#forest:has(#back:not([hidden])){padding-bottom:54px}
+#forest:has(#back:not([hidden])) #tree:not(.growing) .crown{width:min(100%,31svh,420px)}
+#forest:has(#retry:not([hidden])) #tree-tip{color:#ffd893}
+body:has(#forest:not([hidden])) .winter img{right:2%;bottom:86px;width:clamp(52px,15vw,100px)}
+@media(max-height:720px){
+ #tree:not(.growing) .crown{width:min(100%,29svh)}
+ #dock{padding-bottom:max(15px,env(safe-area-inset-bottom))}
+ #forest h1{font-size:34px}
+ #invite{margin-top:6px}
+}
+@media(min-width:820px){
+ #forest h1 br{display:none}
+ #tree:not(.growing) .crown{width:min(40svh,500px)}
+ body:has(#forest:not([hidden])) .winter img{right:13%;bottom:4svh}
+}
+@media(prefers-reduced-motion:no-preference){
+ .crown.enter{animation:unfold 1.08s cubic-bezier(.22,.69,.25,1) both}
+ @keyframes unfold{
+  0%{clip-path:polygon(34% 0,66% 0,66% 17%,34% 17%);filter:brightness(2.4)}
+  24%{clip-path:polygon(30% 0,70% 0,70% 19%,30% 19%);filter:brightness(1.65)}
+  100%{clip-path:polygon(-12% -8%,112% -8%,112% 109%,-12% 109%);filter:brightness(1)}
+ }
+ #tree .fall{animation:dropIn .59s var(--drop) cubic-bezier(.24,.74,.32,1.14) backwards}
+ @keyframes dropIn{0%{translate:0 -52%;opacity:0;rotate:-14deg}70%{rotate:6deg}100%{translate:0 0;rotate:0deg;opacity:1}}
+}
