@@ -4,7 +4,7 @@
 <title>A Thousand Wishes · Ian McDonald AI</title>
 <meta name="theme-color" content="#121519"><meta name="description" content="Fold a wish for 2027 into a paper crane. Open a wish from someone else.">
 <link rel="preload" as="font" type="font/woff" href="/wishes/f2.woff" crossorigin>
-<link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css?v=4"><script defer src="/wishes/app.js?v=4"></script>
+<link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css?v=5"><script defer src="/wishes/app.js?v=5"></script>
 <link rel="stylesheet" href="/calendar-return.css">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/wishes">
 <script src="/wishes/session.js"></script>
@@ -53,21 +53,24 @@
 </div>
 </section>
 <section id="choose" hidden>
+<div class="step-panel">
 <button class="back" aria-label="Back to the ocean">←</button>
 <h2>Choose your<br>paper<em>.</em></h2>
 <div id="fan"></div>
-<div id="choices"><p id="label" aria-live="polite">Ivory</p><div id="swatches"></div>
-<button class="action" id="write">Write a wish</button></div>
+<div id="choices"><p id="label" aria-live="polite">Ivory</p><div id="swatches"></div></div></div>
+<button class="action" id="write">Write a wish</button>
 </section>
 <section id="note" hidden>
+<div class="step-panel">
 <button id="return" class="back" aria-label="Back">←</button>
 <div class="eyebrow">A WISH FOR 2027</div>
 <div id="paper">
 <textarea id="words" dir="auto" aria-label="Your wish for a stranger" maxlength="140" placeholder="I hope you…" spellcheck="true"></textarea>
 <div id="message" dir="auto"></div>
 </div>
-<div id="compose"><div class="meta"><span>Shared anonymously</span><span id="counter">0 / 140</span></div>
-<p class="screening">OpenAI checks wishes for safety before sharing.</p>
+</div>
+<div id="compose"><div class="meta"><span>Anonymous · AI checks for kindness</span><span id="counter">0 / 140</span></div>
+
 <button class="action" id="send" disabled>Fold my wish</button>
 <p id="error" role="alert"></p></div>
 <div id="reading" hidden>

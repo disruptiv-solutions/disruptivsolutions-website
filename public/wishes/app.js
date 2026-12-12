@@ -410,3 +410,14 @@ async function init(){
  }catch(e){toast(e.message);if(!items.length)$('hint').textContent='Tap › to retry'}
 }
 init()
+
+// Keep the paper and submit action together when the keyboard shrinks the viewport.
+let beforeKeyboard=window.innerHeight
+function fitKeyboard(){
+ const viewport=window.visualViewport
+ const typing=!$('note').hidden&&!$('compose').hidden && viewport && viewport.height<beforeKeyboard-125
+ $('note').classList.toggle('typing',!!typing)
+ if(typing)$('note').style.setProperty('--visible',viewport.height+'px')
+}
+window.visualViewport?.addEventListener('resize',fitKeyboard)
+words.addEventListener('focus',()=>{if(!$('note').classList.contains('typing'))beforeKeyboard=window.innerHeight;fitKeyboard()})
