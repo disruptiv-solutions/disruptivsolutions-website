@@ -38,6 +38,15 @@ export default function Calendar() {
     return () => clearInterval(clock);
   }, []);
 
+  useEffect(() => {
+    if (today && today <= 25 && location.hash === '#today') {
+      history.replaceState(history.state, '', '#day-' + today);
+      const door = document.getElementById('day-' + today);
+      door?.focus();
+      door?.click();
+    }
+  }, [today]);
+
   function open(n: number) {
     setStatus('');
     select(n);

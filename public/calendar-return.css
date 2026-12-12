@@ -19,7 +19,14 @@ a.calendar-return {
 }
 a.calendar-return:hover { background:#fffbf7 }
 a.calendar-return:focus-visible { outline:3px solid #1972af;outline-offset:-4px }
+a.calendar-return {width:216px;height:46px}
+.calendar-return .calendar-date {flex:none;position:relative;transform-origin:50% 15%}
+.calendar-return[data-fresh] .calendar-date::after {
+  content:"";position:absolute;right:-5px;top:-10px;width:8px;height:8px;
+  background:#e2202a;border:2px solid #efe7e0;border-radius:50%;
+}
+.calendar-return .calendar-label {white-space:normal;text-wrap:balance;text-align:center}
 @media(max-width:540px){
-  a.calendar-return {font-size:13px;gap:7px;padding:7px 15px 7px 9px}
-  .calendar-return .calendar-prefix {display:none}
+  a.calendar-return {width:134px;font-size:12px;gap:7px;padding:4px 12px 4px 8px}
+  .calendar-return .calendar-label {max-width:83px}
 }

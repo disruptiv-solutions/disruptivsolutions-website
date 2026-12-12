@@ -27,9 +27,4 @@ export const gifts = [
   ['Your 2027 starter kit', 'Build me a personal AI starter kit for January. Ask what takes up my week, what drains me, and what I want more time for. Then give me three reusable prompts, a seven-day plan and a way to measure the time saved.'],
 ];
 
-export function decemberDay(date: Date) {
-  const [month, day, year] = new Intl.DateTimeFormat('en-US', {
-    timeZone: 'America/Chicago', year: 'numeric', month: 'numeric', day: 'numeric',
-  }).format(date).split('/').map(Number);
-  return year > 2026 ? 26 : year === 2026 && month === 12 ? Math.min(day, 26) : 0;
-}
+export { decemberDay } from '../../../public/calendar-return.js';
