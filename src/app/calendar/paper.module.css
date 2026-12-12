@@ -30,7 +30,7 @@
 .doors{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(7px,2vw,12px)}
 .door{
   cursor:pointer;position:relative;isolation:isolate;
-  min-height:46px;aspect-ratio:1.09;width:100%;font-size:clamp(27px,7vw,44px);letter-spacing:-.05em;
+  min-height:46px;aspect-ratio:1;width:100%;font-size:clamp(27px,7vw,44px);letter-spacing:-.05em;
   background:#10251f;box-shadow:0 3px 4px #071a164d;
 }
 .door::before{
@@ -71,7 +71,7 @@
 .card img{position:absolute;right:3%;top:50%;translate:0 -50%;width:34%;height:auto}
 .card strong{display:inline-block;background:#c21922;color:#fff;padding:11px 15px;border-radius:4px}
 @media(prefers-reduced-motion:no-preference){
-  .door:hover::before{transform:perspective(500px) rotateY(-20deg)}
+  .door:not([data-app]):hover::before{transform:perspective(500px) rotateY(-20deg)}
   .gift[open] article{animation:unfold .3s ease-out}
   @keyframes unfold{from{transform:perspective(600px) rotateX(-40deg);opacity:.3}}
   .intro img{animation:float 6s ease-in-out infinite}
@@ -102,3 +102,28 @@
 .preview a {margin:0;box-shadow:0 18px 38px #0004;padding-block:clamp(26px,5svh,45px)}
 .preview a:focus-visible,.preview button:focus-visible {outline:2px solid #ffeab5;outline-offset:2px}
 @media(prefers-reduced-motion:no-preference){.preview[open] article{animation:unfold .3s ease-out}}
+.winter .wrap{max-width:clamp(288px,55svh,540px)}
+.winter .intro h1{font-size:clamp(46px,min(15vw,9.5svh),86px)}
+.door[data-app]{overflow:hidden;border-radius:3px;box-shadow:0 3px 6px #00151070}
+.door[data-app]::before,.door[data-app]::after{display:none}
+.door[data-app=wishes]{
+  background:radial-gradient(circle at 76% 24%,#f8dfb7 0 13%,transparent 14%),
+    url(/links/waves.webp) center bottom/auto 37% no-repeat,url(/links/night.webp) center/cover;
+}
+.door[data-app=ornaments]{
+  background:linear-gradient(#05251d44,#04181277),url(/ornaments/tree.webp) center 60%/132% auto no-repeat,#123d31;
+}
+.door[data-app] img{position:absolute;object-fit:contain;filter:drop-shadow(0 2px 2px #0007);pointer-events:none}
+.door[data-app=wishes] img{width:82%;height:78%;left:9%;bottom:4%}
+.door[data-app=ornaments] img{height:98%;width:95%;left:5%;top:0}
+.dayLabel{position:absolute;left:0;top:0;padding:3px 5px;background:#b91724;color:#fff8ef;font-size:clamp(13px,3.7vw,18px);border-radius:0 0 4px 0}
+.door[data-app] small{background:#07211d;color:white;right:0;top:auto;bottom:0;padding:2px;border-radius:4px 0 0}
+@media(prefers-reduced-motion:no-preference){
+  .door[data-app] img{transition:scale .25s}
+  .door[data-app]:hover img{scale:1.07}
+}
+@media(max-height:800px){
+  .winter .intro{margin:10px 0}
+  .winter .intro h1{font-size:clamp(42px,min(15vw,8.7svh),70px)}
+  .winter .subtitle{font-size:14px;margin-bottom:14px}
+}

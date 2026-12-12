@@ -10,7 +10,7 @@ export function decemberDay(date) {
 export function attachCalendar(link) {
   const date = link.querySelector('.calendar-date');
   const label = link.querySelector('.calendar-label');
-  const home = link.getAttribute('href');
+  const fromApp = link.getAttribute('href') !== '/calendar' || link.hasAttribute('data-calendar-app');
   const badge = date.textContent;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const paper = new Image();
@@ -33,9 +33,9 @@ export function attachCalendar(link) {
 
     const archived = day > 25;
     const fresh = day > 0 && !archived && !opened;
-    const playground = archived && home !== '/calendar';
+    const playground = archived && fromApp;
     const titles = archived ? [playground ? 'Explore more apps' : '2026 calendar'] :
-      ['25 Days of AI', 'Discover more apps', fresh ? 'Open today’s gift' : 'Explore the calendar'];
+      ['25 Days of AI', 'Discover more apps', fresh ? 'See today’s door' : 'Explore the calendar'];
     if (motion.matches) index = 0;
     else if (advance && !link.matches(':hover, :focus') && link.getClientRects().length)
       index = (index + 1) % titles.length;
@@ -43,7 +43,7 @@ export function attachCalendar(link) {
     const gift = fresh && index === 2;
     const title = titles[index];
     const swap = () => {
-      link.setAttribute('href', playground ? '/play' : gift ? '/calendar#today' : home);
+      link.setAttribute('href', playground ? '/play' : '/calendar');
       link.setAttribute('aria-label', playground ? title : title + ' — AI advent calendar');
       link.toggleAttribute('data-fresh', fresh);
       const number = playground ? '↗' : gift ? String(day) : badge;

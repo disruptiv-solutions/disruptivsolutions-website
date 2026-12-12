@@ -31,7 +31,7 @@ function log(id: string, href: string) {
 
 function AdventCard({ day }: { day: number }) {
   const today = day <= 25;
-  const href = today ? '/calendar#today' : '/calendar';
+  const href = '/calendar';
   return <a className={s.advent} href={href} onClick={() => log('calendar', href)}>
     <span className={s.snow} aria-hidden="true" />
     <span className={s.date}>{today ? 'December ' + day : 'December 2026'}</span>
@@ -41,7 +41,7 @@ function AdventCard({ day }: { day: number }) {
       {Array.from({ length: 25 }, (_, i) =>
         <span key={i} data-today={day === i + 1}>{i + 1}</span>)}
     </span>
-    <span className={s.action}>{today ? 'Open today’s gift' : 'Open calendar'} <Icon name="arrow"/></span>
+    <span className={s.action}>Open calendar <Icon name="arrow"/></span>
   </a>;
 }
 
