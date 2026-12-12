@@ -1,0 +1,24 @@
+'use client';
+
+import Link from "next/link";
+import Image from 'next/image';
+import { trackEvent } from '@/lib/analytics';
+import s from '../calendar/paper.module.css';
+
+const experiences = [
+  { id:'wishes', title:'A Thousand Wishes', href:'/play/wishes', image:'crane', copy:'Leave a wish for a stranger. Open one for yourself.', action:'Make a wish' },
+  { id:'calendar', title:'25 Days of AI', href:'/calendar', image:'santa-crane', copy:'A December surprise behind every paper door.', action:'Pick a door' },
+];
+
+export default function Library() {
+  return <div className={s.library}><div className={s.wrap}>
+    <header className={s.bar}><a href="/links">Ian McDonald <b>AI</b></a><Link href="/">Home →</Link></header>
+    <h1>AI Playground<span>.</span></h1>
+    {experiences.map(item => <a className={s.card} key={item.id} href={item.href}
+      onClick={() => trackEvent('play_launch', { experience:item.id, source:'playground' })}>
+      <Image width={220} height={220} src={'/links/'+item.image+'.webp'} alt="" priority />
+      <h2>{item.title}</h2><p>{item.copy}</p><strong>{item.action} →</strong>
+    </a>)}
+    <a className={s.community} href="/community" onClick={() => trackEvent('play_community_click',{experience:'library'})}>Learn to build with me →</a>
+  </div></div>;
+}

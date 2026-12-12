@@ -8,6 +8,7 @@ import { feature, links } from './links';
 import s from './Bio.module.css';
 
 const paths = {
+  calendar: 'M3 5h18v16H3zM3 10h18M7 3v4M17 3v4M8 15h2M14 15h2',
   community: 'M3 20v-1a6 6 0 0 1 12 0v1M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6',
   learn: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   newsletter: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',

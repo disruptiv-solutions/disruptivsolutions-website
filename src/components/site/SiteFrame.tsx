@@ -12,7 +12,7 @@ import CommunityInvitation from './CommunityInvitation';
 
 export default function SiteFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/';
-  if (pathname === '/links') return <main id="main-content">{children}</main>;
+  if (['/links', '/play', '/calendar'].includes(pathname)) return <main id="main-content">{children}</main>;
   if (!isEditorialRoute(pathname)) return <><NavigationWrapper /><main className="relative">{children}</main><ConditionalFooter><Footer /></ConditionalFooter></>;
   const home = pathname === '/';
   return <div className={`editorial-site ${home ? 'editorial-home' : 'editorial-subpage'}`} data-page={pathname.split('/')[1] || 'home'}>
