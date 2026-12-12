@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Ornament Tree · Ian McDonald AI</title>
+<meta name="description" content="Turn one photo into a holiday ornament. Give it a spin, share it, or hang it on our community tree.">
+<meta name="theme-color" content="#091e1c">
+<link rel="canonical" href="https://www.ianmcdonald.ai/play/ornaments">
+<link rel="stylesheet" href="/calendar-return.css">
+<link rel="stylesheet" href="/ornaments/style.css">
+<script type="module" src="/ornaments/app.js"></script>
+</head>
+<body>
+<header><a href="/play">Ian<br>McDonald <b>AI</b></a>
+<a class="calendar-return" href="/calendar#day-12" aria-label="Back to calendar, day 12">
+<span class="calendar-date" aria-hidden="true">12</span><span class="calendar-label">25 Days of AI</span></a></header>
+<main>
+<section id="studio">
+<div class="intro">
+<h1>The Ornament<br>Tree<b>.</b></h1>
+<p id="caption">Turn one photo into a keepsake.</p>
+</div>
+<div id="stage">
+<canvas width="800" height="830" tabindex="0" aria-label="Hanging ornament. Drag or use left and right arrow keys to turn." id="piece"></canvas>
+<img id="preview" alt="Your selected photo" hidden>
+</div>
+<div class="controls">
+<p id="tip">↔ &nbsp;Drag to turn</p>
+<input id="photo" type="file" accept="image/*" hidden>
+<div id="start">
+<button class="primary" id="pick">Choose a photo</button>
+<small>One clear subject works best. Your photo stays on this device.</small>
+</div>
+<div hidden id="selected">
+<button class="primary" id="cut">Make my ornament</button>
+<button class="link" id="replace">Change photo</button>
+</div>
+<div id="done" hidden>
+<button class="primary" id="share">Share ornament</button>
+<div><button class="link" id="save">Save image</button><button class="link" id="hang">Hang on the tree</button></div>
+<button class="link" id="again">Make another</button>
+</div>
+<div id="visitor" hidden>
+<button class="primary" id="mine">Make my own</button>
+<button class="link" id="remove" hidden>Take mine down</button>
+</div>
+<button class="tree-link" id="browse">See the community tree →</button>
+</div>
+</section>
+<section id="forest" hidden>
+<h1>Our tree<b>.</b></h1>
+<p id="tree-tip">Tap an ornament to see it up close.</p>
+<div id="tree"></div>
+<div id="pages"><button class="link" id="newer">← Newer</button><button class="link" id="older">Older →</button></div>
+<button class="primary" id="back">Back to my ornament</button>
+</section>
+<p role="status" id="status" hidden></p>
+</main>
+<dialog id="consent" aria-labelledby="ask">
+<h2 id="ask">Hang it for everyone?</h2>
+<p>Anyone can see and save your ornament. We’ll send the cutout to OpenAI for a safety check before it goes on the tree.</p>
+<p>Only share photos you have permission to post. You can take it down using this browser.</p>
+<button class="primary" id="publish">Hang publicly</button>
+<button class="link" id="cancel">Keep private</button>
+</dialog>
+</body></html>

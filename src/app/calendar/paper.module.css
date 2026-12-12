@@ -65,7 +65,7 @@
 .library h1{font-size:clamp(40px,11vw,70px);margin:30px 0}
 .card{display:block;position:relative;padding:30px 6%;color:var(--cream);background:#173c34 url(/links/night.webp);border-radius:6px;box-shadow:0 4px 8px #16181a21;margin:18px 0;isolation:isolate;overflow:hidden}
 .card + .card{background:linear-gradient(#173c34df,#14372fdf),url(/links/night.webp)}
-.card:first-of-type::before{content:'';position:absolute;inset:76% -12% -25%;background:url(/links/waves.webp) center top/cover;z-index:-1}
+.card[href="/play/wishes"]::before{content:'';position:absolute;inset:76% -12% -25%;background:url(/links/waves.webp) center top/cover;z-index:-1}
 .card h2{font-size:clamp(31px,8.3vw,46px);max-width:64%}
 .card p{font:500 clamp(13px,3.6vw,16px)/1.45 var(--font-montserrat),sans-serif;margin:14px 0 22px;max-width:61%}
 .card img{position:absolute;right:3%;top:50%;translate:0 -50%;width:34%;height:auto}

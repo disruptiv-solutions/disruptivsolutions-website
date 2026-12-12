@@ -6,22 +6,11 @@ import { trackEvent } from '@/lib/analytics';
 import { decemberDay, excuses, gifts } from './gifts';
 import s from './paper.module.css';
 
-const alibis = [
-  'I asked AI for a quick answer. It gave me a 47-step plan.',
-  'The elves put me on mute. I presented for two hours.',
-  'I was waiting for a reply to an email I never sent.',
-  'My gingerbread house failed its building inspection.',
-  'I opened a new tab and lost the entire afternoon.',
-  'Santa asked for one small revision. We’re on version 38.',
-  'I spent the day proving to a website that I’m human.',
-];
-
 export default function Calendar() {
   const dialog = useRef<HTMLDialogElement>(null);
   const [today, setToday] = useState(0);
   const [day, select] = useState(0);
   const [opened, setOpened] = useState<number[]>([]);
-  const [index, setIndex] = useState(0);
   const [status, setStatus] = useState('');
   useEffect(() => {
     const update = () => setToday(decemberDay(new Date()));
@@ -61,9 +50,9 @@ export default function Calendar() {
 
   const locked = day > today;
   const title = locked ? 'Still wrapped.' : day <= 10 ? 'We were naughty.' :
-    day === 11 ? 'A Thousand Wishes' : day === 12 ? 'The excuse machine' : gifts[day-13][0];
+    day === 11 ? 'A Thousand Wishes' : day === 12 ? 'The Ornament Tree' : gifts[day-13][0];
   const message = day <= 10 ? excuses[day-1] : day === 11 ? 'Send a paper crane across the water. Open a wish from a stranger.' :
-    day === 12 ? alibis[index] : gifts[day-13][1];
+    day === 12 ? 'Turn one photo into a keepsake. Share it with someone you love or hang it on our community tree.' : gifts[day-13][1];
 
   async function copy() {
     try {
@@ -97,6 +86,7 @@ export default function Calendar() {
           </button>;
         })}
       </div>
+      {today >= 12 && <button type="button" className={s.shortcut} onClick={() => open(12)}>12 · The Ornament Tree →</button>}
       {today >= 11 && <button type="button" className={s.shortcut} onClick={() => open(11)}>11 · A Thousand Wishes →</button>}
       <p className={s.note}>{today > 25 ? 'All 25 doors are open.' : 'New doors open at midnight Central.'}</p>
       <a className={s.community} href="/community" onClick={() => trackEvent('play_community_click',{experience:'calendar'})}>Learn to build with me →</a>
@@ -107,13 +97,11 @@ export default function Calendar() {
         <small>DECEMBER {day}</small>
         <h2 id="gift-title">{title}</h2>
         {!locked && day === 11 && <Image src="/links/crane.webp" width={128} height={111} alt="" />}
+        {!locked && day === 12 && <Image src="/links/ornament.webp" width={130} height={130} alt="Golden retriever ornament" />}
         <p>{locked ? 'Come back December ' + day + ' to open this one.' : message}</p>
         {!locked && day <= 10 && <button className={s.cta} onClick={() => open(day + 1)}>Next door →</button>}
         {!locked && day === 11 && <a className={s.cta} href="/play/wishes" onClick={() => trackEvent('play_launch',{experience:'wishes',source:'calendar'})}>Open the ocean →</a>}
-        {!locked && day === 12 && <button className={s.cta} onClick={() => {
-          setIndex((index + 1) % alibis.length);
-          trackEvent('advent_excuse', { day });
-        }}>Give me another excuse</button>}
+        {!locked && day === 12 && <a className={s.cta} href="/play/ornaments" onClick={() => trackEvent('play_launch',{experience:'ornaments',source:'calendar'})}>Make an ornament →</a>}
         {!locked && day > 12 && <>
           <button className={s.cta} onClick={copy}>Copy prompt</button>
           <p role="status">{status}</p>

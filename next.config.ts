@@ -4,6 +4,7 @@ import { withBotId } from "botid/next/config";
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
+      { source: '/play/ornaments', destination: '/ornaments/index.html' },
       { source: '/play/wishes', destination: '/wishes/index.html' },
       { source: '/card', destination: '/card/index.html' },
       { source: '/card/qr', destination: '/card/qr.html' },
