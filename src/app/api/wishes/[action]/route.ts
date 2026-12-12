@@ -1,5 +1,5 @@
-// The original publisher holds the database and moderation credentials.
-// Only forward the game's documented requests, never browser cookies or headers.
+import {initFirebaseAdmin} from "@/lib/firebase-admin";
+import {wishes} from "@/lib/wishes";
 const ocean = 'https://a-thousand-wishes.disruptivsolutions.chatgpt.site';
 export const maxDuration = 25;
 
@@ -25,6 +25,9 @@ async function serve(request: Request, { params }: { params: Promise<{ action: s
     if (new TextEncoder().encode(body).length > 4096) return new Response(null, {status: 413});
   }
   try {
+    const root=initFirebaseAdmin().adminDb?.doc("experiences/thousand-wishes");
+    if(!root)throw Error("Storage unavailable");
+    if((await root.get()).data()?.live)return await wishes(root, action, src, body);
     const res = await fetch(target, {
       method: request.method, body, redirect: 'error', cache: 'no-store',
       headers: post ? { Origin: ocean, 'Content-Type': 'application/json' } : {},
