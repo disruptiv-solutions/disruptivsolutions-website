@@ -77,8 +77,6 @@
   .intro img{animation:float 6s ease-in-out infinite}
   @keyframes float{50%{transform:translateY(-4px) rotate(3deg)}}
 }
-.shortcut{display:block;margin:16px auto 0;padding:10px 14px;font-size:15px;font-weight:600;cursor:pointer}
-.shortcut + .note{margin-top:0}
 .winter{position:relative;isolation:isolate;overflow:hidden}
 .winter::before,.winter::after{
   content:"";position:absolute;inset:-160px 0 0;pointer-events:none;z-index:-1;

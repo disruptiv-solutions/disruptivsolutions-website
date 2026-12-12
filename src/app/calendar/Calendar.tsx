@@ -85,8 +85,6 @@ export default function Calendar() {
           </button>;
         })}
       </div>
-      {Object.entries(calendarApps).reverse().map(([n, item]) => item && today >= Number(n) &&
-        <button key={n} type="button" className={s.shortcut} onClick={() => open(Number(n))}>{n} · {item.title} →</button>)}
       <p className={s.note}>{today > 25 ? 'All 25 doors are open.' : 'New doors open at midnight Central.'}</p>
       <a className={s.community} href="/community" onClick={() => trackEvent('play_community_click',{experience:'calendar'})}>Learn to build with me →</a>
     </div>
