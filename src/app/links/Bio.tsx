@@ -10,7 +10,8 @@ import s from './Bio.module.css';
 const paths = {
   community: 'M3 20v-1a6 6 0 0 1 12 0v1M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M16 4a3.5 3.5 0 0 1 0 7M17 14q5 1 5 6',
   learn: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
-  newsletter: 'M2 5h20v14H2zM2 6l10 8L22 6',
+  newsletter: 'M4 3h16v18H4zM8 8h8M8 12h8M8 16h4',
+  email: 'M2 5h20v14H2zM2 6l10 8L22 6',
   speaking: 'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0zM5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8',
   arrow: 'M5 19 19 5M6 5h13v13',
 };
@@ -20,7 +21,7 @@ function Icon({ name }: { name: keyof typeof paths }) {
 }
 
 function log(id: string, href: string) {
-  trackEvent('bio_link_click', { link_id: id, link_url: href });
+  trackEvent('bio_link_click', { link_id: id, link_url: id === 'email' ? 'mailto:' : href });
   if (id === 'community') trackCommunityVisit('links');
 }
 
