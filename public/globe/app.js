@@ -45,7 +45,7 @@ let restoreTimer
 function immersive(on){
  clearTimeout(restoreTimer)
  document.body.classList.toggle('immersive',on)
- for(const el of [document.querySelector('header'),$('controls')])el.inert=on
+ for(const el of [document.querySelector('.logo'),$('controls')])el.inert=on
  if(on)restoreTimer=setTimeout(()=>immersive(false),4500)
 }
 $('world').addEventListener('pointerdown',()=>{

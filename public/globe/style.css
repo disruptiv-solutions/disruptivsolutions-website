@@ -150,10 +150,10 @@ a.calendar-return{height:44px;width:44px;min-height:44px;padding:0}
 #making{color:var(--cream);font-size:15px;padding-top:22px}
 .generating #manage,.generating #sub{display:none}
 .generating .garland i{animation:none}
-.immersive header,.immersive .intro,.immersive #controls,.immersive .garland{opacity:0;pointer-events:none}
+.immersive .logo,.immersive .intro,.immersive #controls,.immersive .garland{opacity:0;pointer-events:none}
 .immersive #plate{pointer-events:none}
 @media(prefers-reduced-motion:no-preference){
- header,.intro,#controls,.garland{transition:opacity .32s}
+ .logo,.intro,#controls,.garland{transition:opacity .32s}
  #tip{animation:gesture 5s both}
  @keyframes gesture{0%{opacity:0;transform:translateX(-6px)}12%,75%{opacity:1;transform:translateX(0)}100%{opacity:0}}
 }
