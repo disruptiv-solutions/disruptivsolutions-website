@@ -1,3 +1,4 @@
+import {attachCalendar} from '/calendar-return.js'
 import {surface} from '/ornaments/studio.js?v=6'
 import {globe} from './render.js?v=5'
 
@@ -226,6 +227,7 @@ $('video').onclick=async()=>{
  finally{stream?.getTracks().forEach(t=>t.stop());lock(false);$('downloads').textContent='Save'}
 }
 async function init(){
+ attachCalendar(document.querySelector('.calendar-return'))
 
  if(id){$('present').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true}
 

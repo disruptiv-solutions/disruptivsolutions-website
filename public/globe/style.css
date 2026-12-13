@@ -136,7 +136,6 @@ header,main{position:relative}
  .garland i:nth-child(2),.garland i:nth-child(3){height:22svh}
 }
 .logo{font-size:clamp(18px,4.25vw,25px)}
-a.calendar-return{height:44px;width:44px;min-height:44px;padding:0}
 #controls{position:relative}
 #tip{font-size:12px;justify-content:center;pointer-events:none}
 #plate{position:absolute;left:20%;top:84.3%;transform:translateY(-50%);width:60%;height:12%;min-height:44px;padding:4px 8px;text-align:center;cursor:text;background:transparent;color:transparent;border:0}
