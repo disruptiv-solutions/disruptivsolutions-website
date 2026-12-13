@@ -1,6 +1,5 @@
-import {attachCalendar} from '/calendar-return.js'
 import {surface} from '/ornaments/studio.js?v=6'
-import {globe} from './render.js?v=4'
+import {globe} from './render.js?v=5'
 
 const $=id=>document.getElementById(id)
 const canonical=document.querySelector('link[rel=canonical]').href
@@ -39,27 +38,33 @@ function lock(value){
 function choose(){
  if(!locked)$('file').click()
 }
-$('pick').onclick=$('change').onclick=choose
+$('pick').onclick=choose
+$('change').onclick=choose
 
-let stars=0
-function moveStar(){
- const pos=[[49,37],[32,26],[63,47],[51,20],[36,44],[68,32]][stars%6]
- $('star').style.left=pos[0]+'%'
- $('star').style.top=pos[1]+'%'
- $('tip').textContent=stars?'Stars caught · '+stars:'Tap the golden star'
+let restoreTimer
+function immersive(on){
+ clearTimeout(restoreTimer)
+ document.body.classList.toggle('immersive',on)
+ for(const el of [document.querySelector('header'),$('controls')])el.inert=on
+ if(on)restoreTimer=setTimeout(()=>immersive(false),4500)
 }
-$('star').onclick=()=>{
- stars++
- scene.shake()
- moveStar()
-}
+$('world').addEventListener('pointerdown',()=>{
+ if(!locked&&scene)immersive(true)
+})
+document.addEventListener('click',e=>{
+ if(e.target!==$('world')&&document.body.classList.contains('immersive'))immersive(false)
+},true)
+document.addEventListener('keydown',()=>immersive(false))
+$('plate').onfocus=()=>immersive(false)
+$('downloads').onclick=()=>$('formats').showModal()
+$('dismiss').onclick=()=>$('formats').close()
+for(const key of ['save','video'])$(key).addEventListener('click',()=>$('formats').close())
 function generating(on){
- $('star').hidden=$('making').hidden=!on
- $('tip').textContent='Tap for snow · Drag to turn'
- if(on){
-  stars=0
-  moveStar()
- }
+ immersive(false)
+ document.body.classList.toggle('generating',on)
+ $('making').hidden=!on
+ $('plate').hidden=true
+ $('tip').hidden=true
 }
 function failure(status){
  if(status===429)return 'Today’s AI limit has been reached. Please come back tomorrow.'
@@ -75,10 +80,8 @@ $('file').onchange=async event=>{
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),180000)
  const previousNote=$('message').hidden
  lock(true)
- $('plate').disabled=false
  $('edit').hidden=false
  $('gift').hidden=$('extras').hidden=$('pick').hidden=$('message').hidden=$('ai').hidden=true
- $('motion').hidden=true
  generating(true)
  scene.waiting(true)
  scene.set(null,document.getElementById("plate").value.trim())
@@ -104,9 +107,9 @@ $('file').onchange=async event=>{
   }finally{URL.revokeObjectURL(url)}
   if(location.search)history.replaceState(null,'',location.pathname)
   $('manage').hidden=!saved().length
-  $('sub').textContent='Put someone you love in a little world of their own.'
+  $('sub').textContent='Give someone a little world of their own.'
   $('pick').textContent='Make mine'
-  scene.shake()
+  message('')
  }catch{
   $('message').hidden=previousNote
   if(!active)scene.set(null,giftPlate)
@@ -117,16 +120,15 @@ $('file').onchange=async event=>{
   scene.waiting(false)
   $('gift').hidden=$('edit').hidden=$('extras').hidden=!active
   $('pick').hidden=!!active
-  $('ai').hidden=false
-  $('motion').hidden=!window.DeviceMotionEvent||!matchMedia('(pointer:coarse)').matches
+  $('plate').hidden=!active
+  $('tip').textContent=active?'Tap the brass plate to engrave':'Tap for snow · Drag to turn'
+  $('tip').hidden=false
+  $('ai').hidden=!!active
   lock(false)
  }
 }
 $('plate').oninput=()=>scene.set(null,$('plate').value.trim())
-$('motion').onclick=async()=>{
- try{await scene.enable();$('motion').hidden=true;message('Shake your phone to make it snow.')}
- catch{message('Motion isn’t available here. Tap the globe instead.')}
-}
+$('plate').onkeydown=e=>{if(e.key==='Enter')$('plate').blur()}
 function fields(){
  return Object.fromEntries(['plate','from','to','note'].map(k=>[k,$(k).value.trim()]))
 }
@@ -216,22 +218,21 @@ $('video').onclick=async()=>{
   recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)}
   const stopped=new Promise((resolve,reject)=>{recorder.onstop=resolve;recorder.onerror=reject})
   recorder.start();scene.shake()
-  for(let n=6;n>0;n--){$('video').textContent='Saving '+n+'s';await wait(1000)}
+  for(let n=6;n>0;n--){$('downloads').textContent='Saving '+n+'s';await wait(1000)}
   recorder.stop();await stopped
   if(!chunks.length)throw Error()
   download(new Blob(chunks,{type}),'A-Little-World.'+(type.includes('mp4')?'mp4':'webm'))
  }catch{message('Video export isn’t available here. Try Save photo.')}
- finally{stream?.getTracks().forEach(t=>t.stop());lock(false);$('video').textContent='Save video'}
+ finally{stream?.getTracks().forEach(t=>t.stop());lock(false);$('downloads').textContent='Save'}
 }
 async function init(){
- attachCalendar(document.querySelector('.calendar-return'))
+
  if(id){$('present').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true}
 
  scene=await globe($('world'))
  await document.fonts.ready
  scene.set(null,'')
  $('pick').disabled=false
- $('motion').hidden=!window.DeviceMotionEvent||!matchMedia('(pointer:coarse)').matches
  $('manage').hidden=!!id||!saved().length
  message('')
  if(!id)return

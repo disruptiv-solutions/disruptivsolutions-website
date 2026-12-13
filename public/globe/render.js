@@ -222,10 +222,11 @@ export async function globe(canvas){
    c.restore()
   }
   for(const f of dots){
-   const spin=dt*(.08+power*swirl*(1.7+f.speed*5))
+   // Keep the snow circulating while the photo is processing.
+   const spin=dt*(waiting?1.5+f.speed*4+.35*sin(clock*2):.08+power*swirl*(1.7+f.speed*5))
    const x=f.x*cos(spin)-f.z*sin(spin)
    f.z=f.x*sin(spin)+f.z*cos(spin);f.x=x
-   const y=f.y+dt*(f.speed+power*(sin(f.angle+clock*3)*.94-.17)-(f.lift||0))
+   const y=waiting?f.y+dt*(.38*f.z+.09):f.y+dt*(f.speed+power*(sin(f.angle+clock*3)*.94-.17)-(f.lift||0))
    if(f.lift)f.lift*=Math.exp(-dt*3.3)
    if(y>.58+.13*f.z||y>1||y<-.99)Object.assign(f,flake(false))
    else f.y=y
@@ -238,7 +239,7 @@ export async function globe(canvas){
    if(!waiting&&z<0&&col>=0&&col<128&&row>=0&&row<128&&mask[(row*128+col)*4+3]>72)continue
    const alpha=.52+.26*z+.18*sin(f.angle*12+clock*2)
    c.globalAlpha=alpha;c.fillStyle='#fffdfa'
-   c.beginPath();c.arc(sx,sy,f.r*(1+.46*z),0,7);c.fill()
+   c.beginPath();c.arc(sx,sy,f.r*(waiting?1.35:1)*(1+.46*z),0,7);c.fill()
   }
   c.restore()
   for(const [x,y] of [[252,695],[932,662],[190,565],[1063,563],[546,145],[839,194]]){
@@ -250,8 +251,8 @@ export async function globe(canvas){
   c.textAlign='center';c.textBaseline='middle';c.font='700 62px R, Georgia, serif'
   c.fillStyle='#ffe8a6';c.fillText(text,X,1059,590)
   c.fillStyle='#452005';c.fillText(text,X,1056,590)
-  const flight=waiting&&!reduced.matches?(1-cos(clock*1.7))*.5:0
-  c.drawImage(crane,882+flight*100,677-flight*260,242,242)
+  c.drawImage(crane,882,677,242,242)
+
  }
  let last=0
  function loop(t){
@@ -276,23 +277,7 @@ export async function globe(canvas){
  canvas.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();shake()}}
  canvas.onclick=e=>{if(!e.detail)shake()}
  canvas.oncontextmenu=e=>e.preventDefault()
- let lastShake=0,gravity
- function sense(event){
-  const acc=event.accelerationIncludingGravity
-  if(!acc||document.hidden)return
-  const {x,y,z}=acc
-  if(gravity&&Math.hypot(x-gravity.x,y-gravity.y,z-gravity.z)>13&&performance.now()-lastShake>950){
-   lastShake=performance.now();shake()
-  }
-  gravity={x,y,z}
-  if(!drag&&!reduced.matches)tilt=clamp(x*.054,-.32,.32)
- }
- async function enable(){
-  const motion=window.DeviceMotionEvent
-  if(!motion||motion.requestPermission&&await motion.requestPermission()!=='granted')throw Error('Tap the globe to shake it instead.')
-  window.addEventListener('devicemotion',sense);shake()
- }
  canvas.width=canvas.height=Math.min(1254,Math.max(800,Math.round(canvas.clientWidth*devicePixelRatio*1.3)))
  draw(0);requestAnimationFrame(loop)
- return {shake,enable,waiting(value){waiting=value;draw(0)},set(pic,label){if(pic&&pic!==photo){box=bounds(pic);photo=pic}text=label||'Christmas 2026';draw(0)}}
+ return {shake,waiting(value){waiting=value;power=value||reduced.matches?0:.48;swirl=1;draw(0)},set(pic,label){if(pic&&pic!==photo){box=bounds(pic);photo=pic}text=label||'Christmas 2026';draw(0)}}
 }
