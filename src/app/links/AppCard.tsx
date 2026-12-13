@@ -2,7 +2,8 @@ import Image from 'next/image';
 import s from './Bio.module.css';
 
 export type AppDetails = {
-  id: 'wishes' | 'ornaments';
+  id: 'wishes' | 'ornaments' | 'globe';
+  image: string;
   title: string;
   action: string;
   href: string;
@@ -16,7 +17,10 @@ export default function AppCard({ app, onLaunch, titleId }: {
 }) {
   const tree = app.id === 'ornaments';
   return <a className={s.hero} data-app={app.id} href={app.href} onClick={onLaunch}>
-    {tree ? <>
+    {app.id === 'globe' ? <>
+      <Image src="/links/globe.webp" width={400} height={400} alt="" unoptimized />
+      <span className={s.snow} aria-hidden="true" />
+    </> : tree ? <>
       <span className={s.pine} aria-hidden="true" />
       <Image src="/links/ornament.webp" width={360} height={373} alt="" unoptimized />
     </> : <>

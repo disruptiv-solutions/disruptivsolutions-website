@@ -148,3 +148,14 @@
 @container (max-width:280px) {
   .advent .action svg {display:none}
 }
+.hero[data-app=globe] {
+  background:linear-gradient(105deg,#061126d9,#071b3aaa),url(/links/night.webp);
+}
+.hero[data-app=globe] img {
+  width:50%;height:auto;right:-1%;top:50%;translate:0 -50%;
+  mask-image:radial-gradient(ellipse 52% 57% at center,#000 82%,transparent 100%);
+  animation:none;
+}
+.hero[data-app=globe] strong {width:53%;text-wrap:balance}
+.hero[data-app=globe] .description {max-width:50%}
+.hero[data-app=globe] .snow {pointer-events:none;opacity:.55}

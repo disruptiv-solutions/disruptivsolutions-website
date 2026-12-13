@@ -5,6 +5,7 @@ import type { AppDetails } from './AppCard';
 const appDays = {
   11: {
     id: 'wishes',
+    image: 'crane',
     title: 'A Thousand Wishes',
     action: 'Make a wish',
     href: '/play/wishes',
@@ -12,10 +13,19 @@ const appDays = {
   },
   12: {
     id: 'ornaments',
+    image: 'ornament',
     title: 'A Thousand Ornaments',
     action: 'Make an ornament',
     href: '/play/ornaments',
     description: 'Turn one photo into a keepsake for our community tree.',
+  },
+  13: {
+    id: 'globe',
+    image: 'globe',
+    title: 'A Little World',
+    action: 'Make a globe',
+    href: '/play/globe',
+    description: 'Turn a favorite photo into a snow globe and send it to someone you love.',
   },
 } satisfies Record<number, AppDetails>;
 

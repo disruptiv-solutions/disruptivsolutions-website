@@ -77,7 +77,7 @@ export default function Calendar() {
             aria-current={today === n ? 'date' : undefined}
             aria-label={'December ' + n + (preview ? ', ' + preview.title : '') + (n > today ? ', locked' : visited ? ', opened' : ', open door')}>
             {preview ? <>
-              <Image src={preview.id === 'wishes' ? '/links/crane.webp' : '/links/ornament.webp'}
+              <Image src={'/links/' + preview.image + '.webp'}
                 width={120} height={120} unoptimized alt="" />
               <span className={s.dayLabel}>{n}</span>
             </> : n}
