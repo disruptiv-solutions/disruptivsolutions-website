@@ -1,6 +1,6 @@
 import {attachCalendar} from '/calendar-return.js'
 import {surface} from '/ornaments/studio.js?v=6'
-import {globe} from './render.js?v=5'
+import {globe} from './render.js?v=8'
 
 const $=id=>document.getElementById(id)
 const canonical=document.querySelector('link[rel=canonical]').href

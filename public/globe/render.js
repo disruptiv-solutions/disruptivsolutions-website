@@ -172,7 +172,7 @@ function diorama(plate,paper){
  return layer
 }
 export async function globe(canvas){
- const [plate,pup,crane,paper]=await Promise.all([image('/globe/winter.webp'),image('/ornaments/pup.webp'),image('/ornaments/crane.webp'),image('/globe/paper.webp')])
+ const [plate,crane,paper]=await Promise.all([image('/globe/winter.webp'),image('/ornaments/crane.webp'),image('/globe/paper.webp')])
  const studio=diorama(plate,paper)
  const c=canvas.getContext('2d',{alpha:false})
  const drift=snowbank(studio)
@@ -182,7 +182,8 @@ export async function globe(canvas){
  blank.width=blank.height=1
  const empty=[1,0,0,new Uint8Array(0)]
  let waiting=false
- let photo=pup,box=bounds(pup),text='Christmas 2026',power=0,clock=0,previous=0
+ let photo=crane,box=bounds(crane),text='Christmas 2026',power=0,clock=0,previous=0
+ box[0]*=.89 // Leave space between the folded wing and the crescent moon.
  let drag,tilt=0,pitch=0,a=0,b=0,swirl=1,held=false
  const dots=Array.from({length:620},()=>flake(true))
  function shake(){
@@ -251,7 +252,7 @@ export async function globe(canvas){
   c.textAlign='center';c.textBaseline='middle';c.font='700 62px R, Georgia, serif'
   c.fillStyle='#ffe8a6';c.fillText(text,X,1059,590)
   c.fillStyle='#452005';c.fillText(text,X,1056,590)
-  c.drawImage(crane,882,677,242,242)
+  if(waiting||photo!==crane)c.drawImage(crane,882,677,242,242)
 
  }
  let last=0
