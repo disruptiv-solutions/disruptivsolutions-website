@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A Little World · Ian McDonald AI</title>
+<meta name="description" content="Turn a favorite photo into a snow globe you can shake, personalize and send as a gift.">
+<meta name="theme-color" content="#060c18">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://www.ianmcdonald.ai/play/globe">
+<link rel="stylesheet" href="/calendar-return.css">
+<link rel="stylesheet" href="/globe/style.css">
+<link rel="preload" as="image" href="/globe/winter.webp">
+<script type="module" src="/globe/app.js"></script>
+</head>
+<body>
+<header><a class="logo" href="/play">Ian<br>McDonald <b>AI</b></a>
+<a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
+<span class="calendar-date">20</span><span class="calendar-label">25 Days of AI</span></a></header>
+<main>
+<div class="intro"><h1>A Little World<b>.</b></h1><p id="sub">Turn a photo into a snow globe.</p></div>
+<div id="stage"><canvas width="960" height="960" tabindex="0" role="button" aria-label="Shake the snow globe. Drag to turn it." id="world"></canvas></div>
+<div id="controls">
+<div class="hint"><span>Tap for snow · Drag to turn</span><button hidden id="motion">Enable shake</button></div>
+<p id="message" hidden></p>
+<div id="edit" hidden>
+<label class="plate">Engraving<input id="plate" maxlength="32" placeholder="Christmas 2026" autocomplete="off"></label>
+<div id="versions" hidden><button id="original" aria-pressed="true">Original</button><button id="enhance" aria-pressed="false">✦ Enhance</button></div>
+<small id="ai" hidden>Enhance sends your photo to OpenAI.</small>
+<button class="primary" id="gift">Wrap as a gift</button>
+</div>
+<button class="primary" id="pick" disabled>Make my snow globe</button>
+<div id="extras" hidden><button id="save">Save photo</button><button id="video">Save video</button><button id="change">Change photo</button></div>
+<p id="status" role="status">Setting the scene…</p>
+<button id="manage" hidden>Manage gift links</button>
+</div>
+</main>
+<input hidden id="file" type="file" accept="image/*">
+<dialog id="wrap" aria-labelledby="title">
+<form id="letter">
+<h2 id="title">Wrap it up<b>.</b></h2>
+<div class="pair"><label>To<input id="to" maxlength="30" placeholder="Someone special"></label><label>From<input id="from" maxlength="30" placeholder="Your name"></label></div>
+<label>A little note<textarea id="note" maxlength="180" rows="3" placeholder="I wish you were here."></textarea></label>
+<small>We’ll send the image shown in the globe and your words to OpenAI for a safety check, then save them for anyone with the link to open. You can disable it in this browser.</small>
+<p id="error" role="alert"></p>
+<button class="primary" id="create">Create gift link</button>
+<button type="button" id="cancel">Back to globe</button>
+</form>
+<div id="ready" hidden>
+<h2>Your gift is ready<b>.</b></h2>
+<p>Send the link so they can unwrap it.</p>
+<button class="primary" id="send">Share gift</button>
+<button id="copy">Copy link</button><button id="preview">Preview gift</button><button id="close">Done</button>
+<p id="copied" role="status"></p>
+</div>
+</dialog>
+<dialog id="links" aria-label="Manage gift links"><h2>My gifts<b>.</b></h2><p>Links made on this browser.</p><div id="list"></div><button id="done">Close</button></dialog>
+<div id="present" hidden>
+<div><p id="sender"></p><h2 id="tag">A little something for you.</h2></div>
+<button id="open" aria-label="Unwrap your gift" disabled><span class="bow"></span><span class="lid"></span></button>
+<p id="unseal" role="status">Finding your gift…</p>
+</div>
+</body></html>
