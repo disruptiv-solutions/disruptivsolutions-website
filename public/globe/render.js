@@ -157,8 +157,23 @@ function flake(initial){
  const d=sqrt(random())*.96
  return {x:d*cos(angle),z:d*sin(angle),y,angle,r:1.1+random()**2*3.6,speed:.1+random()*.22}
 }
+// Composite the glass and pedestal once, before rendering or exporting any frames.
+function diorama(plate,paper){
+ const layer=document.createElement('canvas')
+ layer.width=layer.height=S
+ const c=layer.getContext('2d')
+ c.drawImage(paper,0,0,S,S)
+ const outline=new Path2D('M244 872 C-48 571 127 8 620 8 C1101 8 1290 557 999 872 Q1034 880 1025 932 C1034 990 1062 1031 1075 1103 Q1110 1121 1095 1172 C1072 1231 183 1231 150 1172 Q136 1120 169 1103 C179 1044 208 999 218 932 Q207 887 244 872Z')
+ c.shadowColor='#000b';c.shadowBlur=26;c.shadowOffsetY=14
+ c.fill(outline)
+ c.shadowColor='transparent'
+ c.clip(outline)
+ c.drawImage(plate,0,0,S,S)
+ return layer
+}
 export async function globe(canvas){
- const [studio,pup,crane]=await Promise.all([image('/globe/winter.webp'),image('/ornaments/pup.webp'),image('/ornaments/crane.webp')])
+ const [plate,pup,crane,paper]=await Promise.all([image('/globe/winter.webp'),image('/ornaments/pup.webp'),image('/ornaments/crane.webp'),image('/globe/paper.webp')])
+ const studio=diorama(plate,paper)
  const c=canvas.getContext('2d',{alpha:false})
  const drift=snowbank(studio)
  let gpu
@@ -235,7 +250,8 @@ export async function globe(canvas){
   c.textAlign='center';c.textBaseline='middle';c.font='700 62px R, Georgia, serif'
   c.fillStyle='#ffe8a6';c.fillText(text,X,1059,590)
   c.fillStyle='#452005';c.fillText(text,X,1056,590)
-  c.drawImage(crane,961,734,191,191)
+  const flight=waiting&&!reduced.matches?(1-cos(clock*1.7))*.5:0
+  c.drawImage(crane,882+flight*100,677-flight*260,242,242)
  }
  let last=0
  function loop(t){

@@ -1,6 +1,6 @@
 import {attachCalendar} from '/calendar-return.js'
 import {surface} from '/ornaments/studio.js?v=6'
-import {globe} from './render.js?v=3'
+import {globe} from './render.js?v=4'
 
 const $=id=>document.getElementById(id)
 const canonical=document.querySelector('link[rel=canonical]').href
@@ -104,8 +104,8 @@ $('file').onchange=async event=>{
   }finally{URL.revokeObjectURL(url)}
   if(location.search)history.replaceState(null,'',location.pathname)
   $('manage').hidden=!saved().length
-  $('sub').textContent='Turn a photo into a snow globe.'
-  $('pick').textContent='Make my snow globe'
+  $('sub').textContent='Put someone you love in a little world of their own.'
+  $('pick').textContent='Make mine'
   scene.shake()
  }catch{
   $('message').hidden=previousNote

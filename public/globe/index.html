@@ -8,26 +8,27 @@
 <meta name="referrer" content="no-referrer">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/globe">
 <link rel="stylesheet" href="/calendar-return.css">
-<link rel="stylesheet" href="/globe/style.css?v=3">
+<link rel="stylesheet" href="/globe/style.css?v=4">
 <link rel="preload" as="image" href="/globe/winter.webp">
-<script type="module" src="/globe/app.js?v=3"></script>
+<script type="module" src="/globe/app.js?v=4"></script>
 </head>
 <body>
+<div class="garland" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 <header><a class="logo" href="/play">Ian<br>McDonald <b>AI</b></a>
 <a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
 <span class="calendar-date">20</span><span class="calendar-label">25 Days of AI</span></a></header>
 <main>
-<div class="intro"><h1>A Little World<b>.</b></h1><p id="sub">Turn a photo into a snow globe.</p></div>
+<div class="intro"><h1>A Little World<b>.</b></h1><p id="sub">Put someone you love in a little world of their own.</p></div>
 <div id="stage"><canvas width="960" height="960" tabindex="0" role="button" aria-label="Shake the snow globe. Drag to turn it." id="world"></canvas><button hidden id="star" aria-label="Catch a golden star"><span>✦</span></button></div>
 <div id="controls">
 <div class="hint"><span id="tip" aria-live="polite">Tap for snow · Drag to turn</span><button hidden id="motion">Enable shake</button></div>
 <p id="message" hidden></p>
 <div id="edit" hidden>
 <label class="plate">Engraving<input id="plate" maxlength="32" placeholder="Christmas 2026" autocomplete="off"></label>
-<p hidden id="making" role="status">Making your miniature…</p>
-<button class="primary" id="gift">Wrap as a gift</button>
+<p hidden id="making" role="status">Doing a little Christmas magic…</p>
+<button class="primary" id="gift">Gift this little world</button>
 </div>
-<button class="primary" id="pick" disabled>Make my snow globe</button>
+<button class="primary" id="pick" disabled>Make mine</button>
 <div id="extras" hidden><button id="save">Save photo</button><button id="video">Save video</button><button id="change">Change photo</button></div>
 <small id="ai">Choosing a photo sends it to OpenAI to make your globe.</small>
 <p id="status" role="status">Setting the scene…</p>
