@@ -1,12 +1,12 @@
 import {attachCalendar} from '/calendar-return.js'
 import {cut,warm,surface} from '/ornaments/studio.js?v=6'
-import {globe} from './render.js'
+import {globe} from './render.js?v=2'
 
 const $=id=>document.getElementById(id)
 const canonical=document.querySelector('link[rel=canonical]').href
 const id=new URLSearchParams(location.search).get('gift')
 const link=id=>canonical+'?gift='+id
-const magic='/api/ornaments/magic'
+const magic='/api/ornaments/magic?scene=globe'
 const api='/api/globe'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const message=s=>$('status').textContent=s

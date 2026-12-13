@@ -112,14 +112,45 @@ function bounds(pic){
  const c=canvas.getContext('2d')
  c.drawImage(pic,0,0,128,128)
  const data=c.getImageData(0,0,128,128).data
- let l=128,t=128,r=0,b=0
+ let area=0,l=128,t=128,r=0,b=0
  for(let i=0;i<16384;i++){
   if(data[4*i+3]<72)continue
+  area++
   const x=i%128,y=i>>7
   l=Math.min(x,l);r=Math.max(x,r);t=Math.min(y,t);b=Math.max(y,b)
  }
  if(r<=l||b<=t)throw Error('Try another photo with a clear subject.')
+ // Wide, solid lower silhouettes need a foreground drift. Leave paws and frames visible.
+ let width=0
+ const row=b-Math.round((b-t)*.08)
+ for(let x=l;x<=r;x++)if(data[(row*128+x)*4+3]>128)width++
+ const portrait=width>.43*(r-l+1)&&area<.93*(r-l+1)*(b-t+1)
+ if(portrait)return [Math.min(760,128*545/(b-t),128*580/(r-l)),(l+r)/256,(b+1)/128,data,true]
  return [Math.min(760,128*570/(b-t),128*650/(r-l)),(l+r)/256,(b+1)/128,data]
+}
+// Sample the studio snow once so the near bank shares its grain and color.
+function snowbank(studio){
+ const canvas=document.createElement('canvas')
+ canvas.width=800;canvas.height=150
+ const c=canvas.getContext('2d')
+ c.beginPath();c.moveTo(0,150)
+ for(let x=0;x<=800;x++){
+  const y=32+15*cos((x-400)*.009)+4*sin(x*.03)+1.2*cos(x*.11)+sin(x*2)
+  c.lineTo(x,y)
+ }
+ c.lineTo(800,150);c.closePath()
+ c.clip()
+ c.drawImage(studio,370,740,500,112,0,0,800,150)
+ c.strokeStyle='#fffc';c.lineWidth=5;c.stroke()
+ c.globalCompositeOperation='destination-in'
+ for(const [gradient,stops] of [
+  [c.createLinearGradient(0,0,800,0),[0,.14,.86,1]],
+  [c.createLinearGradient(0,0,0,150),[0,.01,.46,1]]
+ ]){
+  stops.forEach((stop,i)=>gradient.addColorStop(stop,i===0||i===3?'transparent':'black'))
+  c.fillStyle=gradient;c.fillRect(0,0,800,150)
+ }
+ return canvas
 }
 function flake(initial){
  const y=initial?random()*1.46-.92:-.95,angle=random()*6.283
@@ -129,6 +160,7 @@ function flake(initial){
 export async function globe(canvas){
  const [studio,pup,crane]=await Promise.all([image('/globe/winter.webp'),image('/ornaments/pup.webp'),image('/ornaments/crane.webp')])
  const c=canvas.getContext('2d',{alpha:false})
+ const drift=snowbank(studio)
  let gpu
  try{gpu=glass(studio)}catch(e){console.warn(e.message);gpu=null}
  let photo=pup,box=bounds(pup),text='Christmas 2026',power=0,clock=0,previous=0
@@ -163,6 +195,12 @@ export async function globe(canvas){
   if(!gpu?.(c,photo,box,yaw,b))fallback()
   c.save();c.beginPath();c.arc(X,Y,R,0,7);c.clip()
   c.beginPath();c.rect(0,0,S,884);c.clip()
+  if(box[4]){
+   c.save()
+   c.shadowColor='#23304d99';c.shadowBlur=14*canvas.width/S
+   c.drawImage(drift,X-400+70*sin(a),698-20*b)
+   c.restore()
+  }
   for(const f of dots){
    const spin=dt*(.08+power*swirl*(1.7+f.speed*5))
    const x=f.x*cos(spin)-f.z*sin(spin)
