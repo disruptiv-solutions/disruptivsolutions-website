@@ -52,7 +52,7 @@ function glass(studio){
      float v=(ray.y-781.+b*23.+sin(b)*sin(a)*u)/cos(b);
      vec2 st=vec2(u,v)/placement.x+placement.yz;
      float shadow=length(vec2(u/(placement.x*.29),(p.y-783.+b*20.)/39.));
-     color*=1.-.49*exp(-shadow*shadow*1.7);
+     if(placement.x>1.)color*=1.-.49*exp(-shadow*shadow*1.7);
      vec4 tex=texture(subject,clamp(st,0.,1.));
      if(all(greaterThan(st,vec2(0.))) && all(lessThan(st,vec2(1.)))){
        float light=.96+.09*sin(a)*q.x+.08*pow(abs(q.x),2.);
@@ -163,6 +163,10 @@ export async function globe(canvas){
  const drift=snowbank(studio)
  let gpu
  try{gpu=glass(studio)}catch(e){console.warn(e.message);gpu=null}
+ const blank=document.createElement('canvas')
+ blank.width=blank.height=1
+ const empty=[1,0,0,new Uint8Array(0)]
+ let waiting=false
  let photo=pup,box=bounds(pup),text='Christmas 2026',power=0,clock=0,previous=0
  let drag,tilt=0,pitch=0,a=0,b=0,swirl=1,held=false
  const dots=Array.from({length:620},()=>flake(true))
@@ -173,6 +177,7 @@ export async function globe(canvas){
  }
  function fallback(){
   c.drawImage(studio,0,0,S,S)
+  if(waiting)return
   const [size,u,v]=box
   c.save()
   c.translate(X+90*sin(a),781-b*23);c.scale(cos(a),cos(b))
@@ -192,10 +197,10 @@ export async function globe(canvas){
   if(!drag){tilt*=Math.exp(-dt*1.7);pitch*=Math.exp(-dt*1.7)}
   const yaw=a
   c.setTransform(canvas.width/S,0,0,canvas.height/S,0,0)
-  if(!gpu?.(c,photo,box,yaw,b))fallback()
+  if(!gpu?.(c,waiting?blank:photo,waiting?empty:box,yaw,b))fallback()
   c.save();c.beginPath();c.arc(X,Y,R,0,7);c.clip()
   c.beginPath();c.rect(0,0,S,884);c.clip()
-  if(box[4]){
+  if(!waiting&&box[4]){
    c.save()
    c.shadowColor='#23304d99';c.shadowBlur=14*canvas.width/S
    c.drawImage(drift,X-400+70*sin(a),698-20*b)
@@ -215,7 +220,7 @@ export async function globe(canvas){
    const [size,u,v,mask]=box
    const col=Math.floor(128*(u+(sx-X-90*sin(a))/cos(a)/size))
    const row=Math.floor(128*(v+(sy-781+b*23)/cos(b)/size))
-   if(z<0&&col>=0&&col<128&&row>=0&&row<128&&mask[(row*128+col)*4+3]>72)continue
+   if(!waiting&&z<0&&col>=0&&col<128&&row>=0&&row<128&&mask[(row*128+col)*4+3]>72)continue
    const alpha=.52+.26*z+.18*sin(f.angle*12+clock*2)
    c.globalAlpha=alpha;c.fillStyle='#fffdfa'
    c.beginPath();c.arc(sx,sy,f.r*(1+.46*z),0,7);c.fill()
@@ -273,5 +278,5 @@ export async function globe(canvas){
  }
  canvas.width=canvas.height=Math.min(1254,Math.max(800,Math.round(canvas.clientWidth*devicePixelRatio*1.3)))
  draw(0);requestAnimationFrame(loop)
- return {shake,enable,set(pic,label){if(pic&&pic!==photo){box=bounds(pic);photo=pic}text=label||'Christmas 2026';draw(0)}}
+ return {shake,enable,waiting(value){waiting=value;draw(0)},set(pic,label){if(pic&&pic!==photo){box=bounds(pic);photo=pic}text=label||'Christmas 2026';draw(0)}}
 }

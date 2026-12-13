@@ -1,6 +1,6 @@
 import {attachCalendar} from '/calendar-return.js'
-import {cut,warm,surface} from '/ornaments/studio.js?v=6'
-import {globe} from './render.js?v=2'
+import {surface} from '/ornaments/studio.js?v=6'
+import {globe} from './render.js?v=3'
 
 const $=id=>document.getElementById(id)
 const canonical=document.querySelector('link[rel=canonical]').href
@@ -11,7 +11,7 @@ const api='/api/globe'
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const message=s=>$('status').textContent=s
 const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
-let scene,photo,original,enhanced,active,created,canEnhance=false,locked=false
+let giftPlate='',scene,active,created,locked=false
 const saved=()=>{
  try{return JSON.parse(localStorage.globeLinks||'[]')}catch{return []}
 }
@@ -36,52 +36,35 @@ function lock(value){
  for(const button of document.querySelectorAll('#controls button,#letter button'))button.disabled=value
  $('plate').disabled=value
 }
-// A portrait that runs off the source image has no natural cutout at the
-// border. Keep the whole photograph in a small freestanding brass frame.
-function portrait(source){
- const c=surface(640)
- const scale=428/Math.max(source.width,source.height)
- const w=source.width*scale,h=source.height*scale
- const x=(640-w)/2,y=(640-h)/2
- const brass=c.createLinearGradient(x,y,x+w,y+h)
- ;['#693710','#ffe8a2','#af6721','#ffeabc','#9b5015','#ffe591'].forEach((color,i)=>brass.addColorStop(i/5,color))
- for(const [gap,color] of [[19,'#542a13'],[17,brass],[8,'#713508'],[6,'#ffe6af'],[1,'#191715']]){
-  c.fillStyle=color
-  c.beginPath();c.roundRect(x-gap,y-gap,w+2*gap,h+2*gap,Math.min(62,w*.18,h*.18)+gap);c.fill()
- }
- c.clip();c.drawImage(source,x,y,w,h)
- return c.canvas
-}
-function clipped(subject){
- const a=subject.getContext('2d').getImageData(0,0,640,640).data
- for(let i=0;i<640;i++){
-  let run=0
-  for(let j=0;j<640;j++){
-   if(a[(i*640+j)*4+3]>100||a[(j*640+i)*4+3]>100){
-    if(++run>145)return true
-   }else run=0
-  }
-  if(i===45)i=593
- }
- return false
-}
 function choose(){
- if(locked)return
- $('file').click()
- try{warm()}catch{/* Cutout will offer a retry. */}
+ if(!locked)$('file').click()
 }
 $('pick').onclick=$('change').onclick=choose
-function select(pic){
- scene.set(pic,$('plate').value.trim())
- active=pic
- $('enhance').setAttribute('aria-pressed',String(pic===enhanced))
- $('original').setAttribute('aria-pressed',String(pic===original))
- scene.shake()
+
+let stars=0
+function moveStar(){
+ const pos=[[49,37],[32,26],[63,47],[51,20],[36,44],[68,32]][stars%6]
+ $('star').style.left=pos[0]+'%'
+ $('star').style.top=pos[1]+'%'
+ $('tip').textContent=stars?'Stars caught · '+stars:'Tap the golden star'
 }
-function versions(){
- $('versions').hidden=!canEnhance
- $('ai').hidden=!canEnhance||!!enhanced
- $('enhance').textContent=enhanced?'✦ Enhanced':'✦ Enhance'
+$('star').onclick=()=>{
+ stars++
+ scene.shake()
+ moveStar()
+}
+function generating(on){
+ $('star').hidden=$('making').hidden=!on
+ $('tip').textContent='Tap for snow · Drag to turn'
+ if(on){
+  stars=0
+  moveStar()
+ }
+}
+function failure(status){
+ if(status===429)return 'Today’s AI limit has been reached. Please come back tomorrow.'
+ if(status===422||status===413)return 'Try another photo with a clear subject, suitable for all ages.'
+ return 'We couldn’t make your globe. Please try again.'
 }
 $('file').onchange=async event=>{
  const file=event.target.files[0]
@@ -89,54 +72,57 @@ $('file').onchange=async event=>{
  if(!file||locked)return
  if(file.size>25*1024*1024||file.type.includes('svg'))return message('Choose a JPG or PNG under 25 MB.')
  const src=URL.createObjectURL(file)
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),180000)
+ const previousNote=$('message').hidden
  lock(true)
- const btn=active?$('change'):$('pick')
- const label=btn.textContent
- btn.textContent='Making snow…'
- message('Cutting out your photo on this device…')
+ $('plate').disabled=false
+ $('edit').hidden=false
+ $('gift').hidden=$('extras').hidden=$('pick').hidden=$('message').hidden=$('ai').hidden=true
+ $('motion').hidden=true
+ generating(true)
+ scene.waiting(true)
+ scene.set(null,document.getElementById("plate").value.trim())
+ message('')
+ window.scrollTo(0,0)
+ let error='Choose a readable JPG or PNG.'
  try{
   const input=await decode(src)
   const ratio=Math.min(1,1500/Math.max(input.width,input.height))
   const c=surface(Math.max(1,Math.round(input.width*ratio)),Math.max(1,Math.round(input.height*ratio)))
   c.drawImage(input,0,0,c.canvas.width,c.canvas.height)
-  let subject
-  try{subject=await cut(c.canvas)}catch{subject=null}
-  const framed=!subject||clipped(subject)
-  if(framed)subject=portrait(c.canvas)
-  $('original').textContent=framed?'Framed':'Original'
-  scene.set(subject,$('plate').value.trim())
-  original=subject;enhanced=null;photo=c.canvas;created=null
-  if(location.search)history.replaceState(null,'',location.pathname)
-  $('message').hidden=$('pick').hidden=true
-  $('edit').hidden=$('extras').hidden=false
-  $('manage').hidden=!saved().length
-  versions();select(subject);message('')
-  window.scrollTo(0,0)
- }catch(e){message(e.name==='Error'?e.message:'Try a clear JPG or PNG with a little room around the subject.')}
- finally{btn.textContent=label;lock(false);URL.revokeObjectURL(src)}
-}
-$('plate').oninput=()=>scene.set(null,$('plate').value.trim())
-$('original').onclick=()=>select(original)
-$('enhance').onclick=async()=>{
- if(enhanced)return select(enhanced)
- if(locked||!photo)return
- lock(true)
- $('enhance').textContent='Enhancing…'
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),180000)
- try{
-  const body=await new Promise(resolve=>photo.toBlob(resolve,'image/jpeg',.87))
+  const body=await new Promise(resolve=>c.canvas.toBlob(resolve,'image/jpeg',.87))
+  if(!body)return message(error)
+  error=failure(0)
   const r=await fetch(magic,{method:'POST',body,signal:controller.signal})
-  if(!r.ok)throw Error('AI enhancement unavailable. Your original is still here.')
+  if(!r.ok){error=failure(r.status);throw Error()}
   const url=URL.createObjectURL(await r.blob())
   try{
-   const pic=await decode(url),c=surface(640)
-   c.drawImage(pic,0,0,640,640)
-   scene.set(c.canvas,$('plate').value.trim())
-   enhanced=c.canvas;select(enhanced);message('')
+   const pic=await decode(url),result=surface(640)
+   result.drawImage(pic,0,0,640,640)
+   scene.set(result.canvas,$('plate').value.trim())
+   active=result.canvas;created=null
   }finally{URL.revokeObjectURL(url)}
- }catch{message('AI enhancement unavailable. Your original is still here.')}
- finally{clearTimeout(timer);versions();lock(false)}
+  if(location.search)history.replaceState(null,'',location.pathname)
+  $('manage').hidden=!saved().length
+  $('sub').textContent='Turn a photo into a snow globe.'
+  $('pick').textContent='Make my snow globe'
+  scene.shake()
+ }catch{
+  $('message').hidden=previousNote
+  if(!active)scene.set(null,giftPlate)
+  message(error)
+ }finally{
+  clearTimeout(timer);URL.revokeObjectURL(src)
+  generating(false)
+  scene.waiting(false)
+  $('gift').hidden=$('edit').hidden=$('extras').hidden=!active
+  $('pick').hidden=!!active
+  $('ai').hidden=false
+  $('motion').hidden=!window.DeviceMotionEvent||!matchMedia('(pointer:coarse)').matches
+  lock(false)
+ }
 }
+$('plate').oninput=()=>scene.set(null,$('plate').value.trim())
 $('motion').onclick=async()=>{
  try{await scene.enable();$('motion').hidden=true;message('Shake your phone to make it snow.')}
  catch{message('Motion isn’t available here. Tap the globe instead.')}
@@ -144,7 +130,7 @@ $('motion').onclick=async()=>{
 function fields(){
  return Object.fromEntries(['plate','from','to','note'].map(k=>[k,$(k).value.trim()]))
 }
-function signature(){return JSON.stringify([fields(),active===enhanced])}
+function signature(){return JSON.stringify(fields())}
 function ready(item){
  created=item
  $('letter').hidden=true;$('ready').hidden=false
@@ -240,7 +226,7 @@ $('video').onclick=async()=>{
 async function init(){
  attachCalendar(document.querySelector('.calendar-return'))
  if(id){$('present').hidden=false;document.querySelector('main').inert=true;document.querySelector('header').inert=true}
- request(magic).then(data=>{canEnhance=!!data.enabled;versions()}).catch(()=>{})
+
  scene=await globe($('world'))
  await document.fonts.ready
  scene.set(null,'')
@@ -251,6 +237,7 @@ async function init(){
  if(!id)return
  const data=await request(api+'?id='+encodeURIComponent(id))
  scene.set(await decode(data.photo),data.plate)
+ giftPlate=data.plate
  $('tag').textContent=data.to?'For '+data.to:'A little something for you.'
  $('sender').textContent=data.from?'A gift from '+data.from:'You have a gift'
  $('sub').textContent=data.from?'With love from '+data.from:'Someone made this for you.'
