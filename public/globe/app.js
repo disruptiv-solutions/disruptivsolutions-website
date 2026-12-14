@@ -83,7 +83,7 @@ $('file').onchange=async event=>{
  lock(true)
  $('edit').hidden=false
  $('gift').hidden=$('extras').hidden=$('pick').hidden=$('message').hidden=$('ai').hidden=true
- generating(true)
+ generating(true);window.ianActivity?.('globe_start')
  scene.waiting(true)
  scene.set(null,document.getElementById("plate").value.trim())
  message('')
@@ -95,7 +95,7 @@ $('file').onchange=async event=>{
   const c=surface(Math.max(1,Math.round(input.width*ratio)),Math.max(1,Math.round(input.height*ratio)))
   c.drawImage(input,0,0,c.canvas.width,c.canvas.height)
   const body=await new Promise(resolve=>c.canvas.toBlob(resolve,'image/jpeg',.87))
-  if(!body)return message(error)
+  if(!body)throw Error(error)
   error=failure(0)
   const r=await fetch(magic,{method:'POST',body,signal:controller.signal})
   if(!r.ok){error=failure(r.status);throw Error()}
@@ -104,7 +104,7 @@ $('file').onchange=async event=>{
    const pic=await decode(url),result=surface(640)
    result.drawImage(pic,0,0,640,640)
    scene.set(result.canvas,$('plate').value.trim())
-   active=result.canvas;created=null
+   active=result.canvas;created=null;window.ianActivity?.('globe_created')
   }finally{URL.revokeObjectURL(url)}
   if(location.search)history.replaceState(null,'',location.pathname)
   $('manage').hidden=!saved().length
@@ -112,6 +112,7 @@ $('file').onchange=async event=>{
   $('pick').textContent='Make mine'
   message('')
  }catch{
+  window.ianActivity?.('globe_failed')
   $('message').hidden=previousNote
   if(!active)scene.set(null,giftPlate)
   message(error)
@@ -162,19 +163,19 @@ $('letter').onsubmit=async e=>{
   const data=fields(),sig=signature()
   remember([item,...saved()])
   await request(api,'POST',{...data,id:item.id,token:item.token,photo:active.toDataURL('image/webp',.92)})
-  ready({...item,signature:sig})
+  ready({...item,signature:sig});window.ianActivity?.('gift_created')
  }catch(err){
   $('error').textContent=err.message
   try{remember(saved().filter(x=>x.id!==item.id))}catch{$('error').textContent='Allow browser storage to manage your links.'}
  }finally{lock(false);$('create').textContent='Create gift link';for(const k of ['to','from','note'])$(k).readOnly=false}
 }
 async function copy(item){
- try{await navigator.clipboard.writeText(link(item.id));$('copied').textContent='Gift link copied.'}
+ try{await navigator.clipboard.writeText(link(item.id));window.ianActivity?.('gift_share');$('copied').textContent='Gift link copied.'}
  catch{prompt('Copy your gift link',link(item.id))}
 }
 async function send(item){
  if(navigator.share){
-  try{await navigator.share({title:'A Little World',url:link(item.id)});return}
+  try{await navigator.share({title:'A Little World',url:link(item.id)});window.ianActivity?.('gift_share');return}
   catch(e){if(e.name==='AbortError')return}
  }
  await copy(item)

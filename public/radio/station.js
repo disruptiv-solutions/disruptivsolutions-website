@@ -83,3 +83,28 @@ if ('mediaSession' in navigator) {
   navigator.mediaSession.setActionHandler('pause', () => stop())
 }
 animate(document.querySelector('canvas'), audio)
+
+// Count playback time, excluding pauses, seeking and buffering.
+let startedAt = null, elapsed = 0, playing = false
+function flushTime(stop = false) {
+ const now = performance.now()
+ if (startedAt !== null) elapsed += (now-startedAt)/1000
+ startedAt = stop || startedAt === null ? null : now
+ const seconds = Math.floor(elapsed)
+ if (seconds > 0) {
+  elapsed -= seconds
+  for(let left=seconds;left>0;left-=3600) window.ianActivity?.('radio_time',Math.min(left,3600))
+ }
+}
+audio.addEventListener('playing',()=>{
+ if(!playing) window.ianActivity?.('radio_play')
+ playing=true
+ startedAt ??= performance.now()
+})
+for(const event of ['waiting','pause','seeking','ended','error']) audio.addEventListener(event,()=>{
+ flushTime(true)
+ if(!['waiting','seeking'].includes(event)) playing=false
+})
+setInterval(()=>flushTime(),60000)
+window.addEventListener('pagehide',()=>flushTime(true))
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushTime()})

@@ -132,7 +132,7 @@ export default function AdminDashboard() {
                     </h3>
                   </div>
                   <p className="text-gray-400 text-sm">
-                    View site analytics and reports. Coming soon.
+                    <Link href="/admin/analytics" className="underline text-white">View traffic and app activity →</Link>
                   </p>
                 </div>
               </div>

@@ -67,9 +67,9 @@ function lock(value){
 $('cut').onclick=makeCutout
 async function makeCutout(){
  if(!photo||busy)return
- lock(true);$('cut').textContent='Cutting out…';$('tip').textContent='The first cut can take a moment.'
+ lock(true);$('cut').textContent='Cutting out…';window.ianActivity?.('ornament_start');$('tip').textContent='The first cut can take a moment.'
  try{
-  art=await cut(photo)
+  art=await cut(photo);window.ianActivity?.('ornament_created')
   project={source:photo,version:'original',original:{canvas:art}}
   refreshMagic()
   card=null
@@ -105,7 +105,7 @@ $('enhance').onclick=async()=>{
  const job=project
  if(!job||job.controller||busy)return
  if(job.enhanced)return showVersion('enhanced')
- job.keepOriginal=false
+ job.keepOriginal=false;window.ianActivity?.('enhance_start')
  const controller=job.controller=new AbortController()
  const hints=['Checking your photo…','Refining your ornament…','You can still turn the original.','You can browse the tree while you wait.']
  let tick=0
@@ -128,7 +128,7 @@ $('enhance').onclick=async()=>{
   try{const edited=await image(url)
    const result=surface(640);result.drawImage(edited,0,0,640,640)
    job.enhanced={canvas:result.canvas}}finally{URL.revokeObjectURL(url)}
-  job.source=null
+  job.source=null;window.ianActivity?.('enhance_done')
   if(project!==job)return
   if(!job.keepOriginal&&!busy&&!document.querySelector('dialog[open]')&&!$('studio').hidden&&!$('done').hidden)showVersion('enhanced')
   else{
@@ -136,6 +136,7 @@ $('enhance').onclick=async()=>{
    message('Your enhanced ornament is ready.')
   }
  }catch(e){
+  window.ianActivity?.('enhance_failed')
   if(project===job)message(e.name==='Error'?e.message:fallback)
  }finally{
   clearInterval(timer);clearTimeout(timeout);job.controller=null
@@ -174,7 +175,7 @@ async function shareLink(id){
  const url=ornamentLink(id)
  if(navigator.share){
   try{
-   await navigator.share({title:'A Thousand Ornaments',url})
+   await navigator.share({title:'A Thousand Ornaments',url});window.ianActivity?.('ornament_share')
    return
   }catch(error){
    if(error.name==='AbortError')return
@@ -184,7 +185,7 @@ async function shareLink(id){
    }
   }
  }
- try{await navigator.clipboard.writeText(url);message('Ornament link copied')}
+ try{await navigator.clipboard.writeText(url);window.ianActivity?.('ornament_share');message('Ornament link copied')}
  catch{prompt('Copy your ornament link',url)}
 }
 let listed=false
@@ -513,6 +514,7 @@ $('publish').onclick=async()=>{
    await request('','PATCH',{id:active,token:localStorage.getItem('ornament-'+active)})
    setSaved(active,true)
   }else await storeOrnament('tree')
+  window.ianActivity?.('ornament_hung')
  }catch(e){message(e.message)}
  finally{$('consent').close();lock(false);$('publish').textContent='Hang publicly'}
  if(listed)await tree(active)

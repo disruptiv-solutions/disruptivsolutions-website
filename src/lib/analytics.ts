@@ -3,6 +3,7 @@ export const GA_MEASUREMENT_ID = 'G-F7F28TQPBP';
 
 declare global {
   interface Window {
+    ianActivity?: (name: string) => void;
     dataLayer: unknown[];
     gtag: (...args: unknown[]) => void;
   }
@@ -37,6 +38,7 @@ export const trackEvent = (
   };
   
   try {
+    if (['bio_link_click','advent_open','advent_prompt_copy','play_launch','play_community_click','calendar_return'].includes(eventName)) window.ianActivity?.(eventName);
     window.gtag('event', eventName, eventParams);
   } catch (error) {
     console.error('[Analytics] Error sending event:', eventName, error);

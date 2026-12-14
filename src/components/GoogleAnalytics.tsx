@@ -1,10 +1,13 @@
 'use client';
 
+import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { useEffect } from 'react';
 import { GA_MEASUREMENT_ID, trackEvent } from '@/lib/analytics';
 
 export default function GoogleAnalytics() {
+  const page = usePathname();
+  useEffect(() => { window.ianActivity?.('page_view'); }, [page]);
   useEffect(() => {
     const trackBooking = (event: MouseEvent) => {
       const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
@@ -22,6 +25,7 @@ export default function GoogleAnalytics() {
 
   return (
     <>
+      <Script src="/activity.js" strategy="afterInteractive" />
       <Script
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
         strategy="afterInteractive"

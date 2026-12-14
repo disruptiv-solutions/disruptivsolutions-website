@@ -64,6 +64,7 @@ export default function PrivacyPage() {
                   your contact information</li>
                 <li><strong>Google Analytics:</strong> We use Google Analytics to track website usage and behavior 
                   (see Google&apos;s Privacy Policy for details)</li>
+                <li>We use PostHog and Firebase to count visits, repeat visits, app actions and listening time. We store a random browser identifier locally. These analytics events exclude photos, wish text, addresses and gift links.</li>
                 <li><strong>Vercel:</strong> Our website is hosted on Vercel, which may process and store data 
                   in connection with website operations</li>
               </ul>

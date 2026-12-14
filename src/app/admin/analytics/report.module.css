@@ -1,0 +1,32 @@
+.page{background:#101114;color:#f9efe0;padding:100px 5% 90px;min-height:100svh;font:16px/1.45 system-ui}
+.page>div{max-width:1080px;margin:auto}
+.page header,.page nav,.page footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.page header a,.page footer a{text-decoration:underline;text-underline-offset:4px}
+.page h1{font-size:clamp(42px,7vw,88px);line-height:1.1;font-weight:780;letter-spacing:-.06em;margin:32px 0}
+.page h1 span{color:#ff4449}
+.page nav{justify-content:start;margin-bottom:24px}
+.page small{margin-left:auto;text-align:right;color:#ccc}
+.page button{cursor:pointer;border:1px solid #45464a;border-radius:24px;padding:10px 16px;white-space:nowrap}
+.page button[aria-pressed=true]{background:#f9efe0;color:#101114}
+.page section,.hero{border-radius:19px;background:#1b1d21;padding:clamp(17px,3vw,32px);margin-bottom:18px}
+.page h2{font-size:23px;font-weight:680;letter-spacing:-.03em;margin-bottom:14px}
+.grid,.page dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.page dl{row-gap:16px}
+.page .hero{background:#f9efe0;color:#101114}
+.page dt,.page p,.page footer{font-size:14px;color:#bfc1c6}
+.hero dt{color:#474445}
+.page dd{font-size:30px;letter-spacing:-.04em;font-weight:700}
+.hero dd{font-size:clamp(30px,4vw,52px)}
+.page p{margin:12px 0 22px}
+.page input{width:100%;max-width:160px;border-bottom:1px solid #aaa}
+.row{display:grid;grid-template-columns:1fr auto;margin:15px 0;font-size:15px}
+.row span:first-letter{text-transform:uppercase}
+.row div{grid-column:1/3;background:#33353b;margin-top:6px}
+.row i{display:block;background:#ef4449;height:5px;border-radius:4px}
+.chart{display:flex;height:140px;gap:1%;align-items:end;margin:40px 0 12px}
+.chart button{flex:1;position:relative;border:0;border-radius:4px 4px 0 0;background:#ec4049;padding:0}
+.chart button span{display:none;position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:13px}
+.chart button:is(:focus,:hover) span{display:block}
+.chart button:is(:focus,:hover){background:#fad29e}
+@media(min-width:761px){.page .hero,.page>div>section dl{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.grid{display:block}.page nav button{padding:10px;font-size:14px}.page dt{font-size:12px}.page footer{font-size:12px}}
