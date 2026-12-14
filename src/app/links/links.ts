@@ -27,6 +27,14 @@ const appDays = {
     href: '/play/globe',
     description: 'Turn a favorite photo into a snow globe and send it to someone you love.',
   },
+  14: {
+    id: 'radio',
+    image: 'radio',
+    title: 'North Pole Radio',
+    action: 'Tune in',
+    href: '/play/radio',
+    description: 'An hour of mellow Christmas jazz in a cozy paper cabin.',
+  },
 } satisfies Record<number, AppDetails>;
 
 export const calendarApps: Partial<Record<number, AppDetails>> = appDays;

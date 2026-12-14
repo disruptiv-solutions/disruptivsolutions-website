@@ -1,5 +1,8 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+import { decemberDay } from '../calendar/gifts';
+import { calendarApps } from '../links/links';
 import CalendarReturn from '@/components/CalendarReturn';
 import Image from 'next/image';
 import { trackEvent } from '@/lib/analytics';
@@ -13,10 +16,14 @@ const experiences = [
 ];
 
 export default function Library() {
+  const [ready, setReady] = useState(false);
+  useEffect(() => { setReady(decemberDay(new Date()) >= 14); }, []);
+  const radio = calendarApps[14];
+  const items = ready && radio ? [{ ...radio, copy: radio.description }, ...experiences] : experiences;
   return <div className={s.library}><div className={s.wrap}>
     <header className={s.bar}><a href="/links">Ian McDonald <b>AI</b></a><CalendarReturn /></header>
     <h1>AI Playground<span>.</span></h1>
-    {experiences.map(item => <a className={s.card} key={item.id} href={item.href}
+    {items.map(item => <a className={s.card} key={item.id} href={item.href}
       onClick={() => trackEvent('play_launch', { experience:item.id, source:'playground' })}>
       <Image width={220} height={220} src={'/links/'+item.image+'.webp'} alt="" priority />
       <h2>{item.title}</h2><p>{item.copy}</p><strong>{item.action} →</strong>
