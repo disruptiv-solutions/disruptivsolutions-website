@@ -8,5 +8,8 @@
       "path": "/api/cron/generate-daily-brief",
       "schedule": "0 14 * * *"
     }
-  ]
+  ],
+  "env": {
+    "POSTHOG_PROJECT_TOKEN": "phc_xUq4G3Vx6GhWWprzobkGgxUHwzWe5oY4Dp2GvV5yFaDx"
+  }
 }
