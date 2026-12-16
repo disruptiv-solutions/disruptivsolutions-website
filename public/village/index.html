@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Little Village · Ian McDonald AI</title>
+<meta name="theme-color" content="#091432"><link rel="canonical" href="https://www.ianmcdonald.ai/play/village">
+<meta name="description" content="Turn a place you love into a tiny home in our Christmas village.">
+<meta property="og:title" content="The Little Village · Ian McDonald AI">
+<meta property="og:description" content="Build a snowy paper miniature of a place you love. Invite a friend to move in next door.">
+<meta property="og:url" content="https://www.ianmcdonald.ai/play/village">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://www.ianmcdonald.ai/village/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A red origami crane flies over a snowy paper village under a crescent moon.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/calendar-return.css"><link rel="stylesheet" href="/village/street.css?v=14">
+<script type="module" src="/village/world.js?v=17"></script><script src="/activity.js" data-app="village"></script>
+</head>
+<body>
+<main>
+<canvas id="world" aria-label="Snowy rotating village. Swipe to explore, tap a home to visit or use the controls below."></canvas>
+<header><a class="logo" href="/play">Ian<br>McDonald <b>AI</b></a>
+<a class="calendar-return" data-calendar-app href="/calendar" aria-label="25 Days of AI calendar"><span class="calendar-date">15</span><span class="calendar-label">25 Days of AI</span></a></header>
+<h1>The Little Village<b>.</b></h1>
+<div id="load" role="status">Lighting the village…</div>
+<footer hidden>
+<nav aria-label="Explore the village">
+<button id="prev" aria-label="Previous home"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button id="place" aria-live="polite"></button>
+<button id="next" aria-label="Next home"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+<p id="hint">Swipe to explore · Tap a home to visit</p>
+<button id="add" class="primary">Add my home</button><div id="actions"><button id="music" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 17V5l12-3v12M8 9l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg><span>North Pole Radio</span></button>
+<button hidden id="share">Share this home</button></div>
+</footer>
+<dialog id="sheet" aria-labelledby="question">
+<button id="close" aria-label="Close">×</button>
+<div class="eyebrow">The Little Village</div>
+<h2 id="question">Where’s home<b>?</b></h2>
+<form id="lookup">
+<p>Your childhood home, your first apartment, or somewhere special.</p>
+<input id="address" aria-label="Street address, city and state" type="search" autocomplete="off" required maxlength="135" placeholder="Street address, city, state">
+<div id="suggestions"></div>
+<small>US street suggestions by <a href="https://photon.komoot.io/" target="_blank" rel="noreferrer">Photon</a> · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></small>
+<button class="primary" id="find" aria-live="polite">Find my home</button>
+</form>
+<div id="confirm" hidden>
+<div id="gallery"><img id="photo" alt="Selected home exterior"><button id="older" aria-label="Previous photo">‹</button><button id="newer" aria-label="Next photo">›</button></div>
+<small id="source"></small>
+<button class="primary" id="make">That’s my home</button>
+<button class="text" id="again">Try another address</button>
+</div>
+<form id="memoryForm" hidden>
+<p id="memoryIntro">What made it feel like home? Think of the roof, the front door or the tree out front.</p>
+<textarea id="memory" rows="4" aria-label="Describe the outside of your home" required minlength="8" maxlength="450" placeholder="A little white house with a green roof, a covered porch and an oak tree on the left…"></textarea>
+<small id="references" hidden></small>
+<small>OpenAI will imagine a miniature from your words. Leave out names and addresses.</small>
+<button class="primary" id="imagine">Make my miniature</button>
+<button type="button" class="text" id="memoryBack">Go back</button>
+</form>
+<div id="error" role="alert"></div>
+<button class="text" id="upload">Use my own photo</button>
+<button class="text" id="remember">Build from memory</button>
+<button class="text" id="retryAddress" hidden>Try another address</button>
+<input type="file" accept="image/*" hidden id="file">
+<small id="privacy">Leave out your unit. Photon checks addresses as you type and search. OpenAI checks photos and looks up home details if no photo is available. Your real address and photo stay out of the village. Only use photos you have permission to use.</small>
+</dialog>
+<section id="finish" hidden>
+<div id="status" role="status"></div>
+<div id="choices" hidden>
+<input id="nickname" aria-label="Name your home (optional)" placeholder="Name your home (optional)" maxlength="24" autocomplete="off">
+<button id="join" class="primary">Join the village</button>
+<small>Everyone in the village can see your miniature and its name.</small>
+<button id="private" class="text">Share privately</button>
+</div>
+<div id="saved" hidden><button class="primary" id="invite">Invite a neighbor</button><small id="note"></small></div>
+<button class="text" id="cancel">Cancel</button>
+</section>
+<audio preload="none" loop src="/radio/north-pole.m4a"></audio>
+</main></body></html>

@@ -148,14 +148,14 @@
 @container (max-width:280px) {
   .advent .action svg {display:none}
 }
-.hero:is([data-app=globe],[data-app=radio]) {
+.hero:is([data-app=globe],[data-app=radio],[data-app=village]) {
   background:linear-gradient(105deg,#061126d9,#071b3aaa),url(/links/night.webp);
 }
-.hero:is([data-app=globe],[data-app=radio]) img {
+.hero:is([data-app=globe],[data-app=radio],[data-app=village]) img {
   width:50%;height:auto;right:-1%;top:50%;translate:0 -50%;
   mask-image:radial-gradient(ellipse 52% 57% at center,#000 82%,transparent 100%);
   animation:none;
 }
-.hero:is([data-app=globe],[data-app=radio]) strong {width:53%;text-wrap:balance}
-.hero:is([data-app=globe],[data-app=radio]) .description {max-width:50%}
-.hero:is([data-app=globe],[data-app=radio]) .snow {pointer-events:none;opacity:.55}
+.hero:is([data-app=globe],[data-app=radio],[data-app=village]) strong {width:53%;text-wrap:balance}
+.hero:is([data-app=globe],[data-app=radio],[data-app=village]) .description {max-width:50%}
+.hero:is([data-app=globe],[data-app=radio],[data-app=village]) .snow {pointer-events:none;opacity:.55}

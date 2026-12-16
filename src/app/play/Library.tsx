@@ -16,10 +16,12 @@ const experiences = [
 ];
 
 export default function Library() {
-  const [ready, setReady] = useState(false);
-  useEffect(() => { setReady(decemberDay(new Date()) >= 14); }, []);
-  const radio = calendarApps[14];
-  const items = ready && radio ? [{ ...radio, copy: radio.description }, ...experiences] : experiences;
+  const [day, setDay] = useState(0);
+  useEffect(() => { setDay(decemberDay(new Date())); }, []);
+  const items = [...[15, 14].flatMap(n => {
+    const app = calendarApps[n];
+    return app && day >= n ? [{ ...app, copy: app.description }] : [];
+  }), ...experiences];
   return <div className={s.library}><div className={s.wrap}>
     <header className={s.bar}><a href="/links">Ian McDonald <b>AI</b></a><CalendarReturn /></header>
     <h1>AI Playground<span>.</span></h1>
