@@ -17,7 +17,9 @@ export default function Calendar() {
   useEffect(() => {
     const update = () => setToday(decemberDay(new Date()));
     update();
-    const closePreview = () => dialog.current?.close();
+    const closePreview = (event: PageTransitionEvent) => {
+      if (event.persisted) dialog.current?.close();
+    };
     window.addEventListener('pageshow', closePreview);
     const clock = setInterval(update, 30000);
     try {
