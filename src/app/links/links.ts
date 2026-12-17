@@ -43,6 +43,14 @@ const appDays = {
     href: '/play/village',
     description: 'Turn a place you love into a tiny home in our Christmas village.',
   },
+  17: {
+    id: 'dot-by-dot',
+    image: 'dot-by-dot',
+    title: 'Dot by Dot',
+    action: 'Make a gift',
+    href: '/play/dot-by-dot',
+    description: 'Turn a favorite photo into a gift they can color, one dot at a time.',
+  },
 } satisfies Record<number, AppDetails>;
 
 export const calendarApps: Partial<Record<number, AppDetails>> = appDays;

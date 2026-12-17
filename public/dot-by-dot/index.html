@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#faf7ef" />
+    <title>Dot by Dot · Personalized coloring gifts</title>
+  <link rel="canonical" href="https://www.ianmcdonald.ai/play/dot-by-dot">
+<meta name="description" content="Turn a favorite photo into a printable color-by-letter gift.">
+<meta property="og:title" content="Dot by Dot · Ian McDonald AI">
+<meta property="og:description" content="Turn a favorite photo into a printable color-by-letter gift.">
+<meta property="og:url" content="https://www.ianmcdonald.ai/play/dot-by-dot">
+<meta property="og:image" content="https://www.ianmcdonald.ai/dot-by-dot/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/calendar-return.css">
+  <script type="module" crossorigin src="/dot-by-dot/assets/index-CCDZe5Nt.js"></script>
+  <link rel="stylesheet" crossorigin href="/dot-by-dot/assets/index-QUtRCUox.css">
+</head>
+  <body data-maker="home">
+    <header>
+      <a class="brand" href="/play/dot-by-dot" aria-label="Dot by Dot home"
+        ><span class="mark" aria-hidden="true"
+          ><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span
+        >Dot by Dot</a
+      >
+      <button id="how"><i data-lucide="circle-help"></i> How it works</button>
+    </header>
+    <input
+      type="file"
+      id="file"
+      accept="image/jpeg,image/png,image/webp"
+      hidden
+    />
+    <main id="home">
+      <section class="welcome">
+        <div class="headline"><a class="calendar-return" data-calendar-app href="/calendar"><span class="calendar-date">17</span><span class="calendar-label">25 Days of AI</span></a>
+          <h1>A memory they<br />can <em>color in.</em></h1>
+          <p>
+            Turn a favorite photo into a printable color-by-letter gift. Each
+            dot brings a little more of the picture to life.
+          </p>
+        </div>
+        <div class="demo">
+          <div class="sketch">
+            <span class="rings"></span>
+            <div id="legend"></div>
+            <div id="beforeAfter" style="--split: 38%">
+              <canvas id="hero" width="1250" height="1250"></canvas>
+              <img
+                src="/dot-by-dot/graphic/dog.jpg"
+                alt="Beach dog before conversion"
+                draggable="false"
+              />
+              <span class="divider"><b aria-hidden="true">‹ ›</b></span>
+              <input
+                id="slide"
+                aria-label="Compare original photo with dot art"
+                type="range"
+                min="0"
+                max="100"
+                value="38"
+              />
+            </div>
+            <div class="ends">
+              <span>Photo</span><span>Slide to compare</span
+              ><span>Dot art</span>
+            </div>
+          </div>
+          <span class="pencil"></span><span class="pencil second"></span>
+        </div>
+        <div class="firstAction">
+          <button id="resume" hidden>Resume my gift</button>
+          <button class="primary upload">
+            <i data-lucide="image-plus"></i>Choose a photo
+          </button>
+          <button class="scene">Try the beach dog</button>
+          <small
+            ><i data-lucide="lock-keyhole"></i> Your photo stays on this device.</small
+          >
+          <p class="photoTip">
+            Choose a bright close-up with a simple background.
+            <strong>Photos without text work best.</strong>
+          </p>
+          <details id="photoGuide">
+            <summary>See what works best</summary>
+            <div class="tabs" id="tipTabs" role="group" aria-label="Photo tips">
+              <button aria-pressed="true">Text</button
+              ><button aria-pressed="false">Framing</button
+              ><button aria-pressed="false">Light</button>
+            </div>
+            <p id="tipCopy"></p>
+            <div id="guidePairs"></div>
+            <p class="guideNote">
+              Photo conversion · 2,484 dots · 12 colors · No AI illustration
+            </p>
+            <button class="primary upload">Choose a photo</button>
+          </details>
+        </div>
+      </section>
+      <section class="examples">
+        <h2>More memories to try</h2>
+        <p>Try these ready-made AI illustrations.</p>
+        <div id="samples"></div>
+      </section>
+    </main>
+    <main id="crop" hidden>
+      <div class="stepRow">
+        <button id="cancel">Back</button><strong>1 of 4 · Photo</strong>
+      </div>
+      <h2>Frame your memory</h2>
+      <p>Drag to position, then slide to zoom.</p>
+      <canvas id="frame" width="900" height="900"></canvas
+      ><label class="zoom"
+        ><i data-lucide="minus"></i
+        ><input
+          type="range"
+          aria-label="Zoom"
+          id="zoom"
+          min="1"
+          max="4"
+          step=".01"
+          value="1" /><i data-lucide="plus"></i
+      ></label>
+      <div id="cropAdvice" role="status" hidden></div>
+      <div class="row">
+        <button id="use" class="primary">Make my dot art</button>
+      </div>
+    </main>
+    <main id="studio" hidden>
+      <div class="stepRow">
+        <button id="back">Home</button><strong>2 of 4 · Artwork</strong>
+      </div>
+      <div class="workArea">
+        <section class="left">
+          <div id="paintBar">
+            <button id="exitColor">Done</button><strong>Color by letter</strong
+            ><button id="zoomColor">Zoom in</button>
+          </div>
+          <div id="paper">
+            <div id="viewport">
+              <canvas id="preview" width="1568" height="1568"></canvas>
+            </div>
+            <div id="transition" hidden>
+              <canvas width="1000" height="1000"></canvas
+              ><canvas width="1000" height="1000"></canvas
+              ><canvas width="1000" height="1000"></canvas>
+            </div>
+            <span id="busy" hidden>Making dots…</span>
+          </div>
+          <div class="tabs" id="views">
+            <button data-view="source">Photo</button
+            ><button data-view="art" id="aiView">AI art</button
+            ><button data-view="dots">Dots</button
+            ><button data-view="sheet">Sheet</button>
+          </div>
+          <div id="compareSlide" hidden>
+            <input
+              aria-label="Compare photograph and finished dots"
+              type="range"
+              value="50"
+              id="blend"
+            />
+          </div>
+          <div class="controls">
+            <button id="compare">Compare</button>
+            <button id="replay">Replay reveal</button
+            ><button id="magnify" hidden>Zoom in</button>
+          </div>
+          <div id="letterOptions" hidden>
+            <div
+              class="tabs"
+              id="guides"
+              role="group"
+              aria-label="Worksheet style"
+            >
+              <button aria-pressed="true">
+                <span class="circled">A</span> Circled letters
+              </button>
+              <button aria-pressed="false"><span>A</span> Letters only</button>
+            </div>
+            <button id="comparePrint">
+              Print both styles on one test page
+            </button>
+          </div>
+          <div id="play" hidden>
+            <p id="progress"></p>
+            <div id="inks"></div>
+            <div class="row">
+              <button id="undo">Undo</button
+              ><button id="fill">Fill letter</button
+              ><button id="save">Save PNG</button>
+            </div>
+            <small>Tap a matching letter or fill them all at once.</small>
+          </div>
+          <div id="dotBudget">
+            <div class="densityRow">
+              <label for="density"
+                >Dots <output id="countDots" for="density">2,484</output></label
+              >
+              <input
+                id="density"
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value="0"
+                aria-describedby="finePrint"
+              />
+              <span id="difficulty">Classic</span>
+            </div>
+            <small id="finePrint"
+              >Small letters · Print at 100% · Use a sharp pencil.</small
+            >
+          </div>
+          <div id="colorBudget">
+            <label for="colors"
+              >Max colors <output for="colors" id="limit">12</output></label
+            ><input
+              id="colors"
+              type="range"
+              min="4"
+              max="20"
+              value="12"
+              step="1"
+            /><span id="used"></span>
+          </div>
+          <div class="tools">
+            <button id="edit">Edit artwork</button
+            ><button id="colorNow">Color digitally</button>
+          </div>
+        </section>
+        <section class="right">
+          <div class="artHead">
+            <h2>Your dot art</h2>
+            <p>See the surprise in color or peek at the worksheet.</p>
+          </div>
+          <details id="tweak">
+            <summary>Artwork options</summary>
+            <div class="edits">
+              <button id="adjust">Adjust crop</button>
+              <div id="compareAI" hidden>
+                <button id="toggleArt">Use original photo</button
+                ><button id="saveArt">Save AI image</button>
+              </div>
+              <button class="upload">Choose another photo</button>
+            </div>
+          </details>
+          <details id="printSettings">
+            <summary>
+              Print settings <span id="printHint">1 sheet · US Letter</span>
+            </summary>
+            <p id="caption"></p>
+            <div class="row">
+              <label
+                >Pencils<select id="tin">
+                  <option value="free">Match the image</option>
+                  <optgroup label="Prismacolor Premier">
+                    <option value="24">24 pencils</option>
+                    <option value="36">36 pencils · suggested</option>
+                    <option value="48">48 pencils</option>
+                  </optgroup>
+                  <option value="graphite">Graphite</option>
+                </select></label
+              >
+              <label
+                >Paper<select id="stock">
+                  <option value="letter">US Letter</option>
+                  <option value="a4">A4</option>
+                </select></label
+              >
+            </div>
+            <details>
+              <summary>Color key <span id="swatches"></span></summary>
+              <div class="row">
+                <label
+                  ><input type="checkbox" id="warm" checked /> Warm tones</label
+                >
+              </div>
+              <div id="key"></div>
+              <small
+                >Prismacolor Premier Assorted matches and pressure levels are
+                estimates. Test on your paper first.</small
+              >
+            </details>
+            <button id="sheetChoice">Worksheet style · Circled letters</button>
+            <details id="posterOptions">
+              <summary>Advanced · Artwork size</summary>
+              <div class="tabs" id="sizes">
+                <button aria-pressed="true">One sheet</button
+                ><button aria-pressed="false">Poster</button>
+              </div>
+              <small
+                >The 7″ square fits one sheet. The 14″ poster has 3,500 dots and
+                uses four sheets to trim and join.</small
+              >
+            </details>
+          </details>
+        </section>
+      </div>
+      <div class="next">
+        <button class="primary" id="personalize" disabled>
+          Personalize gift
+        </button>
+      </div>
+    </main>
+    <main id="gift" hidden>
+      <div class="stepRow">
+        <button id="artBack">Back</button><strong>3 of 4 · Dedication</strong>
+      </div>
+      <div class="workArea">
+        <div id="tabletop">
+          <div class="finished">
+            <canvas id="miniArt" width="880" height="880"></canvas>
+          </div>
+          <div class="book">
+            <div class="wire"></div>
+            <div class="bookLogo">Dot by Dot</div>
+            <canvas id="illustrated" width="600" height="600" hidden></canvas
+            ><canvas id="heart" width="400" height="320"></canvas>
+            <strong id="printedTitle"></strong>
+            <span id="printedMessage"></span>
+            <span id="printedDate"></span>
+          </div>
+          <span class="pencil"></span><span class="pencil second"></span>
+        </div>
+        <section id="writing">
+          <h2>Make it personal</h2>
+          <div class="tabs" id="covers">
+            <button aria-pressed="true">Mystery cover</button
+            ><button aria-pressed="false">Art cover</button>
+          </div>
+          <button id="restoreNote" hidden>Reuse previous dedication</button>
+          <label
+            >Gift title<input
+              id="title"
+              placeholder="A little surprise"
+              maxlength="52"
+          /></label>
+          <label
+            >Personal message<textarea
+              id="message"
+              placeholder="A memory to discover, one dot at a time."
+              maxlength="175"
+              rows="2"
+            ></textarea>
+          </label>
+          <label
+            >Date or signature<input
+              id="date"
+              maxlength="40"
+              placeholder="Optional"
+          /></label>
+        </section>
+      </div>
+      <div class="next">
+        <button class="primary" id="reviewGift">Preview gift</button>
+      </div>
+    </main>
+    <main id="package" hidden>
+      <div class="stepRow">
+        <button id="giftBack">Back</button><strong>4 of 4 · Print</strong>
+      </div>
+      <div class="workArea">
+        <section>
+          <div class="proof" id="flip">
+            <canvas id="proofArt" width="1500" height="1500" hidden></canvas>
+          </div>
+          <div class="tabs" id="proofTabs">
+            <button>Cover</button><button>Worksheet</button
+            ><button>Reveal</button>
+          </div>
+        </section>
+        <section class="packing">
+          <h2>Ready to give</h2>
+          <p id="contents"></p>
+          <p>
+            Print at actual size. Keep the final page secret until the last dot
+            is colored.
+          </p>
+          <button id="returnSettings">Change print settings</button>
+        </section>
+      </div>
+      <div class="next">
+        <button id="download" class="primary">
+          <i data-lucide="download"></i>Download gift PDF
+        </button>
+      </div>
+      <details id="separate">
+        <summary>Download individual parts</summary>
+        <div class="row">
+          <button id="sheets">Worksheets + guide</button
+          ><button id="answer">Reveal only</button>
+        </div>
+      </details>
+    </main>
+    <footer><a href="/calendar">25 Days of AI</a><a href="/dot-by-dot/gift-example.pdf">Sample gift PDF</a></footer>
+<dialog id="guide">
+      <form method="dialog"><button aria-label="Close">×</button></form>
+      <section id="steps">
+        <h2>How it works</h2>
+        <h3>1. Pick a memory</h3>
+        <p>
+          Choose a JPG, PNG or WebP. A close-up in good light works best. Crop
+          it square without stretching.
+        </p>
+        <h3>2. Reveal your picture</h3>
+        <p>
+          Choose Make my dot art. Adjust the number of dots and colors, then preview your worksheet.</p>
+        <h3>3. Personalize your cover</h3>
+        <p>
+          Choose Personalize gift, add a note and preview the pages before you
+          download.
+        </p>
+        <h3>4. Print and color</h3>
+        <p>
+          Print at actual size. Keep the last page secret. Match each letter to
+          its color and watch the picture appear. Or tap Color digitally to play
+          here.
+        </p>
+        <a href="/dot-by-dot/gift-example.pdf">See a complete gift PDF ↗</a>
+      </section>
+      </dialog>
+    <p role="alert" id="error" hidden></p>
+  </body>
+</html>

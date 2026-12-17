@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: { '/api/village/*': ['./public/village/0.webp'] },
   async rewrites() {
     return [
+      { source: '/play/dot-by-dot', destination: '/dot-by-dot/index.html' },
       { source: '/play/village', destination: '/village/index.html' },
       { source: '/play/radio', destination: '/radio/index.html' },
       { source: '/play/globe', destination: '/globe/index.html' },

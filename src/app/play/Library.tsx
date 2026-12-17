@@ -18,7 +18,7 @@ const experiences = [
 export default function Library() {
   const [day, setDay] = useState(0);
   useEffect(() => { setDay(decemberDay(new Date())); }, []);
-  const items = [...[15, 14].flatMap(n => {
+  const items = [...[17, 15, 14].flatMap(n => {
     const app = calendarApps[n];
     return app && day >= n ? [{ ...app, copy: app.description }] : [];
   }), ...experiences];
