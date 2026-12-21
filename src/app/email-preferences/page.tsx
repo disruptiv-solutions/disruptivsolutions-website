@@ -75,16 +75,14 @@ export default function EmailPreferencesPage() {
       <div className="pointer-events-none fixed inset-0 bg-[linear-gradient(rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_at_center,black_20%,transparent_75%)]" />
       <div className="pointer-events-none fixed left-1/2 top-0 h-[400px] w-[min(100vw,900px)] -translate-x-1/2 rounded-full bg-red-600/10 blur-[120px]" />
 
-      <div className="relative z-10 mx-auto max-w-2xl px-5 py-16 sm:px-6 lg:py-24">
+      <div className="utility-sheet relative z-10 mx-auto max-w-2xl">
         <div className="mb-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-red-500/90">
+          <p className="paper-tag">
             Email preferences
           </p>
           <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
             Choose what you get from{' '}
-            <span className="bg-gradient-to-r from-red-400 to-rose-600 bg-clip-text text-transparent">
-              Ian
-            </span>
+            <em>Ian</em>
           </h1>
           <p className="mt-4 leading-relaxed text-zinc-400">
             Pick one or both. Nothing changes until you hit save.

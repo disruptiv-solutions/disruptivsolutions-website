@@ -2,10 +2,36 @@
 
 import Link from 'next/link';
 import { IAN_COMMUNITY_PAGE_URL, IAN_COMMUNITY_URL } from '@/lib/ian-community';
-import { trackButtonClick, trackCommunityVisit } from '@/lib/analytics';
+import { trackButtonClick, trackCommunityVisit, trackDisruptivVisit } from '@/lib/analytics';
+import { LAUNCH_AND_LEARN } from '@/lib/launch-and-learn';
+import { SESSION_BOOK_URL } from '@/lib/talks';
+
 import styles from './CommunityInvitation.module.css';
 
-export default function CommunityInvitation() {
+export default function CommunityInvitation({ lesson = false }: { lesson?: boolean }) {
+  const timeBack = 'https://www.disruptiv.solutions/time-back';
+  if (lesson) return <section id="learn-live" className={styles.invitation} aria-labelledby="lesson-next-title">
+    <div className={styles.inner}>
+      <div className={styles.copy}>
+        <p className={styles.eyebrow}><span className={styles.free}>Free</span> Wednesdays at 1 PM Central</p>
+        <h2 id="lesson-next-title">Bring a question<br />to <em>Launch &amp; Learn.</em></h2>
+        <p className={styles.description}>Show me where you got stuck. We’ll work through questions live with the community on LaunchBox.</p>
+        <a className={styles.join} href={LAUNCH_AND_LEARN.meetingUrl} onClick={() => trackCommunityVisit('lesson_live')}>Join the free call <span aria-hidden="true">↗</span></a>
+        <Link className={styles.overview} href={IAN_COMMUNITY_PAGE_URL}>Explore the free community →</Link>
+      </div>
+      <div className={styles.inside}>
+        <p className={styles.insideLabel}>Prefer a hand with your business?</p>
+        <ol>
+          <li><span className={styles.number} aria-hidden="true">01</span><div><h3>Work through it with me.</h3><p>We’ll spend 90 minutes on one task in your account. You get a written plan and a tune-up a week later.</p>
+            <a className={styles.overview} href={SESSION_BOOK_URL} onClick={() => trackDisruptivVisit(SESSION_BOOK_URL, 'lesson_game_plan')}>Game Plan Session · $297 ↗</a>
+          </div></li>
+          <li><span className={styles.number} aria-hidden="true">02</span><div><h3>Have me set it up.</h3><p>Through Disruptiv Solutions, I set up and test three repeat jobs for you.</p>
+            <a className={styles.overview} href={timeBack} onClick={() => trackDisruptivVisit(timeBack, 'lesson_time_back')}>Time Back · from $1,500 ↗</a>
+          </div></li>
+        </ol>
+      </div>
+    </div>
+  </section>;
   return <section className={styles.invitation} aria-labelledby="community-invitation-title">
     <div className={styles.inner}>
       <div className={styles.copy}>

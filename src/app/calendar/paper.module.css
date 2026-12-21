@@ -17,7 +17,7 @@
   font:600 14px/1.4 var(--font-montserrat),sans-serif;letter-spacing:0;
 }
 .bar b,.library h1 span{color:var(--red)}
-.winter b,.intro span{color:#ff6668}
+.winter b,.intro span{color:var(--red)}
 .intro{position:relative;margin:clamp(16px,3vh,30px) 0 14px}
 .intro p,.gift small{letter-spacing:.16em;font-size:12px}
 .intro h1,.library h1,.gift h2,.card h2{
@@ -43,13 +43,13 @@
 .door[data-future=false]{color:var(--ink)}
 .door[data-future=true]::before{background-color:#336053}
 .door[data-future=true]{color:#d9ddce}
-.door[data-gift=true][data-future=false]::before,.door:last-child::before{background-color:#da202b}
+.door[data-gift=true][data-future=false]::before,.door:last-child::before{background-color:var(--red)}
 .door[data-gift=true][data-future=false],.door:last-child{color:#fff9ee}
-.door[aria-current=date]{outline:2px solid #ffd786;outline-offset:2px}
+.door[aria-current=date]{outline:2px solid var(--cream);outline-offset:2px}
 .door::after{content:'';position:absolute;bottom:2%;right:0;border:6px solid transparent;border-top-color:#bdaa92;border-left-color:#c9b9a1;background:linear-gradient(135deg,transparent 50%,#10251f 51%)}
 .door[data-future=true]:not(:last-child)::after{opacity:.4}
 .door small{position:absolute;top:4%;right:6%;font:700 12px sans-serif}
-.door:focus-visible,.winter a:focus-visible,.library a:focus-visible{outline:3px solid #edb850;outline-offset:2px}
+.door:focus-visible,.winter a:focus-visible,.library a:focus-visible{outline:3px solid currentColor;outline-offset:2px}
 .note{font-size:12px;text-align:center;opacity:.85;margin-top:18px}
 .community{display:block;text-align:center;padding:16px 0;text-decoration:underline;text-underline-offset:4px}
 .gift{margin:auto;padding:0;width:min(90vw,435px);max-height:90dvh;background:var(--cream);color:var(--ink);border:0;box-shadow:0 20px 60px #0005}
@@ -60,7 +60,7 @@
 .gift p{margin:18px 0;text-wrap:pretty}
 .gift button{cursor:pointer}
 .close{position:absolute;right:6px;top:6px;width:44px;height:44px;font-size:30px}
-.cta{display:inline-block;padding:13px 18px;background:#bb1720;color:white;font-weight:600;border-radius:4px}
+.cta{display:inline-block;padding:13px 18px;background:var(--red);color:white;font-weight:600;border-radius:4px}
 .library{color:var(--ink);background:linear-gradient(#efe7e0cb,#efe7e0cb),url(/learn/android-home/assets/brand/paper.webp) center/620px var(--cream)}
 .library h1{font-size:clamp(40px,11vw,70px);margin:30px 0}
 .card{display:block;position:relative;padding:30px 6%;color:var(--cream);background:#173c34 url(/links/night.webp);border-radius:6px;box-shadow:0 4px 8px #16181a21;margin:18px 0;isolation:isolate;overflow:hidden}
@@ -69,7 +69,7 @@
 .card h2{font-size:clamp(31px,8.3vw,46px);max-width:64%}
 .card p{font:500 clamp(13px,3.6vw,16px)/1.45 var(--font-montserrat),sans-serif;margin:14px 0 22px;max-width:61%}
 .card img{position:absolute;right:3%;top:50%;translate:0 -50%;width:34%;height:auto}
-.card strong{display:inline-block;background:#c21922;color:#fff;padding:11px 15px;border-radius:4px}
+.card strong{display:inline-block;background:var(--red);color:#fff;padding:11px 15px;border-radius:4px}
 @media(prefers-reduced-motion:no-preference){
   .door:not([data-app]):hover::before{transform:perspective(500px) rotateY(-20deg)}
   .gift[open] article{animation:unfold .3s ease-out}
@@ -91,7 +91,7 @@
 }
 .door { scroll-margin-block: 30svh }
 .door:target:focus { outline: 3px solid #fff; outline-offset: 2px }
-.door:target:focus::after { border-top-color:#ffcf84; border-left-color:#ffcf84 }
+.door:target:focus::after { border-top-color:var(--cream); border-left-color:var(--cream) }
 .preview {margin:auto;border:0;background:none;color:var(--cream);width:min(92vw,480px);max-height:94dvh;padding:0}
 .preview::backdrop {background:#03130fdb;backdrop-filter:blur(5px)}
 .preview article {padding:5px}
@@ -114,7 +114,7 @@
 .door[data-app] img{position:absolute;object-fit:contain;filter:drop-shadow(0 2px 2px #0007);pointer-events:none}
 .door[data-app=wishes] img{width:82%;height:78%;left:9%;bottom:4%}
 .door[data-app=ornaments] img{height:98%;width:95%;left:5%;top:0}
-.dayLabel{position:absolute;left:0;top:0;padding:3px 5px;background:#b91724;color:#fff8ef;font-size:clamp(13px,3.7vw,18px);border-radius:0 0 4px 0}
+.dayLabel{position:absolute;left:0;top:0;padding:3px 5px;background:var(--red);color:#fff8ef;font-size:clamp(13px,3.7vw,18px);border-radius:0 0 4px 0}
 .door[data-app] small{background:#07211d;color:white;right:0;top:auto;bottom:0;padding:2px;border-radius:4px 0 0}
 @media(prefers-reduced-motion:no-preference){
   .door[data-app] img{transition:scale .25s}
@@ -130,3 +130,7 @@
 .card:is([href="/play/globe"],[href="/play/radio"],[href="/play/village"],[href="/play/dot-by-dot"]) img {width:45%;right:0;mask-image:radial-gradient(ellipse 52% 57% at center,#000 82%,transparent 100%)}
 .card:is([href="/play/globe"],[href="/play/radio"],[href="/play/village"],[href="/play/dot-by-dot"]) :is(h2,p) {max-width:55%}
 .preview a:is([data-app=radio],[data-app=village],[data-app=dot-by-dot]) {width:100%;aspect-ratio:1;min-height:0;padding-block:16px;gap:clamp(10px,4vw,22px)}
+
+
+.winter, .library { border-top: 4px solid var(--red); }
+.library h1 span, .intro h1 span { font-family: "Rosario Italic",var(--font-rosario),sans-serif; font-style: italic; font-weight: 600; -webkit-text-stroke:.012em; }

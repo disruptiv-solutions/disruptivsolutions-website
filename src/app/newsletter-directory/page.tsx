@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import FieldNotes from '@/components/site/FieldNotes';
 import { useAuth } from '@/contexts/AuthContext';
 import { isAdmin } from '@/lib/adminConfig';
 import { newsletterIssues } from '@/data/newsletter-issues';
@@ -315,7 +316,7 @@ export default function NewsletterDirectoryPage() {
   return (
     <div className="bg-black min-h-screen">
       {/* Header */}
-      <section className="border-b-2 border-zinc-700 pt-24 pb-8">
+      <section className="border-b-2 border-zinc-700 pt-10 pb-8">
         <div className="max-w-5xl mx-auto px-6">
           <Link
             href="/"
@@ -326,11 +327,12 @@ export default function NewsletterDirectoryPage() {
             </svg>
             Back to Ian’s homepage
           </Link>
+          <div><p className="paper-tag">Newsletter archive</p></div>
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white leading-tight">
-            Notes from the workbench
+            Notes from the <em>workbench</em>
           </h1>
           <p className="text-base sm:text-lg text-gray-400 mt-3 max-w-2xl">
-            Past issues of Ian&apos;s newsletter — practical AI insights, what he&apos;s building, and lessons from the trenches.
+            Try a prompt from a live session or browse past issues below.
           </p>
 
           {/* Admin: generate brief + LaunchBox platform update (same row when space allows) */}
@@ -429,6 +431,7 @@ export default function NewsletterDirectoryPage() {
       </section>
 
       {/* Directory Content */}
+      <FieldNotes />
       <section className="py-8 md:py-10">
         <div className="max-w-5xl mx-auto px-6">
           {loading && newsletterIssues.length === 0 && dailyBriefs.length === 0 ? (

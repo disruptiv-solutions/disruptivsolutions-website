@@ -103,8 +103,9 @@ const CohortSignup: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12 space-y-4">
+            <div><p className="paper-tag">Learn with Ian</p></div>
             <h1 className="text-5xl md:text-6xl font-bold text-white">
-              Group Cohort
+              Group <em>Cohort</em>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300">
               4-Week Intensive: Master AI App Development Fundamentals

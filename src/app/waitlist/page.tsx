@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import type { CSSProperties } from 'react';
-import { trackFormSubmission, trackButtonClick } from '@/lib/analytics';
+import { trackFormSubmission } from '@/lib/analytics';
 import { useAuth } from '@/contexts/AuthContext';
 import { db } from '@/lib/firebase';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
@@ -372,7 +372,7 @@ const LaunchboxWaitlist: React.FC = () => {
                   <div className="text-center mb-8">
                     <div className="text-6xl mb-6 animate-bounce">✅</div>
                     <h1 className="text-4xl font-semibold leading-tight text-slate-900 sm:text-5xl mb-4">
-                      You’re on the list.<br/>Founder Rate Secured.
+                      You’re on the list.<br/><em>Founder Rate Secured.</em>
                     </h1>
                     <p className="text-lg text-slate-600 max-w-2xl mx-auto">
                       You have successfully reserved your spot in the <strong>Founder's Beta</strong>.
@@ -409,7 +409,7 @@ const LaunchboxWaitlist: React.FC = () => {
                            )}
                         </div>
                         <h1 className="text-4xl font-semibold leading-tight text-slate-900 sm:text-6xl">
-                            Secure the Founder Rate. <br/>Before Public Access.
+                            Secure the Founder Rate. <br/><em>Before Public Access.</em>
                         </h1>
                         <p className="text-xl font-medium text-slate-900 max-w-2xl">
                             I'm opening Launchbox to a small group of "Founding Members" on <strong>November 24th</strong>.

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function AiForBusinessCaseStudy() {
   return <article className={styles.page}>
     <header className={styles.hero}>
-      <div><p className={styles.eyebrow}>Selected work / 2025</p><h1>AI for Business.<br /><em>From idea to daily use.</em></h1><p className={styles.intro}>A shared AI workspace for a business community, built by Ian McDonald. Chat, creative tools, and business context in one platform.</p></div>
+      <div><p className="paper-tag">Selected work / 2025</p><h1>AI for Business.<br /><em>From idea to daily use.</em></h1><p className={styles.intro}>A shared AI workspace for a business community, built by Ian McDonald. Chat, creative tools, and business context in one platform.</p></div>
       <dl className={styles.projectMeta}><div><dt>Ian’s role</dt><dd>Solo platform builder</dd></div><div><dt>The work</dt><dd>Product development &amp; AI integration</dd></div><div><dt>The context</dt><dd>Historical engagement / 2025</dd></div></dl>
     </header>
 

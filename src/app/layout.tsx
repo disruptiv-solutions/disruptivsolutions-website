@@ -66,11 +66,11 @@ export default function RootLayout({
       <body
         className={`${montserrat.variable} ${rosario.variable} antialiased bg-black text-white`}
       >
-        <GoogleAnalytics />
+        {process.env.NODE_ENV === 'production' && <GoogleAnalytics />}
         <AuthProvider>
           <SiteFrame>{children}</SiteFrame>
         </AuthProvider>
-        <Analytics />
+        {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
   );

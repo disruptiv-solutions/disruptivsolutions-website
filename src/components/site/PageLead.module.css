@@ -1,0 +1,123 @@
+.hero {
+  display: grid;
+  grid-template-columns: 50% 50%;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-bottom: 1px solid var(--site-line);
+  background: var(--site-paper);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: url('/brand/service-paper-square-01.webp') center / cover;
+  opacity: .17; mix-blend-mode: multiply;
+}
+.hero .copy {
+  padding: clamp(48px,5.1vw,84px) 28px clamp(52px,5.6vw,92px) max(5vw, (100vw - 1380px) / 2);
+  align-self: center;
+  z-index: 1;
+}
+.hero .copy h1 {
+  font-size: clamp(48px,5.25vw,82px);
+  margin: clamp(24px,2vw,32px) 0;
+  line-height: 1.015;
+  letter-spacing: -.02em;
+}
+.hero .lead {
+  font: 400 clamp(17px,1.46vw,21px)/1.6 var(--font-montserrat),sans-serif;
+  letter-spacing: -.015em;
+  max-width: 44ch;
+  text-wrap: pretty;
+}
+.body { max-width: 45ch; margin: 18px 0 0; font-size: clamp(16px,1.2vw,18px); line-height: 1.72; }
+.actions { display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; margin-top: 28px; }
+.actions a, .note a {
+  min-height: 45px; display: inline-flex; align-items: center; gap: 12px;
+  color: var(--site-ink); font-size: 14px; font-weight: 600; text-decoration: none;
+}
+.actions a span, .note a span { font-size: 19px; color: var(--site-red); }
+.actions a:first-child {
+  padding: 15px 23px; min-height: 51px; text-transform: uppercase;
+  font-weight: 600; font-size: 13px; letter-spacing: .028em; line-height: 1.3;
+  color: white; background: var(--site-red); border-radius: 80px; transition: background .2s;
+}
+.actions a:first-child span { color: white; }
+.actions a:hover, .note a:hover { color: var(--site-red); }
+.actions a:first-child:hover { background: var(--site-ink); color: white; }
+.note { font-size: 13px; line-height: 1.6; margin-top: 15px; color: var(--site-muted); }
+.note a { margin-left: .65em; min-height: 32px; }
+.art { position: relative; container-type: size; isolation: isolate; }
+.field {
+  position: absolute; inset: 0; overflow: hidden;
+  clip-path: polygon(16% 0,14% 4%,15% 5%,12% 9%,13% 11%,10% 16%,10.6% 18%,9% 20%,9.8% 21%,7% 27%,8% 31%,4% 36%,5% 38%,3% 40%,5% 42%,4% 43%,5% 48%,3% 52%,4% 54%,1% 58%,1.7% 61%,0 65%,3% 69%,2% 72%,4% 74%,3% 77%,6% 81%,5% 82%,8% 87%,7% 91%,10% 94%,9% 95%,12% 100%,100% 100%,100% 0);
+  background: var(--site-ink) url('/brand/disruptiv-black-paper-v1.png') 50% 24% / cover;
+}
+.field::before {
+  content: ""; position: absolute; inset: 0;
+  background-image: radial-gradient(#fdf2e81c 1px, transparent 1.2px);
+  background-size: 11px 11px;
+  mask-image: linear-gradient(100deg,#000 0%,transparent 46%,#000);
+}
+.hero[data-edition="community"] .field::after {
+  content:""; position: absolute; width: 50%; height: 115%; right: -14%; top: -11%;
+  background: url('/card/assets/connection-collage.webp') 95% center / cover;
+  clip-path: polygon(42% 0,100% 0,100% 100%,0 100%,7% 95%,4% 92%,20% 77%,15% 75%,28% 66%,24% 61%,35% 49%,30% 43%,40% 35%,33% 25%,45% 12%,37% 7%);
+  filter: grayscale(1);
+}
+.disc {
+  position: absolute; top: 48%; left: 51%; transform: translate(-50%,-50%); aspect-ratio: 1;
+  width: min(65cqw,78cqh); border-radius: 50%; background: var(--site-red) url('/brand/service-paper-square-01.webp') center / cover;
+  background-blend-mode: multiply;
+}
+.back { object-fit: cover; object-position: center 46%; filter: grayscale(1) contrast(1.1); }
+
+.hero[data-edition="speaking"] .disc { width: min(46cqw,60cqh); left: 31%; top: 55%; }
+.hero[data-edition="speaking"] .back { object-position: 50% 40%; }
+.hero .print {
+  position: absolute; left: 9%; bottom: 10%; padding: 1.55% 1.55% 0; margin: 0;
+  width: min(46cqw,54cqh); transform: rotate(-7deg);
+  background: #fefaf2 url('/brand/service-paper-square-01.webp') center/cover;
+  box-shadow: 3px 8px 18px #10101059;
+}
+.print::before { content: ""; position: absolute; width: 42%; height: 11%; top: -5%; left: 28%; transform: rotate(4deg); background: var(--site-red) url('/brand/service-paper-square-01.webp') center/cover; background-blend-mode:multiply; opacity:.95; clip-path: var(--tape-shape); }
+.print img { width: 100%; aspect-ratio: 1.1; object-fit: cover; object-position: 40% 28%; }
+.print figcaption { font: 500 clamp(11px,1vw,15px)/1.35 var(--font-montserrat),sans-serif; text-align: center; padding: 6% 0 8%; }
+.hero[data-edition="about"] .print { left: 23%; width: min(60cqw,69cqh); transform: rotate(5deg); bottom: 10%; }
+.hero[data-edition="about"] .print img { aspect-ratio: 1; object-position: 50% 62%; }
+.hero[data-edition="about"] .back { filter: none; }
+.model { position: absolute; inset: 0; display: grid; place-items: center; }
+.model img { width: min(88cqw,108cqh); transform: rotate(-6deg) translateY(-3%); filter: drop-shadow(3px 10px 8px #14070a50); }
+.model span {
+  position: absolute; left: 14%; bottom: 10%; transform: rotate(-4deg);
+  background: var(--site-paper) url('/brand/service-paper-square-01.webp') center / cover;
+  color: var(--site-ink); padding: .7em 1.3em; font-size: clamp(12px,1.12vw,17px);
+  line-height: 1.2; font-weight: 500; clip-path: var(--tape-shape);
+}
+.hero[data-edition="build"] .model img { position:absolute; top:47%; left:51%; max-width:none; width:min(124cqw,148cqh); transform:translate(-50%,-50%) rotate(-5deg); }
+.hero[data-edition="community"] .model img { transform: rotate(-9deg); width: min(94cqw,128cqh); }
+.mini { position: relative; width: min(100%,350px); aspect-ratio: 2.65; margin-block: 20px; pointer-events: none; }
+.mini img { position: absolute; width: 100%; left: -5%; top: 50%; transform: translateY(-50%) rotate(-5deg); }
+@media(max-width:1100px) {
+  .hero .copy { padding: 44px 16px 48px 5vw; }
+  .hero .copy h1 { font-size: 5.5vw; }
+  .actions { gap: 8px 17px; }
+  .actions a, .note a { font-size: 13px; }
+  .actions a:first-child { font-size: 12px; padding-inline: 18px; }
+  .hero[data-edition="about"] .print { width: 71cqw; left: 16%; bottom: 18%; }
+}
+@media(max-width:760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero .copy { padding: 36px 6vw 22px; }
+  .hero .copy h1 { font-size: clamp(36px,10.6vw,60px); margin-block: 19px; }
+  .hero .lead { font-size: clamp(16px,4.4vw,19px); }
+  .body { font-size: 16px; line-height: 1.62; margin-top: 13px; }
+  .actions { margin-top: 20px; }
+  .actions a:first-child { min-height: 46px; padding: 12px 16px; }
+  .art { width: 100%; height: clamp(208px,60vw,346px); }
+  .field { clip-path: polygon(0 7%,7% 4%,10% 5%,20% 2%,25% 5%,29% 3%,31% 4%,39% 1%,45% 4%,50% 3%,56% 5%,65% 1%,69% 3%,79% 0,83% 2%,88% 1%,91% 4%,100% 1%,100% 100%,0 100%); }
+  .hero:has(.back) .art { height: clamp(260px,76vw,400px); }
+  .hero[data-edition="about"] .print { width: min(60cqw,68cqh); left: 25%; bottom: 9%; }
+  .hero .print { bottom: 9%; left: 6%; width: min(48cqw,54cqh); }
+  .model span { left: 6%; bottom: 7%; }
+  .mini { max-width: 250px; margin-block: 9px; }
+}

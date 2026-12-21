@@ -1,71 +1,63 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { ProductFilm } from '@/components/site/ProductFilm';
 import BuildAction from './BuildAction';
-import styles from './Build.module.css';
+import s from './Build.module.css';
 
 export const metadata: Metadata = {
-  title: 'Build with Ian | Ian McDonald AI',
-  description: 'Work with Ian McDonald on an AI workflow, automation, website, custom tool, or content for your business. Explore his work and start a project through Disruptiv Solutions.',
+  title: 'Work with Ian | Sessions, monthly support & projects',
+  description: 'Work through one task with Ian, get ongoing help or have Disruptiv Solutions build it for you.',
   alternates: { canonical: '/build' },
-  openGraph: {
-    title: 'Build with Ian — let’s build something useful',
-    description: 'Practical consulting and implementation through Disruptiv Solutions, the company Ian founded.',
-    images: ['/ian-mcdonald.png'],
-  },
+  openGraph: { title: 'Work with Ian McDonald', images: ['/ianprofessionalheadshot.webp'] },
 };
 
 export default function BuildPage() {
-  return <div className={styles.page}>
-    <section className={styles.hero} aria-labelledby="build-title">
-      <div className={styles.heroCopy}>
-        <p className={styles.eyebrow}>Build with Ian</p>
-        <h1 id="build-title">Let’s build<br /><em>something useful.</em></h1>
-        <p className={styles.intro}>An AI workflow. An automation. A website or custom tool. Content that brings your expertise to life.</p>
-        <p className={styles.connection}>My consulting and implementation work happens through <strong>Disruptiv Solutions</strong>—the company I founded. You’ll work directly with me to choose a practical starting point and put it into use.</p>
-        <div className={styles.actions}>
-          <BuildAction location="build_page_hero_project" className={styles.primary}>Start a project with Disruptiv</BuildAction>
-          <BuildAction destination="services" location="build_page_hero_explore" className={styles.textLink}>Explore Disruptiv Solutions</BuildAction>
+  return <div className={s.page}>
+    <section className={s.hero} id="game-plan">
+      <div className={s.wrap}>
+        <div>
+          <p className="paper-tag">One-on-one with Ian</p>
+          <h1>Bring me <span>one task.</span></h1>
+          <p className={s.lead}>You sent five estimates this week and still need to follow up. Let’s write the first follow-up together and make the next four easier.</p>
+          <p className={s.price}>Game Plan Session <b>$297</b> · 90 minutes</p>
+          <div className={s.actions}>
+            <BuildAction destination="session" location="build_game_plan" className={s.button}>Book a Game Plan</BuildAction>
+            <a className={s.link} href="#sessions">Compare options ↓</a>
+          </div>
         </div>
-        <p className={styles.note}>Have the idea, but not the technical brief? That’s a useful place to start.</p>
+        <article className={s.sheet} aria-label="Example of a written Game Plan">
+          <div className={s.label}>Sample Game Plan <span>01 / 01</span></div>
+          <h2>Follow up on estimates</h2>
+          <p>Start with the oldest open estimate. Pull up the job details and the last message you sent.</p>
+          <blockquote>“Hey Sam, did you get the fence estimate I sent Tuesday? Happy to walk you through the two gate options.”</blockquote>
+          <ul><li>Check the name, date and job details.</li><li>Send it yourself and log the date.</li><li>Use the draft for the next four. Change the question to fit each job.</li></ul>
+        </article>
       </div>
-      <aside className={styles.startingPoints} aria-labelledby="starting-points-title">
-        <div className={styles.company}><Image src="/DS-Logo.svg" width={38} height={38} alt="" /><span>Disruptiv Solutions<small>Consulting &amp; implementation</small></span></div>
-        <h2 id="starting-points-title">What could we<br />make work better?</h2>
-        <ol>
-          <li><span className={styles.number} aria-hidden="true">01</span><div><h3>Automate the repeat work.</h3><p>Connect your tools and simplify research, preparation, and follow-up.</p></div></li>
-          <li><span className={styles.number} aria-hidden="true">02</span><div><h3>Build the tool you need.</h3><p>A website, client portal, or app shaped around how your business works.</p></div></li>
-          <li><span className={styles.number} aria-hidden="true">03</span><div><h3>Turn expertise into content.</h3><p>Videos, social posts, and campaign creative that give your ideas a clear form.</p></div></li>
-        </ol>
-      </aside>
     </section>
-
-    <section className={styles.work} aria-labelledby="work-title">
-      <div className={styles.sectionHeading}><div><p className={styles.eyebrow}>From one workflow to a whole platform</p><h2 id="work-title">Experience you can see.</h2></div><p>You don’t need a whole platform to get started. A useful first project can tackle one repeat task in your day.</p></div>
-      <article className={styles.workflow}>
-        <div className={styles.workflowImage}><Image src="/learn/find-leads-tracker.png" width={1920} height={1144} alt="Ian’s real opportunity tracker, with review status and a next action for each lead" sizes="(max-width: 760px) 90vw, 520px" /></div>
-        <div><p className={styles.projectType}>My own workflow / Research &amp; follow-up</p><h3>From scattered research<br />to a useful lead tracker.</h3><p>I used Gemini to research speaking opportunities, organize them in Google Sheets, and prepare outreach drafts. Each lead has a source and a next action; I check the details before contacting anyone.</p><p>That’s a practical starting point for a business project: take one repeat process, decide what AI can prepare, and keep the decisions that need you in your hands.</p><Link href="/learn/find-leads" className={styles.textLink}>See the actual workflow and prompts <span aria-hidden="true">→</span></Link></div>
+    <section id="sessions" className={s.wrap} aria-labelledby="options-title">
+      <h2 id="options-title">What do you need?</h2>
+      <article className={s.row}>
+        <div><p className={s.label}>Start here · 90 minutes</p><h3>I need a plan.</h3></div>
+        <div><p>On Google Meet, we’ll connect the tools your ChatGPT, Claude or Gemini account supports and try one task on your own work. I’ll email your written plan within two days. A week later, we’ll meet for a 15-minute tune-up.</p>
+        <details><summary>Refund and package credit</summary><p>If the session isn’t useful, I’ll refund you. If you choose a package, the $297 counts once toward your first one.</p></details></div>
+        <BuildAction destination="session" location="build_compare" className={s.link}>Book a Game Plan · $297</BuildAction>
       </article>
-      <div className={styles.projects}>
-        <article className={styles.project}>
-          <figure className={styles.projectFilm}><ProductFilm src="/films/launchbox-demo-v1.mp4" poster="/films/launchbox-poster-v1.jpg" title="LaunchBox member learning journey" /><figcaption>A recreated member journey using sample learning material in the LaunchBox interface.</figcaption></figure>
-          <div className={styles.projectCopy}><p className={styles.projectType}>My product / Community platform</p><h3>A home for people and their ideas.</h3><p>I designed and built LaunchBox, the platform that hosts my own community and several others. It brings learning, conversations, events, and AI tools together.</p><Link href="/community#the-platform" className={styles.textLink}>Meet the platform I built <span aria-hidden="true">→</span></Link></div>
-        </article>
-        <article className={styles.project}>
-          <figure className={styles.projectFilm}><ProductFilm src="/films/command-center-demo-v1.mp4" poster="/films/command-center-poster-v1.jpg" title="Command Center agent-work walkthrough" /><figcaption>Recreated interface with sample records: review an assignment, inspect its recorded result, and choose a next action.</figcaption></figure>
-          <div className={styles.projectCopy}><p className={styles.projectType}>My own operating system / Command Center</p><h3>Keep agent work connected to the business.</h3><p>I built Command Center to keep my business context, assignments, recorded results, and next actions together. Agents work through their connected tools; I can inspect what came back and decide what happens next.</p><a href="https://www.disruptiv.solutions/work#command-center" className={styles.textLink}>See how I use what I build <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article className={styles.project}>
-          <div className={styles.workspaceVisual}><Image src="/speaking/ai-for-business-workspace.webp" width={1600} height={555} alt="The AI for Business workspace Ian built, with chat and creative tools" sizes="(max-width: 760px) 90vw, 580px" /></div>
-          <div className={styles.projectCopy}><p className={styles.projectType}>Client platform / 2025</p><h3>AI for Business.</h3><p>I built this shared AI workspace solo. It brought chat, creative tools, and business context into one platform and supported more than 1,600 users.</p><Link href="/work/ai-for-business" className={styles.textLink}>See the project <span aria-hidden="true">→</span></Link></div>
-        </article>
-      </div>
-    </section>
-
-    <section className={styles.next} aria-labelledby="next-title">
-      <div><p className={styles.eyebrow}>Your next useful step</p><h2 id="next-title">Tell me what<br /><em>you want to make easier.</em></h2></div>
-      <div><p>Share what you’re working toward through Disruptiv. I’ll review your message, talk through the options with you, and agree on scope and cost before work begins.</p><BuildAction location="build_page_close_project" className={styles.primary}>Start a project with Disruptiv</BuildAction><a className={styles.email} href="mailto:ian@ianmcdonald.ai">Or email me: ian@ianmcdonald.ai</a></div>
+      <article id="check-in" className={s.row}>
+        <div><p className={s.label}>Check-In · 60 minutes</p><h3>I have a question.</h3></div>
+        <p>Already know where you’re stuck? Bring a draft for a second opinion, a workflow that needs fixing or a new task to try together.</p>
+        <BuildAction destination="checkIn" location="build_check_in" className={s.link}>Request a Check-In · $197</BuildAction>
+      </article>
+      <article id="monthly-support" className={s.row}>
+        <div><p className={s.label}>Monthly support · 2 hours</p><h3>I want ongoing help.</h3></div>
+        <div><p>Use two hours each month for calls, fixes or work I do for you. Text me between calls, get first pick of times and see what got done in a short monthly report.</p><p>Cancel anytime. Hours don’t roll over. Extra time is $197 an hour.</p></div>
+        <BuildAction destination="monthly" location="build_monthly" className={s.link}>Get support · $394/month</BuildAction>
+      </article>
+      <article id="done-for-you" className={s.row}>
+        <div><p className={s.label}>Disruptiv Solutions</p><h3>I want it built.</h3></div>
+        <div><p>I can build your website, clean up your Google profile and publish posts you approve. Or I can set up and test three repeat jobs, like sending review requests.</p><p><strong>You own everything I build.</strong> Hosting and software are separate.</p>
+        <div className={s.actions}><BuildAction destination="getSeen" location="build_get_seen" className={s.link}>Get Seen</BuildAction><BuildAction destination="timeBack" location="build_time_back" className={s.link}>Time Back</BuildAction></div></div>
+        <BuildAction destination="packages" location="build_packages" className={s.link}>Packages from $1,500</BuildAction>
+      </article>
+      <div className={s.end}><Link href="/learn/find-leads">See how I track my own leads →</Link><BuildAction location="build_custom" className={s.link}>Ask about a custom project</BuildAction></div>
     </section>
   </div>;
 }

@@ -12,6 +12,8 @@ const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
 const ALLOWED_INTERESTS = [
   'speaking-event',
+  'task-workshop',
+  'team-training',
   'corporate-workshop',
   'live-build',
   'panel',
@@ -31,6 +33,8 @@ type SpeakingInquiry = {
 
 const INTEREST_LABELS: Record<SpeakingInquiry['interest'], string> = {
   'speaking-event': 'Keynote',
+  'task-workshop': 'Hands-on TASK workshop',
+  'team-training': 'Team training',
   'corporate-workshop': 'Workshop / training',
   'live-build': 'Live build session',
   panel: 'Panel or fireside chat',

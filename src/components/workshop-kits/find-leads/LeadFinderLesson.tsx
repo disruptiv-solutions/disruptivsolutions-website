@@ -86,6 +86,7 @@ export default function LeadFinderLesson() {
           style={{ padding: "64px 24px 72px", gap: "48px" }}
         >
           <div className="y7 y0 y5" style={{ flex: "1 1 440px", gap: "22px" }}>
+            <p className="paper-tag">Learn with Ian / Lead tracker</p>
             <h1
               className="y6 y4 y1 y56 y37"
               style={{
@@ -94,7 +95,7 @@ export default function LeadFinderLesson() {
               }}
             >
               {"Find leads with AI. Then actually "}
-              <span className="z65">{"follow up."}</span>
+              <em>follow up.</em>
             </h1>
             <p
               className="y6 y38"

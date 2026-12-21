@@ -1,0 +1,186 @@
+/* The artwork has transparent edges and sits directly on the page. */
+.scene {
+  position: relative;
+  align-self: stretch;
+  container-type: size;
+}
+
+.stage {
+  display: block;
+  position: absolute;
+  width: min(101cqw, 125cqh, 1050px);
+  aspect-ratio: 5 / 4;
+  left: min(47.5%, 485px);
+  top: 50%;
+  translate: -50% -50%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+}
+
+.stage:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.stage video { display: block; width: 100%; height: 100%; pointer-events: none; }
+.stage .opening {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.stage:has(.opening) video:not([data-started]) { opacity: 0; }
+.opening img { display: block; width: 100%; height: 100%; }
+.stage video[data-started] + .opening { display: none; }
+.stage canvas {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 50%;
+  height: 75%;
+  pointer-events: none;
+}
+.stage canvas[hidden] { display: none; }
+.crane {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  max-width: none;
+  transform-origin: 0 0;
+  pointer-events: none;
+  z-index: 3;
+}
+.airspace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+.scene:has(.throwButton) .stage { cursor: pointer; }
+.tossControls {
+  position: absolute;
+  inset: auto 4% 5% 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.tossControls button {
+  pointer-events: auto;
+  color: var(--ink);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 44px;
+}
+.tossControls button:is(:hover,:focus-visible) { color: var(--red); }
+.tossControls button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.tossControls .throwButton {
+  padding-left: 38px;
+  background: url('/brand/toss/paper.webp') left center/30px 30px no-repeat;
+  font: italic 600 clamp(16px,1.4vw,21px)/1.2 "Rosario Italic",var(--display);
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+}
+.tossControls .transport {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  margin-left: auto;
+  color: #5d5048;
+}
+@media (max-width: 760px) {
+  .tossControls { inset: auto 1% 1% 6%; }
+  .tossControls .throwButton { padding-left: 30px; background-size: 24px; font-size: 15px; }
+}
+.stage video[data-cut="mirror"] {
+  mask-image: linear-gradient(to right, transparent, black 4%, black 97%, transparent),
+              linear-gradient(transparent, black 4%, black 96%, transparent);
+  mask-composite: intersect;
+}
+.stage video[data-matte] {
+  mask-image: linear-gradient(to right, transparent, black 1%, black 99%, transparent),
+              linear-gradient(transparent, black 4%, black 95%, transparent);
+  mask-composite: intersect;
+}
+
+@media (min-width: 761px) and (max-width: 1280px) {
+  .stage { left: 50%; width: min(96cqw, 125cqh); }
+}
+
+@media (max-width: 760px) {
+  .scene { width: 100%; aspect-ratio: 5 / 4; margin-top: 6px; max-height: 495px; }
+  .stage { left: 50%; width: min(100cqw, 125cqh); }
+}
+
+/* Anchor the foreground sleeves to the bottom of the hero. */
+.stage:has(video:is([data-cut="across"], [data-cut="hybrid"])) {
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  width: min(99cqw, 122cqh, 1080px);
+  translate: -50% 0;
+}
+.stage video:is([data-cut="across"], [data-cut="hybrid"])[data-matte] {
+  mask-image: linear-gradient(to right, transparent, black 3%, black 97%, transparent),
+              linear-gradient(transparent, black 4%);
+}
+
+.fold {
+  position: absolute;
+  inset: 36% 53% 7% 6%;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.fold span {
+  position: absolute;
+  top: 0;
+  left: 7%;
+  font: italic 600 clamp(16px, 3.9cqw, 32px)/1.15 "Rosario Italic",var(--display);
+  white-space: nowrap;
+  transform: rotate(-5deg);
+}
+.fold b { font-weight: inherit; }
+.tap { display: none; }
+@media (pointer: coarse) {
+  .click { display: none; }
+  .tap { display: inline; }
+}
+.fold svg {
+  position: absolute;
+  left: 38%;
+  top: 19%;
+  width: 30%;
+  color: var(--red);
+  transform: rotate(28deg);
+}
+.fold:is(:hover,:focus-visible) span { color: var(--red); }
+.fold:focus-visible { outline: 2px dashed var(--red); border-radius: 12px; }
+.tossControls[data-cut="hybrid"] { inset: auto 1.5% 2% 2%; }
+.tossControls[data-cut="hybrid"] button {
+  border-radius: 50%;
+  background-color: #f6eee4ed;
+  background-position: center;
+  width: 44px;
+  padding: 0;
+}
+
+@media (max-width:760px) {
+  .scene[data-edition="fold"] {
+    height: clamp(56.25vw, 100svh - var(--site-header-height) - 385px, 71vw);
+    margin-top: 6px;
+  }
+  .scene[data-edition="fold"] .stage {
+    width: 177.7778cqh;
+    aspect-ratio: 16 / 9;
+  }
+  .scene[data-edition="fold"] .fold { inset: 30% 55% 3% 9%; }
+  .scene[data-edition="fold"] .fold span { left: 5%; }
+  .scene[data-edition="fold"] .fold svg { left: 30%; top: 19%; width: 28%; }
+  .scene[data-edition="fold"] .tossControls { inset: 0 1.5% auto auto; }
+}

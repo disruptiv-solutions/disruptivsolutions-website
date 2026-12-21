@@ -30,7 +30,7 @@
 .hero { border-radius: 5px; margin-bottom: 9px; box-shadow: 0 3px 6px #16181a24; }
 .hero {
   position: relative; isolation: isolate; overflow: hidden;
-  background: #121519 url(/links/night.webp); padding: 24px 6%;
+  background: var(--ink) url(/links/night.webp); padding: 24px 6%;
   display: grid; justify-items: start; align-content: center; gap: 17px;
 }
 .hero strong { color: #fff3e4; font-size: clamp(33px, 9vw, 45px); width: 66%; line-height: .96; }
@@ -54,7 +54,7 @@
 .row:hover { border-color: var(--signal, #e2202a); }
 .home:hover { color: var(--graphite); }
 .social a:hover { background: #eadfd4; border-radius: 50%; }
-.hero:hover .action { background: #a6121d; }
+.hero:hover .action { background: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .hero img { animation: floatPaper 5s ease-in-out infinite; }
   @keyframes floatPaper { 50% { transform: translateY(-5px) rotate(3deg); } }
@@ -96,7 +96,7 @@
   font:700 14.4cqw/.91 var(--font-rosario),sans-serif;
   letter-spacing:-.055em; -webkit-text-stroke:.035em; margin-top:4cqw;
 }
-.advent b {color:#ff5156}
+.advent b {color:var(--signal)}
 .advent img {position:absolute;width:39%;height:auto;right:3%;top:0;filter:drop-shadow(1px 5px 4px #04181270)}
 .doors {
   position:absolute;display:grid;grid-template-columns:repeat(5,1fr);
@@ -109,10 +109,10 @@
   background:var(--paper) url(/learn/android-home/assets/brand/paper.webp) center/230px;
   background-blend-mode:multiply; color:var(--ink);clip-path:polygon(0 0,100% 1%,100% 80%,82% 100%,1% 99%);
 }
-.doors span:nth-child(even),.doors span:last-child {background-color:#db2029;color:white}
-.doors span[data-today=true] {background-color:#ffd27b;color:var(--ink);scale:1.19;rotate:-8deg;z-index:1}
+.doors span:nth-child(even),.doors span:last-child {background-color:var(--signal);color:white}
+.doors span[data-today=true] {background-color:var(--paper);color:var(--ink);outline:2px solid var(--signal);scale:1.19;rotate:-8deg;z-index:1}
 .advent .action {margin-top:auto;font-size:clamp(12px,3.7cqw,16px);padding:10px 3cqw;min-height:44px}
-.advent:hover .action {background:#b81722}
+.advent:hover .action {background:var(--ink)}
 .snow,.snow::after {position:absolute;content:'';inset:-120px 0 0;z-index:-1;pointer-events:none;
   background:radial-gradient(circle at 9px 28px,#fff9 1px,transparent 1.6px),radial-gradient(circle at 60px 80px,#fff7 .8px,transparent 1.3px);
   background-size:99px 120px}
@@ -125,7 +125,7 @@
 .rail::-webkit-scrollbar {display:none}
 .rail .hero {flex:0 0 89%;scroll-snap-align:start;gap:12px;padding:21px 5%;margin-bottom:4px}
 .rail .hero:only-child {flex-basis:100%}
-.rail .hero:focus-visible {outline-color:#ffce72;outline-offset:-4px}
+.rail .hero:focus-visible {outline-color:var(--paper);outline-offset:-4px}
 .rail .hero strong {font-size:10cqw}
 .rail .hero[data-app=ornaments] strong {font-size:8.8cqw;width:60%}
 .rail .action {font-size:clamp(12px,3.65cqw,14px);padding:10px 3cqw}
@@ -144,7 +144,7 @@
 .list > .hero .action {font-size:clamp(14px,4cqw,17px)}
 .calendarSlide {overflow:hidden;border-radius:6px;flex:0 0 89%;container-type:inline-size;scroll-snap-align:start;margin-bottom:4px}
 .calendarSlide:only-child {flex-basis:100%}
-.calendarSlide .advent:focus-visible {outline-color:#ffce72;outline-offset:-4px}
+.calendarSlide .advent:focus-visible {outline-color:var(--paper);outline-offset:-4px}
 @container (max-width:280px) {
   .advent .action svg {display:none}
 }
@@ -159,3 +159,6 @@
 .hero:is([data-app=globe],[data-app=radio],[data-app=village],[data-app=dot-by-dot]) strong {width:53%;text-wrap:balance}
 .hero:is([data-app=globe],[data-app=radio],[data-app=village],[data-app=dot-by-dot]) .description {max-width:50%}
 .hero:is([data-app=globe],[data-app=radio],[data-app=village],[data-app=dot-by-dot]) .snow {pointer-events:none;opacity:.55}
+
+.page { border-top:4px solid var(--signal); }
+.stack .motto { font: italic 600 24px/1.2 "Rosario Italic",var(--font-rosario),sans-serif; color: var(--signal); letter-spacing: -.01em; }

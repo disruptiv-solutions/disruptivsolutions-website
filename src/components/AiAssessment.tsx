@@ -9,7 +9,9 @@ import {
 } from '@/lib/assessment';
 import { trackEvent } from '@/lib/analytics';
 
-const CAL_URL = 'https://calendar.app.google/okpHPUV8TA85GBaA6';
+import { SESSION_BOOK_URL } from '@/lib/talks';
+import { LAUNCH_AND_LEARN } from '@/lib/launch-and-learn';
+
 const LAUNCHBOX_URL = 'https://launchbox.space';
 
 const INTAKE_QUESTIONS = [
@@ -148,7 +150,7 @@ export default function AiAssessment() {
   async function submitIntake() {
     trackEvent('button_click', {
       event_category: 'engagement',
-      button_name: 'book_fit_call',
+      button_name: 'book_game_plan',
       location: 'assessment_intake',
     });
     try {
@@ -163,7 +165,7 @@ export default function AiAssessment() {
       // Capture is best-effort; never block the booking.
     }
     setIntakeDone(true);
-    window.open(CAL_URL, '_blank', 'noopener,noreferrer');
+    window.open(SESSION_BOOK_URL, '_blank', 'noopener,noreferrer');
   }
 
   const intakeComplete = INTAKE_QUESTIONS.every((q) => intake[q.id]);
@@ -278,16 +280,16 @@ export default function AiAssessment() {
         <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-7 space-y-4">
           {intakeDone ? (
             <div className="text-center space-y-3">
-              <h3 className="text-2xl font-bold text-white">Opening your calendar…</h3>
+              <h3 className="text-2xl font-bold text-white">Opening Game Plan booking…</h3>
               <p className="text-gray-300">
                 If a new tab didn&apos;t open,{' '}
                 <a
-                  href={CAL_URL}
+                  href={SESSION_BOOK_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-red-400 underline underline-offset-4 hover:text-red-300"
                 >
-                  click here to grab a time
+                  choose a time for your $297 session
                 </a>
                 .
               </p>
@@ -295,9 +297,9 @@ export default function AiAssessment() {
           ) : intakeOpen ? (
             <div className="space-y-5 text-left">
               <div className="text-center">
-                <h3 className="text-2xl font-bold text-white mb-1">Last thing before we book.</h3>
+                <h3 className="text-2xl font-bold text-white mb-1">Before your Game Plan Session</h3>
                 <p className="text-gray-400 text-sm">
-                  Three quick taps so I can prep before we talk.
+                  Answer three questions, then choose a time. The 90-minute session is $297.
                 </p>
               </div>
               {INTAKE_QUESTIONS.map((q) => (
@@ -327,50 +329,37 @@ export default function AiAssessment() {
                 disabled={!intakeComplete}
                 className="w-full px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold rounded-xl hover:from-red-700 hover:to-red-800 transition-all duration-300 shadow-lg shadow-red-600/30 disabled:opacity-40 disabled:cursor-not-allowed"
               >
-                Continue to booking →
+                Continue to booking · $297 →
               </button>
             </div>
           ) : (
             <div className="text-center space-y-4">
               <h3 className="text-2xl font-bold text-white">
-                Want me to map this for your actual business?
+                Want to try one of these tasks together?
               </h3>
               <p className="text-gray-300 leading-relaxed max-w-lg mx-auto">
-                Book a free 15-minute fit call. I&apos;ve already got your snapshot, so we&apos;ll
-                spend the time on you, not the small talk.
+                In a $297 Game Plan Session, we spend 90 minutes on one task in your account. You get a written plan and a 15-minute tune-up a week later.
               </p>
-              <div className="flex flex-col sm:flex-row gap-3 justify-center pt-1">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center pt-1">
                 <button
                   type="button"
                   onClick={() => setIntakeOpen(true)}
                   className="px-8 py-4 bg-gradient-to-r from-red-600 to-red-700 text-white font-semibold rounded-xl hover:from-red-700 hover:to-red-800 transition-all duration-300 shadow-lg shadow-red-600/30 hover:shadow-red-600/60 inline-flex items-center justify-center whitespace-nowrap"
                 >
-                  Book your free 15-min call →
+                  Game Plan · $297 →
                 </button>
-                {!readout.launchbox.fit && (
-                  <a
-                    href={LAUNCHBOX_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() =>
-                      trackEvent('button_click', {
-                        event_category: 'engagement',
-                        button_name: 'see_launchbox',
-                        location: 'assessment_result',
-                      })
-                    }
-                    className="px-8 py-4 border border-white/20 text-white font-semibold rounded-xl hover:bg-white/10 transition-all duration-300 inline-flex items-center justify-center whitespace-nowrap"
-                  >
-                    Rather DIY? See LaunchBox
-                  </a>
-                )}
+                <a href={LAUNCH_AND_LEARN.meetingUrl} target="_blank" rel="noopener noreferrer"
+                  onClick={() => trackEvent('button_click', { button_name: 'launch_and_learn', location: 'assessment_result' })}
+                  className="px-5 py-4 border border-black/30 font-semibold rounded-xl inline-flex items-center justify-center">
+                  Join Launch &amp; Learn free
+                </a>
               </div>
             </div>
           )}
         </div>
 
         <p className="text-center text-sm text-gray-500">
-          Your snapshot just landed with Ian. He&apos;ll bring it to the call.
+          Your snapshot is free. You can bring a question to Launch &amp; Learn on Wednesdays at 1 PM Central.
         </p>
       </div>
     );

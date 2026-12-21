@@ -8,8 +8,9 @@ export default function PrivacyPage() {
     <>
       <section className="min-h-screen pt-24 px-6 py-12 lg:py-20 bg-black">
         <div className="max-w-4xl mx-auto">
+          <div><p className="paper-tag">Ian McDonald AI</p></div>
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-8">
-            Privacy Policy
+            Privacy <em>Policy</em>
           </h1>
           
           <div className="prose prose-invert max-w-none space-y-6 text-gray-300">

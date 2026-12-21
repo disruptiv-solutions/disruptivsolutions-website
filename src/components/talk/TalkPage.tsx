@@ -13,7 +13,7 @@ export default function TalkPage({ talk }: { talk: Talk }) {
   return <div className={styles.page}>
     <div className={styles.container}>
       <header className={styles.hero}>
-        <p className={styles.eyebrow}>ianmcdonald.ai/{talk.slug}</p>
+        <p className="paper-tag">ianmcdonald.ai/{talk.slug}</p>
         <h1>Thanks for joining me at <em>{talk.event}.</em></h1>
       </header>
 
@@ -36,8 +36,8 @@ export default function TalkPage({ talk }: { talk: Talk }) {
         <span className={styles.number}>02</span>
         <div>
           <h2 id="help-title">Want help doing this in your own business?</h2>
-          <p>Book a 90-minute AI Setup Session. One task running on its own, $297, guaranteed.</p>
-          <a className={styles.button} href={`${SESSION_BOOK_URL}?ref=${encodeURIComponent(talk.slug)}`}>Book a session <Arrow /></a>
+          <p>In a 90-minute Game Plan Session ($297), we work through one real task in your account. You get a written plan and a 15-minute tune-up a week later.</p>
+          <a className={styles.button} href={`${SESSION_BOOK_URL}?ref=${encodeURIComponent(talk.slug)}`}>Book a Game Plan Session <Arrow /></a>
         </div>
       </section>
 

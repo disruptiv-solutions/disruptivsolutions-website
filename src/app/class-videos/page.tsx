@@ -14,8 +14,9 @@ export default function ClassVideosPage() {
         <div className="max-w-5xl mx-auto px-6 py-12">
           {/* Header */}
           <div className="text-center mb-12">
+            <div><p className="paper-tag">Class recordings</p></div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-              Free AI App Building Classes
+              Free AI App <em>Building Classes</em>
             </h1>
             <p className="text-lg md:text-xl text-gray-300 max-w-3xl mx-auto">
               Watch recorded sessions from our AI app building workshops

@@ -222,15 +222,13 @@ export default function SummitKit() {
     <div className="w-full max-w-2xl pb-28 sm:pb-16">
       {/* Hero */}
       <header className="text-center">
-        <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-red-500/90">
+        <p className="paper-tag">
           Small Business Diversity &amp; Inclusion Summit
         </p>
         <h1 className="text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl">
           You just saw this live.
           <br />
-          <span className="bg-gradient-to-r from-red-400 to-rose-600 bg-clip-text text-transparent">
-            Now do it for your business.
-          </span>
+          <em>Now do it for your business.</em>
         </h1>
         <p className="mx-auto mt-5 max-w-md text-base leading-relaxed text-zinc-400 sm:text-lg">
           The exact prompts, the checklist, and the free tools from the workshop. Start with the 2-minute snapshot, then work the five steps.

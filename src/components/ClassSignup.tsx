@@ -135,8 +135,9 @@ const ClassSignup: React.FC = () => {
         <div className="max-w-4xl mx-auto">
           {/* Header */}
           <div className="text-center mb-12">
+            <div><p className="paper-tag">Learn with Ian</p></div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-4">
-              Free AI App Building Class
+              Free AI App <em>Building Class</em>
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 leading-relaxed">
               Live session on shipping your first working AI app. Free • 1 hour.

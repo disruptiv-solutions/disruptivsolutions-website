@@ -129,7 +129,7 @@ export async function subscribeToNewsletter(name: string, email: string, phone: 
   const response = await mailchimp(`/lists/${LIST_ID}/members/${hash}`, {
     method: 'PUT',
     body: JSON.stringify({ email_address: email, status_if_new: 'subscribed', status: 'subscribed',
-      merge_fields: { FNAME: name }, interests: { [GROUPS.ian]: true } }),
+      ...(name ? { merge_fields: { FNAME: name } } : {}), interests: { [GROUPS.ian]: true } }),
   });
   if (!response.ok) throw new Error('Subscription rejected');
   const member = await response.json();

@@ -1,65 +1,187 @@
-import type { Metadata } from "next";
 import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import SpeakingInquiryForm from "@/components/SpeakingInquiryForm";
-import SpeakingStickyCta from "@/components/speaking/SpeakingStickyCta";
+import InquiryForm from "@/components/home-v2/InquiryForm";
+import SpeakingHero from "./SpeakingHero";
+import sessions from "./sessions.json";
 import styles from "./Speaking.module.css";
 
+const description = "Bring Ian McDonald to your event for an interactive AI keynote, a hands-on TASK workshop or team training. Watch Ian speak and explore the lessons attendees take home.";
+
 export const metadata: Metadata = {
-  title: "Speaking & Workshops | Ian McDonald",
-  description: "Practical AI keynotes, workshops, and live builds for founders, business owners, and teams. Explore Ian’s talks, watch speaking highlights, and inquire about your event.",
-  openGraph: { title: "Speaking & Workshops | Ian McDonald", description: "Give your audience something to build on. Practical AI sessions from a founder who builds and uses the tools himself.", type: "website", images: ["/ian-stage.jpg"] },
+  title: "Speaking & Training | Ian McDonald",
+  description,
+  openGraph: { title: "Speaking & Training | Ian McDonald", description, type: "website", images: ["/ian-stage.jpg"] },
 };
 
-const CALENDAR_URL = "https://calendar.app.google/J6uMiKkf3AM4zS9MA";
-const TALKS = [
-  { number: "01", format: "Keynote / 20–30 minutes", title: "If I Can Build This, You Can Build Yours", audience: "Founder events, AI conferences, and small-business communities", outcome: "A self-taught founder’s story, working products, and live show-and-tell. Your audience leaves with a practical path from an idea to a first build." },
-  { number: "02", format: "Workshop / 45–60 minutes", title: "AI for Employers", audience: "Employer networks, chambers, workforce groups, and small teams", outcome: "Explore where AI fits in marketing, operations, and customer workflows. Leave with useful starting points your team can try in its own work." },
-  { number: "03", format: "Live build / 30 minutes", title: "From Idea to Platform — Live", audience: "Founder meetups, business communities, coaches, and consultants", outcome: "Bring an idea from the room. Ian uses LaunchBox to turn it into a platform concept, launch page, and first-invite path in front of the audience." },
+const workshops = [
+  {
+    title: "SCORE South Wisconsin", date: "December 2026 · Virtual workshop",
+    copy: "We took a weekly task, saved the instructions and looked at when to run it again.",
+    href: "/learn/task", link: "Try the TASK lesson", preview: "task",
+  },
+  {
+    title: "Harris County Precinct One", date: "June 2026 · Houston",
+    copy: "We used a real estate business to practice finding leads, checking the fit and drafting a follow-up.",
+    href: "/learn/find-leads", link: "Try the lead research lesson", preview: "leads",
+  },
+  {
+    title: "Houston Minority Supplier Development Council", date: "July 2026 · Houston",
+    copy: "Suppliers used their own business notes to draft capstone projects for the MBE Leadership Academy.",
+    href: "/learn/supplier-readiness-builder", link: "Explore the supplier workshop kit", preview: "supplier",
+  },
 ];
-const EVENTS = [
-  { title: "Grow with Google", date: "August 2026 / Virtual", copy: "Guest workshop on automating business workflows with Gemini, Gmail, Meet, Drive, and Calendar." },
-  { title: "Small & Diverse Business Inclusion Summit", date: "June 2026 / Houston", copy: "Live opportunity research and follow-up workflows for small-business owners at Commissioner Rodney Ellis’ summit." },
-  { title: "Houston AI Club", date: "May 2026 / Virtual", copy: "From AI Consumer to AI Builder: a live LaunchBox build and Q&A for 50+ attendees." },
-  { title: "AIXP Houston", date: "April 2026 / Houston", copy: "Four speaking slots, including the Founder Stories panel, sharing lessons from building LaunchBox." },
-  { title: "Orlando keynote", date: "June 2025 / 500+ attendees", copy: "Building AI products as a self-taught operator at the AI for Business Live Summit. Watch the highlights above." },
-  { title: "Jacksonville keynote", date: "March 2025 / 250+ attendees", copy: "Practical AI for founders building without a technical background." },
+
+const moreEvents = [
+  {
+    title: "Houston AI Club", date: "May and July 2026 · Lightning Lessons",
+    copy: "In May I showed how I built LaunchBox. The club invited me back in July to demonstrate how I use AI agents to draft content and manage recurring work.",
+  },
+  {
+    title: "Smart Brand System", date: "August and October 2026 · Virtual",
+    copy: "I joined Grow with Google coach Maria Elena Duron for two guest sessions. We used Gemini to turn meeting notes into follow-ups and research opportunities for a business.",
+    href: "/learn/meeting-follow-through", link: "Try the meeting follow-up lesson",
+  },
+  {
+    title: "AI for Business Live Summit", date: "June 2025 · Orlando",
+    copy: "I led the Build Your First App workshop for people who wanted to turn an idea into an app without a coding background.",
+    href: "#proof", link: "Watch the Orlando highlights",
+  },
+  {
+    title: "The AI Experience (AIXP)", date: "April 2026 · Houston",
+    copy: "I shared what I learned building LaunchBox, demonstrated coding with AI and joined the Founder Stories panel.",
+  },
+  {
+    title: "Lower Alabama AI", date: "2025 and 2026 · Community demos",
+    copy: "After a live LaunchBox demo, I came back to show how I use AI agents to put together a newsletter and plan social posts.",
+  },
+  {
+    title: "Hatch BioTech and Bessel", date: "September 2026 · Accelerator orientation",
+    copy: "I walked founders through their LaunchBox community, from posting an introduction to sharing their work with the rest of the cohort.",
+  },
+  {
+    title: "The AI Capability Collective", date: "December 2026 · Virtual workshop",
+    copy: "Teri Moten invited me to show business owners how to make a short video with AI. I built one live so they could follow along.",
+  },
+  {
+    title: "Passive Hyperfocus AI", date: "March 2026 · Guest session",
+    copy: "I shared how LaunchBox works and followed up with a participant to answer questions from the session.",
+  },
+  {
+    title: "Jacksonville", date: "March 2025 · Founder talk",
+    copy: "I talked about how founders can start building with AI without a technical background.",
+  },
 ];
+
+
+const logos = [
+  ["score", "SCORE South Wisconsin"],
+  ["precinct-one-landscape", "Harris County Precinct One"],
+  ["hmsdc-landscape", "Houston Minority Supplier Development Council"],
+  ["aixp-landscape", "The AI Experience Houston"],
+  ["houston-ai-club-landscape", "Houston AI Club"],
+];
+
+const kit = "/speaking/Ian-McDonald-Speaker-Kit.zip?v=2";
 
 export default function SpeakingPage() {
   return <div className={styles.page}>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Ian McDonald", jobTitle: "AI product builder and speaker", url: "https://www.ianmcdonald.ai/speaking", image: "https://www.ianmcdonald.ai/ian-mcdonald.png", email: "mailto:ian@ianmcdonald.ai", description: "Self-taught AI builder delivering practical keynotes, workshops, and live builds." }) }} />
-    <SpeakingStickyCta />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Person", name: "Ian McDonald", jobTitle: "AI educator, speaker and builder", url: "https://www.ianmcdonald.ai/speaking", image: "https://www.ianmcdonald.ai/ianprofessionalheadshot.webp", email: "mailto:ian@ianmcdonald.ai" }) }} />
+    <SpeakingHero />
+    <aside className={styles.logos} aria-label="Past engagements">
+      <p>Where I’ve spoken<br /> &amp; taught</p>
+      {logos.map(([file, name]) => <Image key={file} src={"/speaking/logos/" + file + ".png"} width={176} height={68} alt={name} />)}
+    </aside>
 
-    <section className={`${styles.container} ${styles.hero}`} aria-labelledby="speaking-title">
-      <div><p className={styles.eyebrow}>Speaking & workshops</p><h1 id="speaking-title">Give your audience something to <em>build on.</em></h1><p className={styles.heroCopy}>Practical AI keynotes, workshops, and live builds from someone doing the work. For founder groups, business owners, and teams ready to put the ideas into practice.</p><div className={styles.actions}><a className={styles.button} href="#book">Bring Ian to your event <span aria-hidden="true">↗</span></a><a className={styles.textLink} href="#proof">Watch Ian speak <span aria-hidden="true">↓</span></a></div><p id="fit" className={styles.location}>Based in Houston. Available to travel.</p></div>
-      <figure className={styles.portrait}><div><Image src="/speaking/ian-speaker-aixp.jpg" alt="Ian McDonald speaking at AIXP Houston" fill sizes="(max-width:760px) 100vw, 42vw" priority /></div><figcaption>AIXP Houston / April 2026</figcaption></figure>
-    </section>
-
-    <section id="talks" className={styles.talkSection} aria-labelledby="talks-title"><div className={styles.container}>
-      <header className={styles.sectionHeading}><p className={styles.eyebrow}>Choose the session</p><h2 id="talks-title">What does your room<br /><em>need next?</em></h2></header>
-      <div className={styles.talkList}>{TALKS.map(talk => <article key={talk.number} className={styles.talk}><span className={styles.number}>{talk.number}</span><div><p className={styles.format}>{talk.format}</p><h3>{talk.title}</h3><p className={styles.audience}>{talk.audience}</p><p className={styles.outcome}>{talk.outcome}</p></div></article>)}</div>
-      <details className={styles.additionalTopic}><summary>Another topic: Turn Your Expertise Into a Platform <span aria-hidden="true">+</span></summary><p>For coaches, consultants, creators, and community hosts: package what you know into a branded AI-powered experience, with a clear offer and a path to your first members.</p></details>
-      <p className={styles.sectionNote}>Tell me about your audience when you inquire. We’ll shape the session and format around the room.</p>
-    </div></section>
-
-    <section id="proof" className={`${styles.container} ${styles.proof}`} aria-labelledby="proof-title">
-      <header className={styles.sectionHeading}><p className={styles.eyebrow}>See the work behind the talk</p><h2 id="proof-title">A working builder.<br /><em>A real room.</em></h2></header>
-      <div className={styles.proofGrid}>
-        <figure className={styles.film}><video controls playsInline preload="metadata" poster="/speaking/orlando-2025-speaker-reel.jpg" aria-label="Ian McDonald’s speaker highlights from the AI for Business Live Summit in Orlando, June 2025. 3 minutes 19 seconds, with captions."><source src="/speaking/orlando-2025-speaker-reel.mp4" type="video/mp4" /></video><figcaption><strong>Watch the 3:19 speaker reel</strong><span>AI for Business Live Summit / June 2025</span></figcaption></figure>
-        <article className={styles.caseStudy}><p className={styles.eyebrow}>Builder record / 2025</p><h3>AI for Business.<br />Built solo by Ian.</h3><p>Ian built the AI for Business platform himself. The platform supported more than 1,600 users; the business it served reached $1.2M in annual recurring revenue within nine months.</p><dl className={styles.stats}><div><dt>1,600+</dt><dd>Users supported by the platform</dd></div><div><dt>$1.2M</dt><dd>Annual recurring revenue of the business the platform supported</dd></div></dl><p className={styles.caseNote}>These figures describe the 2025 AI for Business engagement.</p><Link href="/work/ai-for-business" className={styles.textLink}>See the platform case study <span aria-hidden="true">↗</span></Link></article>
+    <section className={styles.stage}>
+      <Image src="/ian-stage.jpg" alt="Ian facing the audience from the stage" fill sizes="100vw" />
+      <div>
+        <p className={styles.label}>Live on stage</p>
+        <h2>Give me a problem from your audience. I’ll show them what’s possible.</h2>
+        <p>What did you have to type twice this week? I’ll take an answer from the room, share my screen and try it with AI. You’ll see what I change when the first draft misses the mark.</p>
       </div>
-      <blockquote className={styles.quote}><p>“I enjoyed your speech, the hands-on coding presentation, your honesty and humble attitude, and your drive.”</p><footer><strong>Monika Mielnik</strong><span>Director, UX/UI Design & Development<br />AIXP Houston</span></footer></blockquote>
     </section>
 
-    <section id="stage" className={styles.record} aria-labelledby="stage-title"><div className={styles.container}>
-      <header className={styles.recordHeading}><div><p className={styles.eyebrow}>Selected speaking record</p><h2 id="stage-title">Different rooms.<br /><em>Practical AI.</em></h2></div><p>Keynotes, hands-on workshops, and live builds for business and founder audiences.</p></header>
-      <ul className={styles.events}>{EVENTS.map(event => <li key={event.title}><span>{event.date}</span><h3>{event.title}</h3><p>{event.copy}</p></li>)}</ul>
-    </div></section>
+    <section id="talks" className={styles.section}>
+      <p className={styles.label}>Keynotes, workshops &amp; training</p>
+      <h2>What fits your <span className="accent">room?</span></h2>
+      <div className={styles.talks}>
+        {sessions.map(({format, duration, title, outcome}, index) =>
+          <article key={title} id={index === 2 ? "training" : undefined}>
+            <p className={styles.label}>{format}</p>
+            <h3>{title}</h3>
+            <p>{outcome}</p>
+            {index === 2 ? <details>
+              <summary>{duration}</summary>
+              <p><b>Half day.</b> Practice one task and save the instructions.</p>
+              <p><b>Full day.</b> Test different examples and decide what needs a human check.</p>
+              <p><b>Multiple days.</b> Try it between sessions, fix what breaks and write a team guide.</p>
+            </details> : <strong>{duration}</strong>}
+          </article>
+        )}
+      </div>
+      <a className={styles.button} href="#book">Plan a session ↓</a>
+    </section>
 
-    <section id="book" className={`${styles.container} ${styles.booking}`} aria-labelledby="book-heading">
-      <div><p className={styles.eyebrow}>Plan your session</p><h2 id="book-heading">Bring Ian<br /><em>to your event.</em></h2><p className={styles.bookingCopy}>Share your event date, audience, and the session you have in mind. I’ll reply personally within a day or two to discuss fit, availability, and fees.</p><a href={CALENDAR_URL} target="_blank" rel="noopener noreferrer" className={styles.textLink}>Check my calendar <span aria-hidden="true">↗</span></a><a className={styles.email} href="mailto:ian@ianmcdonald.ai">ian@ianmcdonald.ai</a></div>
-      <div className={styles.formPanel}><SpeakingInquiryForm /></div>
+    <section className={styles.organizers}>
+      <div className={styles.section}>
+        <div>
+          <p className={styles.label}>For organizers</p>
+          <h2>I’ll help you make it a great event.</h2>
+          <a className={styles.textLink} href={kit} download>Download my speaker kit ↓</a>
+          <p className={styles.kit}>One-sheet, bio, session descriptions and headshot</p>
+        </div>
+        <dl>
+          <dt>Before the event</dt>
+          <dd>We’ll pick an example your audience will recognize. I’ll send you copy for the invitation and a short list of what to bring.</dd>
+          <dt>In the room</dt>
+          <dd>I’ll walk through each step so beginners can follow along. I’ll bring a prepared example in case the Wi-Fi lets us down.</dd>
+          <dt>Afterward</dt>
+          <dd>You’ll have one link to share with everyone. The free lesson page gives them the steps and prompts to try again at work.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="stage" className={styles.record}>
+      <p className={styles.label}>Past workshops</p>
+      <h2>See what people took home.</h2>
+      <div className={styles.examples}>
+        {workshops.map(event => <article key={event.title}>
+          <Image src={"/speaking/" + event.preview + "-lesson.png"} width={1040} height={658} alt="" sizes="(max-width:560px) 88vw, 31vw" />
+          <h3>{event.title}</h3>
+          <p>{event.copy}</p>
+          <Link className={styles.textLink} href={event.href}>{event.link} ↗</Link>
+        </article>)}
+      </div>
+      <details>
+        <summary>More past sessions <span aria-hidden="true">+</span></summary>
+        <ul className={styles.events}>
+          {moreEvents.map(event => <li key={event.title}>
+            <span>{event.date}</span>
+            <h3>{event.title}</h3>
+            <p>{event.copy}</p>
+            {event.href && <Link className={styles.textLink} href={event.href}>{event.link} ↗</Link>}
+          </li>)}
+        </ul>
+      </details>
+    </section>
+
+    <figure className={styles.quote}>
+      <Image src="/speaking/ian-speaker-aixp.jpg" width={960} height={640} alt="Ian speaking at The AI Experience Houston" sizes="(max-width:760px) 100vw, 40vw" />
+      <div>
+        <blockquote>“I enjoyed your speech, the hands-on coding presentation, your honesty and humble attitude, and your drive.”</blockquote>
+        <figcaption>Monika Mielnik · Director, UX/UI Design &amp; Development, AIXP Houston</figcaption>
+      </div>
+    </figure>
+
+    <section id="book" className={styles.booking} aria-labelledby="book-heading">
+      <div>
+        <p className={styles.label}>Houston, TX · In person or online</p>
+        <h2 id="book-heading">What would you love your audience to walk away knowing how to do?</h2>
+        <p>Tell me who’s coming, when you’re meeting and what you’d like them to learn. I’ll reply personally within a day or two with a format, availability and fees.</p>
+        <a className={styles.textLink} href="mailto:ian@ianmcdonald.ai">ian@ianmcdonald.ai ↗</a>
+      </div>
+      <div className={styles.formPanel}><InquiryForm location="speaking_page" /></div>
     </section>
   </div>;
 }

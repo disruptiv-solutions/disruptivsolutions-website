@@ -91,7 +91,7 @@ export default function Bio({ initialDay }: { initialDay: number }) {
   return <div className={s.page}>
     <div className={s.stack}>
       <header className={s.profile}>
-        <h1><Image src="/links/wordmark.png" alt="Ian McDonald AI" width={1000} height={600} unoptimized priority /></h1>
+        <h1><Link href="/" aria-label="Ian McDonald AI home"><Image src="/links/wordmark.png" alt="Ian McDonald AI" width={1000} height={600} unoptimized priority /></Link></h1>
         <Image className={s.portrait} src="/card/assets/ian-portrait.webp" alt="" width={100} height={100} priority />
       </header>
       <p className={s.motto}>Build. Learn. Share.</p>

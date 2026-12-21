@@ -192,9 +192,8 @@ export default function FeedbackPage() {
             <form onSubmit={handleSubmit} className="space-y-8">
               {/* Header */}
               <div className="space-y-3 text-center">
-                <h1 className="text-4xl md:text-5xl font-bold text-white flex items-center justify-center gap-3">
-                  📋 Workshop Feedback
-                </h1>
+                <p className="paper-tag">Learn with Ian</p>
+                <h1>Workshop <em>Feedback</em></h1>
                 <p className="text-lg text-gray-400">5 quick questions - 2 minutes max</p>
               </div>
 

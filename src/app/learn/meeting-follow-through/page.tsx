@@ -20,7 +20,7 @@ export default function MeetingFollowThroughPage() {
     <Link href="/learn" className={styles.back}>← All lessons</Link>
     <header className={styles.hero}>
       <div>
-        <p className={styles.eyebrow}>Learn with Ian / conversations into action</p>
+        <p className="paper-tag">Learn with Ian / Follow-through</p>
         <h1>Good meeting.<br /><em>Now follow through.</em></h1>
         <p className={styles.dek}>Turn a discovery call into a proposal, a personal follow-up, and a clear next appointment—with Gemini helping you prepare each step.</p>
         <div className={styles.heroLinks}><a className={styles.primaryLink} href="#watch">Watch the demo <span aria-hidden="true">↗</span></a><a href="#steps">Get the six steps & prompts ↓</a></div>

@@ -414,7 +414,7 @@ export default function SupplierReadinessBuilder() {
   }
 
   return (
-    <div className="relative z-10 min-h-[calc(100dvh-4rem)] overflow-x-hidden pt-16 lg:pt-16">
+    <div className="supplier-workshop relative z-10 min-h-[calc(100dvh-4rem)] overflow-x-hidden">
       <div className="grid min-h-[calc(100dvh-4rem)] min-w-0 lg:grid-cols-[250px_minmax(0,1fr)_330px]">
         <aside className="hidden border-b border-[#0B0F14]/10 bg-[#0B0F14] p-5 text-white shadow-2xl shadow-[#0B0F14]/20 lg:fixed lg:right-0 lg:top-16 lg:z-20 lg:flex lg:flex-col lg:h-[calc(100dvh-64px)] lg:w-[330px] lg:border-b-0 lg:border-l lg:border-[#0B0F14]">
           <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
@@ -446,11 +446,9 @@ export default function SupplierReadinessBuilder() {
 
               {/* Title */}
               <div>
-                <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#F7F1E8]/45">
-                  Workshop kit
-                </p>
+                <p className="paper-tag">Workshop kit</p>
                 <h1 className="mt-1.5 text-2xl font-black leading-tight text-white">
-                  AI Supplier Readiness Builder
+                  AI Supplier <em>Readiness Builder</em>
                 </h1>
               </div>
 
@@ -932,7 +930,7 @@ export default function SupplierReadinessBuilder() {
                       </div>
                     </div>
 
-                    <div className="mx-auto grid max-w-[1020px] flex-1 items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(345px,0.7fr)] xl:max-w-[1080px]">
+                    <div className="mx-auto grid max-w-[1020px] flex-1 items-center gap-8 min-[1220px]:grid-cols-[minmax(0,1fr)_minmax(210px,0.62fr)] xl:max-w-[1080px]">
                       <div className="max-w-[660px]">
                         <div className="flex items-center gap-3">
                           <span className="h-px w-10 bg-[#FF7A2F]/70" />
@@ -940,7 +938,7 @@ export default function SupplierReadinessBuilder() {
                             AI for Supplier Readiness
                           </p>
                         </div>
-                        <h2 className="mt-5 font-serif text-[clamp(4.05rem,4.9vw,5.6rem)] font-bold leading-[0.93] tracking-tight text-[#0B0F14]">
+                        <h2 className="mt-5 font-serif text-[clamp(2.45rem,3.3vw,4.6rem)] font-bold leading-[0.93] tracking-tight text-[#0B0F14]">
                           Turn your growth plan into a working{' '}
                           <span className="relative inline-block whitespace-nowrap text-[#FF7A2F]">
                             AI system.
@@ -960,13 +958,13 @@ export default function SupplierReadinessBuilder() {
                             </svg>
                           </span>
                         </h2>
-                        <p className="mt-6 max-w-[640px] text-[1.35rem] leading-relaxed text-[#667085]">
+                        <p className="mt-6 max-w-[640px] text-[1.125rem] leading-relaxed text-[#667085]">
                           Practical AI you can put to work today. Over the next hour we build a real,
                           reusable system together, and you walk out with draft Capstone assets.
                         </p>
                       </div>
 
-                      <div className="justify-self-center rounded-[2rem] border border-[#E7D8C6] bg-white/78 p-5 text-center shadow-[0_34px_90px_-62px_rgba(11,15,20,0.6)] backdrop-blur">
+                      <div className="w-full max-w-[300px] justify-self-center rounded-[2rem] border border-[#E7D8C6] bg-white/78 p-5 text-center shadow-[0_34px_90px_-62px_rgba(11,15,20,0.6)] backdrop-blur">
                         <p className="text-sm font-black uppercase tracking-[0.3em] text-[#FF7A2F]">
                           Scan to join
                         </p>
@@ -976,12 +974,12 @@ export default function SupplierReadinessBuilder() {
                           width={600}
                           height={600}
                           priority
-                          className="mt-4 h-[clamp(260px,21.5vw,325px)] w-[clamp(260px,21.5vw,325px)] rounded-2xl"
+                          className="mt-4 aspect-square w-full h-auto rounded-2xl"
                         />
                         <p className="mt-5 text-2xl font-black leading-tight text-[#0B0F14]">
                           Open it on your device
                         </p>
-                        <p className="mt-2 text-xl font-black text-[#FF7A2F]">ianmcdonald.ai/hmsdc</p>
+                        <p className="mt-2 text-[clamp(0.8rem,1.08vw,1.15rem)] font-bold text-[#FF7A2F]">ianmcdonald.ai/hmsdc</p>
                       </div>
                     </div>
 

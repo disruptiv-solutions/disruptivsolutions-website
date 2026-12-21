@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Resend } from 'resend';
 import { initFirebaseAdmin } from '@/lib/firebase-admin';
+import { LAUNCH_AND_LEARN } from '@/lib/launch-and-learn';
 import { QUESTIONS } from '@/lib/assessment';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +16,7 @@ const OPENROUTER_MODEL = 'deepseek/deepseek-v4-flash';
 const RESEND_API_KEY = process.env.RESEND_API_KEY ?? '';
 const RESEND_FROM = process.env.RESEND_FROM ?? 'Ian McDonald <ian@ianmcdonald.ai>';
 const ALERT_TO = process.env.ALERT_EMAIL ?? 'ian@ianmcdonald.ai';
-const BOOKING_URL = 'https://calendar.app.google/okpHPUV8TA85GBaA6';
+const BOOKING_URL = 'https://www.ianmcdonald.ai/build';
 const resend = RESEND_API_KEY ? new Resend(RESEND_API_KEY) : null;
 
 type Contact = { firstName: string; email: string; business: string };
@@ -190,8 +191,8 @@ function prospectEmail(firstName: string, readout: EmailReadout, aiSnapshot: str
     ${aiSnapshot ? `<div style="border-left:3px solid #dc2626;padding:0 0 0 16px;margin:0 0 20px">${snapshotParagraphs(aiSnapshot)}</div>` : ''}
     ${oppHtml ? `<p style="color:#111827;font-weight:700;margin:0 0 8px">Where AI pays off fastest for you:</p><table style="width:100%;margin:0 0 16px">${oppHtml}</table>` : ''}
     ${readout.quickWin ? `<div style="background:#fef2f2;border-radius:10px;padding:14px 16px;margin:0 0 24px"><strong style="color:#dc2626">Your quick win:</strong> <span style="color:#374151">${esc(readout.quickWin)}</span></div>` : ''}
-    <a href="${BOOKING_URL}" style="display:inline-block;background:#dc2626;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px">Book your free 15-minute call</a>
-    <p style="color:#6b7280;font-size:14px;line-height:1.6;margin:24px 0 0">If you want a hand putting any of this to work in your business, that is exactly what I do. Grab a time above and I will already have your snapshot.</p>
+    <a href="${BOOKING_URL}" style="display:inline-block;background:#dc2626;color:#fff;text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px">See one-on-one sessions</a>
+    <p style="color:#6b7280;font-size:14px;line-height:1.6;margin:24px 0 0">Want to try one task together? My 90-minute Game Plan Session is $297. You can also bring a question to <a href="${LAUNCH_AND_LEARN.meetingUrl}">Launch &amp; Learn</a> for free on Wednesdays at 1 PM Central.</p>
     <p style="color:#111827;margin:20px 0 0">Ian McDonald<br><span style="color:#6b7280">Disruptiv Solutions</span></p>
   </div>`;
 }

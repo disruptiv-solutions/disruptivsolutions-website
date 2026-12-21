@@ -112,7 +112,7 @@ export default function IntakePage() {
         className="pointer-events-none fixed left-1/2 top-0 h-[400px] w-[min(100vw,900px)] -translate-x-1/2 rounded-full bg-red-600/10 blur-[120px]"
       />
 
-      <div className="relative z-10 mx-auto max-w-2xl px-5 py-16 sm:px-6 lg:py-24">
+      <div className="utility-sheet relative z-10 mx-auto max-w-2xl">
         {done ? (
           <div className="rounded-2xl border border-red-500/30 bg-gradient-to-b from-red-600/10 to-transparent p-8 text-center">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.3em] text-red-400">
@@ -135,14 +135,12 @@ export default function IntakePage() {
         ) : (
           <>
             <div className="mb-10">
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-red-500/90">
+              <p className="paper-tag">
                 Before we talk
               </p>
               <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
                 A few questions so our time is all{' '}
-                <span className="bg-gradient-to-r from-red-400 to-rose-600 bg-clip-text text-transparent">
-                  building
-                </span>
+                <em>building</em>
                 .
               </h1>
               <p className="mt-4 leading-relaxed text-zinc-400">

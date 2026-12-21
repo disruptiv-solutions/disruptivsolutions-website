@@ -30,7 +30,7 @@ const SpeakingStickyCta = () => {
         href="#book"
         className="flex h-12 w-full items-center justify-center rounded-xl bg-gradient-to-r from-red-600 to-red-700 text-base font-semibold text-white shadow-lg shadow-red-600/25 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-400"
       >
-        Book Ian for your event
+        Ask about a talk or training
       </a>
     </div>
   );

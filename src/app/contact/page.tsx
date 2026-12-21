@@ -1,3 +1,4 @@
+import { MiniPrint } from '@/components/site/PageLead';
 import type { Metadata } from "next";
 import Link from "next/link";
 import ProjectInquiryForm from "@/components/workshop-kits/find-leads/ProjectInquiryForm";
@@ -21,15 +22,20 @@ export default function ContactPage() {
     <section className={styles.page} aria-labelledby="contact-title">
       <div className={styles.layout}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Work with Ian</p>
+          <p className="paper-tag">Work with Ian</p>
           <h1 id="contact-title">Contact <em>Ian.</em></h1>
-          <p className={styles.lead}>What would you like to make possible?</p>
-          <p className={styles.copy}>AI training for your team. A workflow or automation that saves you time. Social media content that brings your ideas to life.</p>
-          <p className={styles.copy}>Tell me what you have in mind—even if you’re still figuring it out.</p>
+          <p className={styles.lead}>What can I help you with?</p>
+          <nav className={styles.paths} aria-label="Choose what you need">
+            <Link href="/speaking#book">Plan a talk or team workshop <span>↗</span></Link>
+            <Link href="/build">Get one-on-one help <span>↗</span></Link>
+            <a href="https://www.disruptiv.solutions/contact">Have something built <span>↗</span></a>
+          </nav>
+          <p className={styles.copy}>Something else? Send me a note here.</p>
           <div className={styles.direct}>
             <p>Prefer email?</p>
             <a href="mailto:ian@ianmcdonald.ai">ian@ianmcdonald.ai <span aria-hidden="true">↗</span></a>
           </div>
+          <MiniPrint kind="contact" />
         </header>
 
         <div className={styles.form} id="project-inquiry">
@@ -43,11 +49,7 @@ export default function ContactPage() {
               <li key={name}><a href={url} target="_blank" rel="noopener noreferrer">{name}<span aria-hidden="true">↗</span></a></li>
             ))}</ul>
           </div>
-          <div className={styles.speaking}>
-            <h2>Planning an event?</h2>
-            <p>For a keynote, workshop, or live build, share your audience and event details.</p>
-            <Link href="/speaking#book">Book Ian to speak <span aria-hidden="true">↗</span></Link>
-          </div>
+
         </aside>
       </div>
     </section>

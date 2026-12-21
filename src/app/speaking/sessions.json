@@ -1,0 +1,20 @@
+[
+  {
+    "format": "Interactive keynote",
+    "duration": "20–30 minutes",
+    "title": "What’s Possible With What You Already Have?",
+    "outcome": "Someone in the audience brings a problem. I work through it live, then everyone picks one thing to try with the tools they already have."
+  },
+  {
+    "format": "Hands-on workshop",
+    "duration": "45–60 minutes",
+    "title": "Stop Repeating Yourself",
+    "outcome": "Bring a task you do every week. We’ll use my TASK method to write instructions for AI, test them on a second example and save what works."
+  },
+  {
+    "format": "Team training",
+    "duration": "Half day to multiple days",
+    "title": "AI for Your Team",
+    "outcome": "We’ll practice a job your team shares, like following up after a customer call. You’ll leave with reusable instructions and a checklist for reviewing the result."
+  }
+]

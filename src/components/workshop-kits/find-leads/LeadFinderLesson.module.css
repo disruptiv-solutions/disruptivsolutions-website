@@ -1,22 +1,22 @@
 /* Migrated lesson styles, scoped to preserve the main site's shared design. */
 .lesson { min-width: 0; }
 .lesson :global(.kit-breadcrumb) { max-width: 1160px; margin: 0 auto; padding: 28px 24px 0; display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; font-size: 13px; }
-.lesson :global(.kit-breadcrumb a) { font-weight: 600; text-decoration: underline; }
-.lesson :global(.kit-breadcrumb span) { color: #5b5653; }
+.lesson :global(.kit-breadcrumb a) { font-weight: 600; text-decoration: none; }
+.lesson :global(.kit-breadcrumb span) { color: var(--site-muted); }
 .lesson :global(a) {
-  color: #96141a;
+  color: var(--site-red);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 .lesson :global(a:hover) {
-  color: #e2202a;
+  color: var(--site-red);
 }
 .lesson :global(::selection) {
-  background: #e2202a;
+  background: var(--site-red);
   color: #f8f4ef;
 }
 .lesson :global(:focus-visible) {
-  outline: 2px solid #e2202a;
+  outline: 2px solid var(--site-red);
   outline-offset: 3px;
   border-radius: 6px;
 }
@@ -63,7 +63,7 @@
   border: 1px solid #ddd7cb;
 }
 .lesson :global(.y11) {
-  color: #16181a;
+  color: var(--site-ink);
 }
 .lesson :global(.y12) {
   max-width: 1160px;
@@ -78,7 +78,7 @@
   fill: none;
 }
 .lesson :global(.y16) {
-  stroke: #5b5653;
+  stroke: var(--site-muted);
 }
 .lesson :global(.y17) {
   stroke-width: 2;
@@ -99,7 +99,7 @@
   font-size: 15px;
 }
 .lesson :global(.y23) {
-  background: #16181a;
+  background: var(--site-ink);
 }
 .lesson :global(.y24) {
   background: #f8f4ef;
@@ -185,7 +185,7 @@
   font-size: 14px;
 }
 .lesson :global(.y51) {
-  color: #96141a;
+  color: var(--site-red);
 }
 .lesson :global(.y52) {
   font-size: 17px;
@@ -293,11 +293,11 @@
   color: #f8f4ef;
 }
 .lesson :global(.z7) {
-  color: #96141a;
+  color: var(--site-red);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .lesson :global(.z8) {
-  color: #16181a;
+  color: var(--site-ink);
   text-decoration: none;
 }
 .lesson :global(.z9) {
@@ -308,12 +308,12 @@
   font-size: 40px;
   font-weight: 600;
   line-height: 1;
-  color: #e2202a;
+  color: var(--site-red);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .lesson :global(.z10) {
   font-size: 15px;
-  color: #5b5653;
+  color: var(--site-muted);
 }
 .lesson :global(.z11) {
   margin: 0;
@@ -358,8 +358,8 @@
 }
 .lesson :global(.z15) {
   font-size: 14px;
-  font-weight: 750;
-  color: #fb8078;
+  font-weight: 600;
+  color: var(--site-red);
 }
 .lesson :global(.z16) {
   display: flex;
@@ -386,7 +386,7 @@
 }
 .lesson :global(.z18) {
   stroke: none;
-  fill: #5b5653;
+  fill: var(--site-muted);
   fill: context-stroke;
 }
 .lesson :global(.z19) {
@@ -404,7 +404,7 @@
 .lesson :global(.z21) {
   flex: 1 1 380px;
   min-width: 0;
-  background: #16181a;
+  background: var(--site-ink);
   color: #f8f4ef;
   border-radius: 14px;
   padding: 22px 24px;
@@ -433,7 +433,7 @@
     sans-serif;
   font-size: 22px;
   font-weight: 600;
-  color: #e2202a;
+  color: var(--site-red);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .lesson :global(.z25) {
@@ -456,7 +456,7 @@
   border: 1px dashed #b8afa4;
   border-radius: 8px;
   padding: 8px 10px;
-  color: #96141a;
+  color: var(--site-red);
 }
 .lesson :global(.z29) {
   display: flex;
@@ -467,9 +467,9 @@
   min-height: 32px;
 }
 .lesson :global(.z30) {
-  background: #16181a;
+  background: var(--site-ink);
   color: #f8f4ef;
-  border: 1px solid #16181a;
+  border: 1px solid var(--site-ink);
   border-radius: 8px;
   padding: 8px 10px;
   font-weight: 600;
@@ -507,7 +507,7 @@
   gap: 6px;
 }
 .lesson :global(.z35) {
-  border-bottom: 2px solid #f64f45;
+  border-bottom: 2px solid var(--site-red);
   padding-bottom: 2px;
 }
 .lesson :global(.z36) {
@@ -545,10 +545,10 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #f64f45;
-  color: #16181a;
+  background: var(--site-red);
+  color: var(--site-ink);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1;
   vertical-align: 2px;
   margin-right: 5px;
@@ -557,7 +557,7 @@
   font-weight: 600;
 }
 .lesson :global(.z44) {
-  color: #f64f45;
+  color: var(--site-red);
   font-variant-numeric: lining-nums tabular-nums;
 }
 .lesson :global(.z45) {
@@ -568,9 +568,9 @@
   height: 20px;
   border-radius: 50%;
   background: #f4d638;
-  color: #16181a;
+  color: var(--site-ink);
   font-size: 12px;
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1;
   vertical-align: 2px;
   margin-right: 5px;
@@ -580,7 +580,7 @@
   font-weight: 600;
 }
 .lesson :global(.z47) {
-  color: #f64f45;
+  color: var(--site-red);
 }
 .lesson :global(.z48) {
   padding: 10px 12px;
@@ -630,7 +630,7 @@
   background: #c9bfb2;
 }
 .lesson :global(.z56) {
-  background: #16181a;
+  background: var(--site-ink);
   color: #f8f4ef;
 }
 .lesson :global(.z57) {
@@ -644,12 +644,12 @@
   font-weight: 700;
 }
 .lesson :global(.z59) {
-  color: #5b5653;
+  color: var(--site-muted);
   text-decoration: line-through;
-  text-decoration-color: #e2202a;
+  text-decoration-color: var(--site-red);
 }
 .lesson :global(.z60) {
-  color: #16181a;
+  color: var(--site-ink);
   font-size: 15px;
   font-weight: 600;
 }
@@ -671,31 +671,31 @@
 }
 .lesson :global(.z64) {
   padding: 13px 14px;
-  font-weight: 750;
-  background: #c81c24;
+  font-weight: 600;
+  background: var(--site-red);
 }
 .lesson :global(.z65) {
-  color: #e2202a;
+  color: var(--site-red);
 }
 .lesson :global(a) {
-  color: #96141a;
+  color: var(--site-red);
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
 }
 .lesson :global(a:hover) {
-  color: #e2202a;
+  color: var(--site-red);
 }
 .lesson :global(::selection) {
-  background: #e2202a;
+  background: var(--site-red);
   color: #f8f4ef;
 }
 .lesson :global(:focus-visible) {
-  outline: 2px solid #e2202a;
+  outline: 2px solid var(--site-red);
   outline-offset: 3px;
   border-radius: 6px;
 }
 .lesson :global(input[type="checkbox"]) {
-  accent-color: #f64f45;
+  accent-color: var(--site-red);
   width: 20px;
   height: 20px;
   margin: 0;
@@ -826,9 +826,9 @@
     color 160ms ease-out;
 }
 .lesson :global(.cp-done) {
-  background: #f64f45 !important;
-  color: #16181a !important;
-  border-color: #f64f45 !important;
+  background: var(--site-red) !important;
+  color: var(--site-ink) !important;
+  border-color: var(--site-red) !important;
   animation: cppop 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 @keyframes cppop {
@@ -845,7 +845,7 @@
   width: 22px !important;
   height: 22px !important;
   margin: 0;
-  border: 2px solid #f64f45;
+  border: 2px solid var(--site-red);
   border-radius: 6px;
   background: transparent;
   cursor: pointer;
@@ -853,7 +853,7 @@
   display: block;
 }
 .lesson :global(.ckbox:checked) {
-  background: #f64f45;
+  background: var(--site-red);
 }
 .lesson :global(.ck path) {
   stroke-dasharray: 18;
@@ -904,7 +904,7 @@
 }
 .lesson :global(.lg-on) {
   background: #2e3034 !important;
-  border-color: #5b5653 !important;
+  border-color: var(--site-muted) !important;
 }
 @media (prefers-reduced-motion: reduce) {
   .lesson :global(.cp),
@@ -958,7 +958,7 @@
   border: 1px solid #dfdedb;
   border-radius: 16px;
   background: #fff;
-  color: #16181a;
+  color: var(--site-ink);
   text-decoration: none;
   transition: border-color 160ms ease, box-shadow 160ms ease;
 }
@@ -967,7 +967,7 @@
   box-shadow: 0 3px 14px #16181a0a;
 }
 .lesson :global(.lesson-tool:focus-visible) {
-  outline: 3px solid #e2202a;
+  outline: 3px solid var(--site-red);
   outline-offset: 4px;
 }
 .lesson :global(.lesson-tool-icon) {
@@ -998,7 +998,7 @@
 .lesson :global(.lesson-tool-role) {
   display: block;
   margin-top: 3px;
-  color: #5b5653;
+  color: var(--site-muted);
   font-size: 12px;
   font-weight: 600;
 }
@@ -1006,7 +1006,7 @@
   margin: 9px 0 0;
   max-width: 45ch;
   font-size: 15px;
-  color: #5b5653;
+  color: var(--site-muted);
 }
 .lesson :global(.lesson-tool-provider) {
   display: block;
@@ -1025,13 +1025,13 @@
   align-items: baseline;
   gap: 6px 10px;
   margin: 18px 0 0;
-  color: #5b5653;
+  color: var(--site-muted);
   font-size: 13px;
 }
 .lesson :global(.lesson-tools-connection > span:first-child) {
   margin-right: 4px;
   font-weight: 600;
-  color: #16181a;
+  color: var(--site-ink);
 }
 @media (max-width: 600px) {
   .lesson :global(.lesson-tools-list) {
@@ -1073,7 +1073,7 @@
 }
 .lesson :global(.lesson-video-heading span) {
   font-size: 13px;
-  color: #5b5653;
+  color: var(--site-muted);
   white-space: nowrap;
 }
 .lesson :global(.lesson-video-player) {
@@ -1081,19 +1081,19 @@
   width: 100%;
   height: auto;
   aspect-ratio: 16 / 9;
-  background: #16181a;
-  border: 1px solid #16181a;
+  background: var(--site-ink);
+  border: 1px solid var(--site-ink);
   border-radius: 12px;
 }
 .lesson :global(.lesson-video-player:focus-visible) {
-  outline: 3px solid #e2202a;
+  outline: 3px solid var(--site-red);
   outline-offset: 4px;
 }
 .lesson :global(.lesson-video figcaption) {
   margin-top: 12px;
   font-size: 13px;
   line-height: 1.6;
-  color: #5b5653;
+  color: var(--site-muted);
 }
 .lesson :global(*),
 .lesson :global(*::before),
@@ -1146,7 +1146,7 @@
 }
 .lesson :global(.resource-contact) {
   padding: 20px 22px;
-  border-left: 4px solid #e2202a;
+  border-left: 4px solid var(--site-red);
   background: #f8f4ef;
   border-radius: 0 14px 14px 0;
   width: 100%;
@@ -1157,7 +1157,7 @@
   line-height: 1.55;
 }
 .lesson :global(.resource-contact .resource-contact-label) {
-  font-weight: 700;
+  font-weight: 600;
   font-size: 16px;
   margin-bottom: 6px;
 }
@@ -1172,14 +1172,14 @@
   margin: 14px 0 16px;
   padding: 12px 16px;
   color: #fff;
-  background: #b90e18;
+  background: var(--site-red);
   border-radius: 6px;
   font-size: 14px;
   font-weight: 700;
   text-decoration: none;
 }
 .lesson :global(.resource-inquiry-link:hover) {
-  background: #96141a;
+  background: var(--site-ink);
   color: #fff;
 }
 .lesson :global(.resource-email) {
@@ -1213,7 +1213,7 @@
   flex: 1 1 100%;
   margin: 0;
   padding: 18px 20px;
-  border-left: 3px solid #96141a;
+  border-left: 3px solid var(--site-red);
   background: #f8f4ef;
   color: #3f3b38;
   font-size: 14px;
@@ -1240,7 +1240,7 @@
   min-height: 44px;
   color: #f8f4ef;
   text-align: left;
-  border: 1px solid #5b5653;
+  border: 1px solid var(--site-muted);
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
@@ -1268,12 +1268,12 @@
   border-radius: 14px;
 }
 .lesson :global(.resource-draft summary) {
-  color: #96141a;
+  color: var(--site-red);
 }
 .lesson :global(.resource-draft blockquote) {
   margin: 20px 0;
   padding-left: 20px;
-  border-left: 3px solid #e2202a;
+  border-left: 3px solid var(--site-red);
   max-width: 72ch;
 }
 .lesson :global(.resource-closing-cta) {
@@ -1324,14 +1324,14 @@
 }
 @media (prefers-reduced-motion: reduce) {
 }
-.readiness { max-width: 1112px; margin: 0 auto 40px; padding: 28px 30px; border: 1px solid #bdb5aa; border-top: 4px solid #b61923; background: #faf5ed; display: grid; grid-template-columns: .85fr 1.2fr; gap: 40px; }
-.readiness .readinessLabel { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #96141a; margin: 0 0 13px; }
+.readiness { max-width: 1112px; margin: 0 auto 40px; padding: 28px 30px; border: 1px solid #bdb5aa; border-top: 4px solid var(--site-red); background: #faf5ed; display: grid; grid-template-columns: .85fr 1.2fr; gap: 40px; }
+.readiness .readinessLabel { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--site-red); margin: 0 0 13px; }
 .readiness h2 { font-size: clamp(28px,3vw,38px); line-height: 1.1; margin: 0; }
-.readiness p { font-size: 13px; line-height: 1.8; margin: 17px 0 0; color: #5b5653; }
+.readiness p { font-size: 13px; line-height: 1.8; margin: 17px 0 0; color: var(--site-muted); }
 .readiness dl { margin: 0; }
 .readiness dl > div { display: grid; grid-template-columns: 58px 1fr; gap: 17px; padding: 12px 0; border-bottom: 1px solid #ddd7cb; }
 .readiness dl > div:first-child { padding-top: 0; }
-.readiness dt { font-size: 12px; font-weight: 700; color: #96141a; }
+.readiness dt { font-size: 12px; font-weight: 700; color: var(--site-red); }
 .readiness dd { font-size: 13px; line-height: 1.75; margin: 0; }
 .readiness .accessNote { font-size: 12px; }
 @media(max-width:1160px) { .readiness { margin-inline: 24px; } }

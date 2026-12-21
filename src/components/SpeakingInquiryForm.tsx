@@ -6,10 +6,9 @@ import { trackFormSubmission } from '@/lib/analytics';
 const INTEREST_OPTIONS = [
   { value: '', label: 'Select one…' },
   { value: 'speaking-event', label: 'Speaking at my event' },
-  { value: 'corporate-workshop', label: 'Bringing me to my company / team' },
+  { value: 'corporate-workshop', label: 'Private team training' },
   { value: 'community-partnership', label: 'Community activation partnership' },
   { value: 'podcast-interview', label: 'Podcast or interview' },
-  { value: 'general-chat', label: 'Just want to chat' },
   { value: 'other', label: 'Other' },
 ];
 
@@ -179,7 +178,7 @@ export default function SpeakingInquiryForm() {
           onChange={(e) => setNote(e.target.value)}
           disabled={submitting}
           className="w-full px-4 py-3 bg-white/5 border border-white/15 rounded-xl text-white placeholder:text-gray-500 focus:border-red-600/60 focus:outline-none focus:ring-2 focus:ring-red-600/30 transition-colors disabled:opacity-50 resize-none"
-          placeholder="Event date, audience, format — whatever helps."
+          placeholder="Date, group size, format and what you want to learn."
         />
       </div>
 

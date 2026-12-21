@@ -39,3 +39,10 @@
   #android-home-lesson .lesson-community { margin: 25px 22px; padding: 25px 0; }
   #android-home-lesson .lesson-community h2 { font-size: 30px; }
 }
+
+#android-home-lesson { --accent: var(--site-red); --paper: var(--site-paper); --ink: var(--site-ink); }
+#android-home-lesson .topbar { background: var(--site-paper); }
+#android-home-lesson .header-download { border-radius: 99px; }
+#android-home-lesson .page h1 { font-family: var(--font-rosario),sans-serif; font-weight: 700; }
+
+#android-home-lesson .intro-copy h1 span { font-family: "Rosario Italic",var(--font-rosario),sans-serif; font-style: italic; font-weight: 600; -webkit-text-stroke: .012em; }

@@ -28,7 +28,7 @@ export default function AnimatedGifsPage() {
     <div className={styles.topline}><Link href="/learn">← All lessons</Link><span>THE CREATIVE WORKBENCH / 01</span></div>
     <header className={styles.hero}>
       <div className={styles.heroTop}>
-        <div><p className={styles.eyebrow}>Learn with Ian / from reference to repeat</p><h1>Make your<br /><em>artwork move.</em></h1></div>
+        <div><p className="paper-tag">Learn with Ian / Animated GIFs</p><h1>Make your<br /><em>artwork move.</em></h1></div>
         <div className={styles.heroNote}><span className={styles.handArrow} aria-hidden="true">↳</span><p>A logo that transforms.<br />A character with a little life.<br /><strong>A loop that still feels like you.</strong></p><a href="#get-the-skill">Give your agent the skill <span aria-hidden="true">↗</span></a></div>
       </div>
       <figure className={styles.heroFilm}>
