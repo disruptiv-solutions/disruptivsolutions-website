@@ -1,13 +1,63 @@
 .intro,.next { display:grid; grid-template-columns:1.12fr 1fr; gap:7%; align-items:center; width:min(90%,1320px); margin:auto; padding-block:clamp(40px,5vw,80px); }
 .intro img { width:100%; aspect-ratio: .95; object-fit:cover; object-position:50% 43%; }
-.intro p:last-of-type,.story p { font-size:clamp(17px,1.35vw,21px); line-height:1.7; margin-top:22px; text-wrap:pretty; }
+.intro p:last-of-type,.story p,.mission p:first-of-type { font-size:clamp(17px,1.35vw,21px); line-height:1.7; margin-top:22px; text-wrap:pretty; }
 section.intro h1 { font-size:clamp(45px,4.75vw,76px); line-height:1.03; margin-block:30px 20px; }
 .intro a { display:inline-flex; padding:16px 24px; background:var(--site-red); color:white; font-size:14px;font-weight:600;text-transform:uppercase; border-radius:99px;margin-top:28px; }
 .intro a:hover { background:var(--site-ink); }
-.story { background:var(--ink-paper);color:var(--site-paper);padding:clamp(44px,5vw,84px) 6%; }
+.story,.mission { --overlap:clamp(32px,4vw,64px); }
+.story { background:var(--ink-paper);color:var(--site-paper);padding:clamp(44px,5vw,84px) 6% calc(clamp(44px,5vw,84px) + var(--overlap)); }
 .story>div { margin:auto;max-width:790px; }
 .story a { text-decoration:underline; text-decoration-color:#ee5159; text-underline-offset:.2em; }
 .story h2,.next h2 { font-size:clamp(38px,4vw,64px); line-height:1.04; }
+
+.mission {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,260px) minmax(0,690px);
+  justify-content:center;
+  align-items:center;
+  gap:6%;
+  width:min(90%,1200px);
+  margin:calc(-1 * var(--overlap)) auto 0;
+  padding:clamp(42px,5vw,74px) min(6%,80px);
+}
+.mission[id] { scroll-margin-top:calc(var(--site-header-height) + 28px); }
+.mission::before {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:var(--sheet);
+  box-shadow:0 3px 6px #341d1014,0 14px 32px #341d1014;
+  transform:rotate(-.8deg);
+}
+.mission img {
+  width:100%;
+  height:auto;
+  filter:drop-shadow(1px 3px 2px #4b271626) drop-shadow(3px 13px 10px #4b27161a);
+}
+.mission h2 { font-size:clamp(36px,3.9vw,58px); line-height:1.06; }
+.possible {
+  display:inline-block;
+  max-width:100%;
+  color:var(--site-red);
+  font:italic 600 1em/1.06 "Rosario Italic",var(--font-rosario),sans-serif;
+  -webkit-text-stroke-width:.012em;
+}
+.philosophy {
+  margin-top:24px;
+  font:700 clamp(22px,2vw,30px)/1.2 var(--font-rosario),sans-serif;
+  letter-spacing:-.015em;
+}
+@media(max-width:1100px){
+  .mission { grid-template-columns:26% minmax(0,1fr); }
+}
+@media(max-width:760px){
+  .mission { width:88%; grid-template-columns:1fr; gap:14px; padding:0 6% 34px; text-align:center; }
+  .mission img { width:clamp(132px,35vw,180px); margin:-24px auto 0; }
+  .mission h2 { font-size:clamp(30px,7.6vw,42px); }
+}
 .next div { border-top:2px solid; }
 .next a { display:flex;justify-content:space-between;gap:12px;font-weight:600;padding:18px 0;border-bottom:1px solid var(--site-line); }
 .next a:hover,.next span { color:#bc1420; }
