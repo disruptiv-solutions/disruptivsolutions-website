@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- seo:start --><title>AI Holiday Ornaments | Ian McDonald AI</title><meta name="description" content="Explore AI Holiday Ornaments in Ian McDonald’s AI Playground and try an interactive holiday experience."><link rel="canonical" href="https://ianmcdonald.ai/play/ornaments"><meta property="og:site_name" content="Ian McDonald AI"><meta property="og:type" content="website"><meta property="og:title" content="AI Holiday Ornaments | Ian McDonald AI"><meta property="og:description" content="Explore AI Holiday Ornaments in Ian McDonald’s AI Playground and try an interactive holiday experience."><meta property="og:url" content="https://ianmcdonald.ai/play/ornaments"><meta property="og:image" content="https://ianmcdonald.ai/share/home.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="I build with AI. I teach what I learn."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="AI Holiday Ornaments | Ian McDonald AI"><meta name="twitter:description" content="Explore AI Holiday Ornaments in Ian McDonald’s AI Playground and try an interactive holiday experience."><meta name="twitter:image" content="https://ianmcdonald.ai/share/home.jpg"><meta name="twitter:image:alt" content="I build with AI. I teach what I learn."><!-- seo:end --><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+
+<meta name="theme-color" content="#091e1c">
+<meta name="referrer" content="no-referrer">
+
+<link rel="stylesheet" href="/calendar-return.css">
+<link rel="stylesheet" href="/ornaments/style.css?v=10">
+<script type="module" src="/ornaments/app.js?v=11"></script>
+<script src="/activity.js" data-app="ornaments"></script>
+<script defer src="/site-analytics.js"></script><script data-preview-robots>if(!['https://ianmcdonald.ai','https://www.ianmcdonald.ai'].includes(location.origin)||new URLSearchParams(location.search).has('analytics_test')){const tag=document.createElement('meta');tag.name='robots';tag.content='noindex, nofollow';document.head.append(tag)}</script></head>
+<body>
+<div class="winter" aria-hidden="true"><div class="snow"></div><div class="grove"></div><img src="/ornaments/crane.webp" width="96" height="96" alt=""></div>
+<header><a href="/play">Ian<br>McDonald <b>AI</b></a>
+<a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
+<span class="calendar-date" aria-hidden="true">12</span><span class="calendar-label">25 Days of AI</span></a></header>
+<main>
+<input id="photo" type="file" accept="image/*" hidden>
+<section id="studio" hidden>
+<div class="intro">
+<h1>A Thousand <br>Ornaments<b>.</b></h1>
+<p id="caption">One photo. One ornament. One shared tree.</p>
+</div>
+<div id="stage">
+<canvas width="800" height="830" tabindex="0" aria-label="Hanging ornament. Drag or use left and right arrow keys to turn." id="piece"></canvas>
+<img id="preview" alt="Your selected photo" hidden>
+</div>
+<div class="controls">
+<p id="tip">↔ &nbsp;Drag to turn</p>
+
+<div hidden id="selected">
+<button class="primary" id="cut">Make my ornament</button>
+<button class="link" id="replace">Change photo</button>
+</div>
+<div id="done" hidden>
+<div id="magicBar" hidden>
+<div id="compare" role="group" aria-label="Ornament style">
+<button id="original" aria-pressed="true">Original</button>
+<button id="enhance" aria-pressed="false" aria-describedby="working"><span aria-hidden="true">✦</span> <span id="editLabel">Enhance</span></button>
+</div>
+<span role="status" id="working">Enhance sends your photo to OpenAI.</span>
+</div>
+<button class="primary" id="hang">Hang on the community tree</button>
+<div class="secondary">
+<button id="share"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8 10.5l7-4M8 13.5l7 4"/></svg><span id="shareLabel">Share ornament</span></button>
+<button id="more" aria-label="More options" aria-haspopup="dialog">•••</button>
+</div>
+</div>
+<div id="visitor" hidden>
+<button id="closeView" aria-label="Close ornament" hidden>×</button>
+<button class="primary" id="mine">Make my own</button>
+<button class="link" id="reshare">Share ornament</button>
+<button class="link" id="remove" hidden>Take mine down</button>
+</div>
+<button class="tree-link" id="browse">See the community tree →</button>
+</div>
+</section>
+<section id="forest" hidden>
+<h1>A Thousand <br>Ornaments<b>.</b></h1>
+<p id="invite">Help us decorate the world’s Christmas tree.</p>
+<p id="goal" hidden></p>
+<p id="tree-tip" role="status"></p>
+
+<div id="tree"></div>
+<div id="loadPoint" hidden><span id="progress" role="status"></span><button id="retry" class="link" hidden>Try again</button></div>
+<div id="dock">
+<div id="celebrate" hidden>
+<button id="shareTree" class="primary">Share my ornament</button>
+<button id="dismiss" aria-label="Dismiss share suggestion">×</button>
+</div>
+<button class="link" id="back" hidden>Back to my ornament</button>
+<button class="primary" id="pick">+ Make an ornament</button>
+</div>
+<button id="treetop" hidden>↑ Treetop</button>
+</section>
+<p role="status" id="status" hidden></p>
+</main>
+<dialog id="options" aria-labelledby="optionsTitle">
+<h2 id="optionsTitle">More options<b>.</b></h2>
+<button id="save">Save image</button>
+<button id="again">Make another</button>
+<button id="disable" hidden>Disable link</button>
+<button class="link" id="closeOptions">Close</button>
+</dialog>
+<dialog id="linkConsent" aria-labelledby="linkTitle">
+<h2 id="linkTitle">Share by link?</h2>
+<p>We’ll send the cutout to OpenAI for a safety check and save it. Anyone with the link can see it. It stays off the public tree until you hang it.</p>
+<button class="primary" id="makeLink">Create link and share</button>
+<button class="link" id="cancelLink">Cancel</button>
+</dialog>
+<dialog id="consent" aria-labelledby="ask">
+<h2 id="ask">Hang it for everyone?</h2>
+<p>Anyone can see and save your ornament. We’ll send the cutout to OpenAI for a safety check before it goes on the tree.</p>
+<p>Only share photos you have permission to post. You can take it down using this browser.</p>
+<button class="primary" id="publish">Hang publicly</button>
+<button class="link" id="cancel">Cancel</button>
+</dialog>
+</body></html>

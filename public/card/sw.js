@@ -1,7 +1,7 @@
-const CACHE = 'ian-mcdonald-card-v3';
+const CACHE = 'ian-mcdonald-card-v2-site-1';
 const ASSETS = [
-  '/card', '/card/index.html', '/card/card.css', '/card/card.js', '/card/config.js',
-  '/card/qr', '/card/qr.html', '/card/qr.css', '/card/qr.js',
+  '/card', '/card/card.css', '/card/card.js', '/card/config.js',
+  '/card/qr', '/card/qr.css', '/card/qr.js',
   '/card/assets/qrcode.js', '/card/assets/icon-192.png', '/card/assets/icon-512.png', '/card/manifest.webmanifest',
   '/card/assets/connection-collage.webp', '/card/assets/ian-portrait.webp', '/card/assets/montserrat.woff2',
   '/card/assets/rosario-italic.woff2', '/card/assets/rosario.woff2', '/card/assets/yellow-paper.webp',

@@ -3,7 +3,7 @@ import {surface} from '/ornaments/studio.js?v=6'
 import {globe} from './render.js?v=8'
 
 const $=id=>document.getElementById(id)
-const canonical=document.querySelector('link[rel=canonical]').href
+const canonical=new URL(location.pathname,location.origin).href
 const id=new URLSearchParams(location.search).get('gift')
 const link=id=>canonical+'?gift='+id
 const magic='/api/ornaments/magic?scene=globe'

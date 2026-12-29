@@ -167,7 +167,7 @@ function download(file){
 }
 $('save').onclick=async()=>download(await (card??=postcard()))
 function ornamentLink(id){
- const url=new URL(document.querySelector('link[rel=canonical]').href)
+ const url=new URL(new URL(location.pathname,location.origin).href)
  url.searchParams.set('ornament',id)
  return url.href
 }

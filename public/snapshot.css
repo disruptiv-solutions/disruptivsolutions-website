@@ -1,0 +1,95 @@
+.ian-brand #possibilities .snap-invite{font-size:1rem;margin:22px 0 0}
+.snap-invite a,.snap-link{font-weight:650;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:.24em;text-decoration-thickness:1.5px}
+.snap-link:hover,.snap-invite a:hover{color:#ae141d}
+.snapshot #assessmentPage{background:var(--ian-paper);font-size:1rem;line-height:1.55}
+.snap-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:6%;align-items:center;max-width:1260px;padding-block:clamp(36px,4.5vw,88px);min-height:calc(100svh - 115px)}
+.snap-intro,.snap-sheet{min-width:0}
+#assessmentPage .tape{font-size:.875rem;background:#c91722;line-height:1.25}
+.ian-brand #assessmentPage h1{font-size:clamp(3.2rem,4.9vw,4.55rem);letter-spacing:-.04em;line-height:1.04;text-wrap:initial}
+#assessmentPage h1 em{display:block;letter-spacing:-.045em}
+#assessmentPage .snap-intro p{margin:24px 0 0;max-width:39ch;font-size:clamp(1.07rem,1.35vw,1.22rem)}
+.snap-flight{width:87%;max-width:410px;position:relative;margin:24px 0 0;height:auto;aspect-ratio:2.7;color:#806c5b}
+.snap-flight svg{width:91%;position:absolute;left:0;bottom:0}
+.snap-flight img{position:absolute;width:34%;height:auto;right:0;top:0;filter:drop-shadow(2px 8px 6px #53341722);transform:rotate(-9deg)}
+.snap-sheet{--pad:clamp(28px,3vw,48px);padding:var(--pad);background:#fffaf4;position:relative;box-shadow:0 16px 38px -12px #54361724,0 2px 5px #50331413;border:1px solid #d8cdbf;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,110% 115%,-10% 115%,-10% 0)}
+.snap-sheet:before{content:'';position:absolute;top:-1px;right:-1px;width:28px;height:28px;background:linear-gradient(45deg,#d8c6b5 0,#eedfd1 50%,transparent 51%);filter:drop-shadow(-2px 3px 2px #50331426)}
+.snap-meter,.snap-actions,.snap-controls,.snap-picks{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.snap-meter{font-size:.9rem;color:var(--ian-graphite)}.snap-meter strong{color:var(--ink)}
+.snap-bars{display:flex;gap:5px;margin:12px 0 26px}
+.snap-bars i{flex:1;height:4px;background:#e4d9cf;border-radius:2px}.snap-bars i.done{background:var(--ian-red)}
+.ian-brand #assessmentPage h2{font-size:clamp(2rem,2.7vw,2.6rem);line-height:1.09;letter-spacing:-.033em;text-wrap:pretty}
+#assessmentPage :is(h1,h2):focus{outline:none}
+#assessmentPage .snap-note{margin:9px 0 21px;color:var(--ian-graphite);font-size:1rem}
+#snapQuiz{display:block}#snapQuiz .snap-option{grid-column:auto}#snapQuiz .snap-option:last-child:nth-child(odd){grid-column:1/-1}#snapEmail label{grid-column:auto}#snapQuiz button:disabled{opacity:1;cursor:default}.snap-options{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.snap-option{display:flex;gap:12px;align-items:center;min-height:62px;cursor:pointer;border:1px solid #c9bdb1;border-radius:9px;padding:11px 15px;font-size:1rem;font-weight:550;line-height:1.28;background:#fffdf9;transition:border-color .16s,background-color .16s}
+.snap-option svg{flex:none;color:#584239}
+.snap-option input{appearance:none;padding:0;width:19px;height:19px;margin:0 0 0 auto;border:1.5px solid #928477;border-radius:50%;flex:none;cursor:pointer;background:white}
+.snap-option input[type=checkbox]{border-radius:4px}
+.snap-option input:checked{background:#cc1822;border-color:#cc1822;box-shadow:inset 0 0 0 4px white}
+.snap-option input[type=checkbox]:checked{background:#cc1822 url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M4 10l4 4 8-9' stroke='white' fill='none' stroke-width='2.5'/%3E%3C/svg%3E");box-shadow:none}
+.snap-option:has(:disabled){cursor:default;background:#f2ece6;color:#645d56}
+.snap-option:hover:not(:has(:disabled)){border-color:var(--ink)}
+.snap-option:has(:checked){background:#fcece7;border-color:#ce1d27;box-shadow:inset 0 0 0 1px #ce1d27}
+.snap-option:has(:checked) svg{color:#b91721}
+.snap-actions{margin-top:24px;font-size:1rem}.snap-actions span,#copyNote{font-size:.88rem;color:var(--ian-graphite)}
+#assessmentPage .btn{font-size:.875rem;min-height:48px;padding:14px 24px;line-height:1.35;background:#ce1723;color:white;white-space:nowrap}
+#assessmentPage .btn:disabled{background:#e2d9ce;color:#5a5049;cursor:default}
+#assessmentPage .btn:not(:disabled):hover{background:var(--ink)}
+#assessmentPage .btn:focus-visible{outline-color:var(--ink)}
+#snapOther{margin-top:18px}
+#snapOther label{display:block;font-size:1rem;font-weight:600}
+#snapOther small{display:block;margin-top:6px;font-size:.875rem;color:var(--ian-graphite)}
+#snapQuiz #snapOtherTask{min-height:74px}
+#snapPlatform,.snap-mail label{display:block;font-size:1rem;font-weight:600;margin-top:14px}
+#snapPlatform select,#snapQuiz textarea,.snap-mail label input{display:block;width:100%;margin:7px 0 0;border:1px solid #9f9186;color:var(--ink);border-radius:7px;background:#fffefd;font:400 1rem/1.5 var(--ian-reading);padding:12px 14px}
+#snapQuiz textarea{resize:vertical;min-height:110px}
+#snapPlatform select{appearance:none;padding-right:42px;background:#fffefd url("data:image/svg+xml,%3Csvg viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 7l7 7 7-7' stroke='%2316181a' fill='none' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 16px center/16px}
+.has-plan .snap-intro{display:none}
+.has-plan .snap-layout{display:block;max-width:840px}
+.ian-brand .has-plan .snap-sheet h2{font-size:clamp(2.5rem,5.3vw,4.3rem)}
+.snap-sheet h3{font-size:clamp(1.62rem,2.5vw,2rem);letter-spacing:-.02em}
+.snap-sheet h3+p{margin-top:10px}
+.snap-picks,.snap-controls{flex-wrap:wrap;justify-content:flex-start}
+.snap-picks{gap:8px;margin-top:24px}
+.snap-picks button{padding:10px 14px;border:1px solid #bca997;font-size:.9rem;border-radius:6px;font-weight:600}
+.snap-picks [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+.snap-work,.snap-mail,.snap-next,.has-plan .snap-actions{border-top:1px solid #d9cfc6;margin-top:26px;padding-top:24px}
+.snap-prompt,.snap-extra{white-space:pre-line;overflow-wrap:anywhere}
+.snap-prompt{padding:20px;margin:18px 0;border-left:3px solid var(--red);background:#f3ebe2;line-height:1.65}
+.snap-check{margin-top:26px}.snap-work>p:not(:first-of-type),.snap-work>a,.snap-mail p:not(:empty),.snap-next a{display:block;margin-top:14px}
+.snap-mail summary{cursor:pointer;font-weight:700}.snap-mail form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.snap-mail button{grid-column:1/-1;justify-self:start}
+.snap-next a{width:fit-content}
+@media(min-width:861px) and (max-width:1120px){
+ .snap-layout{gap:4%;grid-template-columns:40% 56%}.snap-option{padding:11px;gap:8px}.snap-option svg{width:19px}
+ #assessmentPage .snap-sheet{--pad:24px}.ian-brand #assessmentPage h1{font-size:4.65vw}
+}
+@media(min-width:861px) and (max-height:820px){
+ .snap-layout{padding-block:26px}.snap-sheet{padding-block:25px}.snap-option{min-height:54px;padding-block:9px}.snap-bars{margin-bottom:18px}.snap-actions{margin-top:18px}
+}
+@media(max-width:860px){
+ .snap-layout{display:block;max-width:620px;padding-block:32px}
+ .snap-intro{position:relative;margin-bottom:24px}.snap-flight{position:absolute;right:2px;top:-14px;width:19%;aspect-ratio:1;margin:0}.snap-flight img{width:100%}.snap-flight svg{display:none}
+ .ian-brand #assessmentPage h1{font-size:clamp(2.3rem,7.6vw,3.1rem);max-width:96%}
+ 
+ #assessmentPage .snap-intro p{font-size:1rem;margin-top:14px;max-width:50ch}
+ #assessmentPage .tape{margin-bottom:14px;font-size:.8rem}
+ .snap-sheet{--pad:24px}.snap-bars{margin:10px 0 18px}
+}
+@media(max-width:600px){
+ .snap-sheet{--pad:20px}.snap-layout{width:92%}.snap-intro{padding:0 5px}
+ .snap-options{grid-template-columns:minmax(0,1fr);gap:8px}.snap-option{min-height:49px;padding:10px 12px}
+ .snap-actions{margin-top:20px;gap:10px}.snap-actions span{max-width:16ch}
+ #assessmentPage .btn{padding-inline:18px;font-size:.82rem}
+ .snap-mail form{grid-template-columns:1fr}.snap-meter{font-size:.85rem}
+ .ian-brand #assessmentPage h2{font-size:1.85rem}
+ .snap-controls{gap:14px}.snap-picks button{width:100%}
+}
+@media(max-width:380px){.snap-sheet{--pad:17px}.snap-actions{flex-wrap:wrap}.snap-meter{gap:8px}.snap-actions span{max-width:13ch}.snap-flight{width:16%}}
+@media(forced-colors:active){.snap-option input{appearance:auto}}
+
+
+@media(max-width:600px){.snap-sheet{padding-top:28px}.snap-actions{flex-wrap:wrap}}
+@media(min-width:861px) and (max-width:1150px){header #nav{gap:2.25vw}header #nav a[aria-current]:before{left:calc(-1.125vw - 3px)}}
+@media(min-width:861px) and (max-width:1279px){footer .publiclinks{flex:1;justify-content:flex-start;gap:8px 16px}footer .wrap>span,footer .wrap>.textlink{white-space:nowrap}}
+.snap-stage{font-weight:650}

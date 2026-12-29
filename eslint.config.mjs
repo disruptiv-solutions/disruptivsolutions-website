@@ -10,6 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  { ignores: ["public/**", "ian-v2/service.mjs"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
     ignores: [

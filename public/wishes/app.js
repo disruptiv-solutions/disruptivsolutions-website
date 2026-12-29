@@ -379,7 +379,7 @@ function resetShare(){
  shareLabel.textContent='Share'
 }
 async function shareLink(wishId){
- const link=new URL(document.querySelector('link[rel=canonical]').href)
+ const link=new URL(new URL(location.pathname,location.origin).href)
  if(wishId)link.searchParams.set('wish',wishId)
  const payload={title:'A Thousand Wishes',url:link.href}
  // Invoke the native sheet within the tap so the browser retains user activation.

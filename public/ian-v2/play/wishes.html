@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><!-- seo:start --><title>A Thousand Wishes | Ian McDonald AI</title><meta name="description" content="Explore A Thousand Wishes in Ian McDonald’s AI Playground and try an interactive holiday experience."><link rel="canonical" href="https://ianmcdonald.ai/play/wishes"><meta property="og:site_name" content="Ian McDonald AI"><meta property="og:type" content="website"><meta property="og:title" content="A Thousand Wishes | Ian McDonald AI"><meta property="og:description" content="Explore A Thousand Wishes in Ian McDonald’s AI Playground and try an interactive holiday experience."><meta property="og:url" content="https://ianmcdonald.ai/play/wishes"><meta property="og:image" content="https://ianmcdonald.ai/share/home.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="I build with AI. I teach what I learn."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="A Thousand Wishes | Ian McDonald AI"><meta name="twitter:description" content="Explore A Thousand Wishes in Ian McDonald’s AI Playground and try an interactive holiday experience."><meta name="twitter:image" content="https://ianmcdonald.ai/share/home.jpg"><meta name="twitter:image:alt" content="I build with AI. I teach what I learn."><!-- seo:end --><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#121519">
+<link rel="preload" as="font" type="font/woff" href="/wishes/f2.woff" crossorigin>
+<link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css?v=6"><script defer src="/wishes/app.js?v=6"></script>
+<link rel="stylesheet" href="/calendar-return.css">
+
+<script src="/wishes/session.js?v=2"></script>
+<script type="module" src="/wishes/discovery.js"></script>
+<script src="/activity.js" data-app="wishes"></script>
+<script defer src="/site-analytics.js"></script><script data-preview-robots>if(!['https://ianmcdonald.ai','https://www.ianmcdonald.ai'].includes(location.origin)||new URLSearchParams(location.search).has('analytics_test')){const tag=document.createElement('meta');tag.name='robots';tag.content='noindex, nofollow';document.head.append(tag)}</script></head>
+<body data-page="home">
+<script defer src="/wishes/paper-sounds.js"></script>
+<main>
+<section id="home">
+<div class="hero">
+<header class="ocean-header">
+<a class="logo" href="/play" aria-label="Back to Ian’s AI Playground">Ian<br>McDonald <em>AI</em></a>
+<a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
+<span class="calendar-date" aria-hidden="true">11</span>
+<span class="calendar-label">25 Days of AI</span>
+</a>
+</header>
+<h1>A Thousand<br>Wishes<em>.</em></h1>
+<p>Leave a wish for a stranger.<br>Find one for yourself.</p>
+<div id="wish-actions"><button id="make" class="action">Make a wish</button>
+</div>
+<div id="social">
+<button id="share-app" aria-label="Share A Thousand Wishes">
+<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>
+<span>Share</span></button>
+<span id="wish-total" hidden></span>
+</div>
+</div>
+<div id="ocean" aria-label="Explore the wishes">
+<div class="moon" aria-hidden="true"><span class="passing"></span></div><div class="waves"></div>
+<div id="flock"></div>
+<div class="nav"><button id="prev" aria-label="Previous cranes">‹</button><button id="toGallery"><span id="hint" role="status">Tap a crane to open it</span><strong>↑ Swipe up for gallery</strong></button><button id="next" aria-label="More cranes">›</button></div>
+</div>
+</section>
+<section id="gallery" hidden aria-labelledby="galleryTitle">
+<div class="shelf">
+<button id="toOcean">↓ &nbsp; Back to the ocean</button>
+<h2 id="galleryTitle">Opened cranes<em>.</em></h2>
+<p id="galleryStatus" role="status"></p>
+<a class="calendar-return" data-calendar-app href="/calendar" aria-label="Back to calendar">
+<span class="calendar-date" aria-hidden="true">11</span>
+<span class="calendar-label">25 Days of AI</span>
+</a>
+<div id="collection"></div>
+<button id="older" hidden>Show earlier cranes</button>
+</div>
+</section>
+<section id="choose" hidden>
+<div class="step-panel">
+<button class="back" aria-label="Back to the ocean">←</button>
+<h2>Choose your<br>paper<em>.</em></h2>
+<div id="fan"></div>
+<div id="choices"><p id="label" aria-live="polite">Ivory</p><div id="swatches"></div></div></div>
+<button class="action" id="write">Write a wish</button>
+</section>
+<section id="note" hidden>
+<div class="step-panel">
+<button id="return" class="back" aria-label="Back">←</button>
+<div class="eyebrow">A WISH FOR 2027</div>
+<div id="paper">
+<textarea id="words" dir="auto" aria-label="Your wish for a stranger" maxlength="140" placeholder="I hope you…" spellcheck="true"></textarea>
+<div id="message" dir="auto"></div>
+</div>
+</div>
+<div id="compose"><div class="meta"><span>Anonymous · AI checks for kindness</span><span id="counter">0 / 140</span></div>
+
+<button class="action" id="send" disabled>Fold my wish</button>
+<p id="error" role="alert"></p></div>
+<div id="reading" hidden>
+<div class="meta"><span id="info"></span></div>
+<div class="read-actions"><button class="action light" id="close">Fold it back</button><button id="share">Share wish</button></div>
+</div>
+</section>
+<div id="smallSea"><div class="waves"></div><img alt="" src="/wishes/c1.webp"></div>
+<div id="flight" hidden></div>
+<div id="toast" role="status" hidden></div>
+</main></body></html>

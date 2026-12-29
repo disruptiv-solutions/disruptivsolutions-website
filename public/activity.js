@@ -1,7 +1,6 @@
 // Only bounded event names and coarse traffic categories leave the page.
 (() => {
  const standalone = document.currentScript.dataset.app
- const ga = 'G-F7F28TQPBP'
  const path = () => location.pathname.replace(/\/$/,'')
  function channel() {
   const hint = new URLSearchParams(location.search).get('utm_source')?.toLowerCase()
@@ -29,6 +28,7 @@
  let previous
  window.ianActivity = (event, seconds=0) => {
   try {
+   if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||localStorage.getItem('ian.analytics.off')==='1'||new URLSearchParams(location.search).has('analytics_test')||!['https://ianmcdonald.ai','https://www.ianmcdonald.ai'].includes(location.origin))return
    const page = path()
    if (/^\/(admin|api|login|auth)(\/|$)/.test(page)) return
    const app = standalone || ({'/calendar':'calendar','/links':'links','/play':'play'})[page] || 'site'
@@ -39,19 +39,11 @@
    const {id,source,returning,session:visit} = session()
    const data = {app,event,id,source,returning,visit,seconds}
    fetch('/api/activity',{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'application/json'},keepalive:true,referrerPolicy:'no-referrer'}).catch(()=>{})
-   if (standalone && event!=='page_view') window.gtag('event',event,{experience:app,traffic_group:source,...(seconds?{listen_seconds:seconds}:{})})
+   if (standalone && event!=='page_view') window.ianTrack?.(event,{experience:app,...(seconds?{listen_seconds:seconds}:{})})
   } catch {}
  }
  if (standalone==='card') document.addEventListener('click',e=>{if(e.target.closest('#show-qr'))window.ianActivity('card_qr');if(e.target.closest('#save-contact'))window.ianActivity('card_save')})
  if (standalone) {
-  window.dataLayer = window.dataLayer || []
-  window.gtag = function(){window.dataLayer.push(arguments)}
-  window.gtag('js',new Date())
-  window.gtag('config',ga,{page_location:location.origin+(standalone==='card'?'/card':'/play/'+standalone),page_referrer:'',page_title:document.title,allow_google_signals:false,traffic_group:channel()})
-  const tag = document.createElement('script')
-  tag.src='https://www.googletagmanager.com/gtag/js?id='+ga
-  tag.referrerPolicy='no-referrer'
-  document.head.append(tag)
   document.addEventListener('click',e=>{if(e.target.closest('.calendar-return'))window.ianActivity('calendar_return')})
  }
  window.ianActivity('page_view')

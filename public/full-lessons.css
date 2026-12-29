@@ -1,0 +1,86 @@
+#fullLesson{--accent:#ba1420;--rule:#cebdad;--paper:#fffaf4;overflow-wrap:anywhere;font:500 1.03rem/1.65 var(--ian-reading);background:#f0e8df;color:#18191a}
+#fullLesson .wrap{max-width:1240px;padding:34px 0 70px}
+#fullLesson p{font:inherit;letter-spacing:-.018em;margin:0}
+#fullLesson :is(h1,h2):focus{outline:none}
+#fullLesson button{cursor:pointer;text-align:left}
+#fullLesson .btn{background:#c41522;color:#fff;font-size:.86rem;line-height:1.28;min-height:48px;padding:15px 23px;text-align:center}
+#fullLesson .btn:hover,.wCopy:hover{background:#8e0a14}
+#fullLesson .lh-link{font-size:.95rem}
+.wCrumbs,.wTools,.wFoot,.wAfter{display:flex;align-items:center;gap:15px 23px;flex-wrap:wrap}
+.wCrumbs,.wFoot,.wAfter{justify-content:space-between}
+.wHero,.wBody{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:5%}
+.wHero{padding:clamp(37px,5vw,79px) 0 40px;grid-row-gap:32px}
+.wHost,#wSheet>small,.wScore strong{font:750 .82rem/1.5 var(--ian-reading);color:var(--accent);text-transform:uppercase;letter-spacing:.065em}
+#fullLesson h1{font-size:clamp(3.35rem,5.55vw,5.55rem);line-height:.99;letter-spacing:-.045em;margin:14px 0 23px}
+#fullLesson .wHero p{font-size:clamp(1.05rem,1.38vw,1.23rem);line-height:1.55}
+.wHero .wTools{margin-top:26px}
+.wHero figure{margin:0}
+.wHero video{width:100%;aspect-ratio:16/9;display:block;background:#121314;border-radius:6px;box-shadow:0 8px 28px #32180420}
+.wHero figcaption{font-size:.9rem;margin:10px 0}
+#fullLesson details{border-top:1px solid var(--rule);padding:13px 0}
+#fullLesson summary{font-weight:700;cursor:pointer}
+#fullLesson details>*+*{margin-top:14px}
+#fullLesson details p{max-width:85ch}
+#fullLesson button[data-time]{display:block;font-weight:600;color:var(--accent);min-height:36px}
+.wIntro{border-bottom:1px solid var(--rule)}
+.wBody{grid-template-columns:minmax(0,30fr) minmax(0,70fr);align-items:start;margin-top:46px;row-gap:26px}
+#fullLesson nav{display:block;position:sticky;top:104px}
+#fullLesson nav button{border-top:1px solid var(--rule);width:100%;display:flex;align-items:center;gap:16px;font:700 clamp(1.2rem,1.65vw,1.55rem)/1.13 var(--ian-display);padding:15px 12px;letter-spacing:-.02em}
+#fullLesson nav b{font:700 .86rem var(--ian-reading);color:var(--accent)}
+#fullLesson nav button[aria-current],#fullLesson nav button:hover{background:var(--paper);box-shadow:inset 4px 0 var(--accent)}
+#wSheet,.wScore{background:var(--paper);border:1px solid #dbcab8;box-shadow:0 6px 16px #4e270912;padding:clamp(23px,3.2vw,50px);scroll-margin-top:105px;min-width:0}
+.wScore{position:relative;border-top:4px solid var(--accent)}
+.wScore b{font:700 5.8rem/1.1 var(--ian-display);letter-spacing:-.05em}
+.wScore meter{display:block;width:100%;height:23px;margin:6px 0 16px;accent-color:var(--accent)}
+.wScore meter::-webkit-meter-optimum-value{background:var(--accent)}
+.wScore small{display:block;margin-top:12px}
+#wSheet>*+*,#kitEmail>*+*{margin-top:21px}
+#fullLesson h2{font:700 clamp(2.18rem,3.35vw,3.45rem)/1.08 var(--ian-display);letter-spacing:-.04em;margin:7px 0 0}
+#fullLesson h3{font:700 1.85rem/1.1 var(--ian-display)}
+.wField,.wTick,#fullLesson legend{font:650 1rem/1.5 var(--ian-reading);display:block}
+#fullLesson :is(textarea,select,input:not([type=radio],[type=checkbox])){box-sizing:border-box;width:100%;min-width:0;display:block;font:500 1rem/1.45 var(--ian-reading);padding:12px 14px;background:white;border:1px solid #99826e;color:#171717;border-radius:6px;resize:vertical}
+#fullLesson #wSheet .wField :is(input,textarea),#kitEmail .wField input{margin-top:7px}
+.wInputs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.wTick{display:flex;align-items:flex-start;gap:12px;cursor:pointer;font-weight:500}
+.wTick input{width:21px;height:21px;flex:none;margin-top:2px;accent-color:var(--accent)}
+.wPaper,.wSummary{padding:clamp(16px,2vw,28px);background:#f1e8df;border-left:3px solid var(--accent)}
+.wText{white-space:pre-wrap;font-size:1rem;line-height:1.62}
+.wPaper .wTools{margin-top:17px}
+.wCopy{border-radius:60px;background:#171819;color:white;font:650 .95rem var(--ian-reading);padding:13px 22px}
+#fullLesson fieldset{min-width:0;border:0;padding:0 0 18px;border-bottom:1px solid #dacfbf}
+.wScale{display:flex;gap:8px;margin-top:10px}
+.wScale label{position:relative;flex:1;cursor:pointer}
+.wScale input{position:absolute;opacity:0}
+.wScale span{display:block;border:1px solid var(--rule);border-radius:6px;text-align:center;font-weight:650;line-height:44px}
+.wScale input:checked+span{background:var(--accent);color:white}
+.wScale input:focus-visible+span{outline:2px solid #18191a;outline-offset:3px}
+.wReview{display:block}
+#wSheet .wFoot{margin-top:32px;padding-top:23px;border-top:1px solid var(--rule)}
+.wAfter{margin:25px 0 0;font-size:.9rem}
+@media(max-width:880px){
+.wHero,.wBody{grid-template-columns:minmax(0,1fr)}
+#fullLesson nav{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+#fullLesson nav button{font-size:1.08rem;gap:7px;padding:11px 9px}
+#fullLesson nav b{font-size:.75rem}
+#fullLesson h1{font-size:clamp(2.87rem,10vw,4rem)}
+.wBody{margin-top:28px}
+#wSheet{scroll-margin-top:80px}
+}
+@media(max-width:540px){
+#fullLesson .wrap{padding-top:23px}
+#fullLesson .wCrumbs a{font-size:.84rem}
+.wCrumbs,.wTools,.wFoot{gap:13px}
+.wInputs{grid-template-columns:1fr}
+#fullLesson .btn{padding:13px 15px;font-size:.8rem}
+#fullLesson .wHero p,#fullLesson{font-size:1rem}
+#wSheet{padding:23px 16px}
+#fullLesson nav button{font-size:1.01rem}
+#fullLesson #wSheet select{font-size:1rem;padding-inline:6px}
+.wFoot .lh-link{max-width:40%}
+}
+#fullLesson .wInputs label{grid-column:auto}
+#fullLesson :is(input,textarea)::placeholder{color:#75695e;opacity:1}
+#fullLesson #wSheet>*+p,#fullLesson #kitEmail>*+p{margin-top:16px}
+#fullLesson #kitEmail{display:block;color:inherit;background:none;text-align:left}
+#fullLesson #kitEmail button.lh-link{display:inline}
+#fullLesson .wScale label{grid-column:auto}
