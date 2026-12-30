@@ -52,11 +52,13 @@ export default function RootLayout({
     <html lang="en" className="scroll-smooth" style={{ scrollPaddingTop: '65px' }} suppressHydrationWarning>
       <head>
         <Script id="google-analytics" strategy="beforeInteractive">{`
+          if (['ianmcdonald.ai','www.ianmcdonald.ai'].includes(location.hostname)) {
           window.dataLayer = window.dataLayer || [];
           window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
           gtag('set', 'linker', {domains: ['ianmcdonald.ai', 'disruptiv.solutions'], accept_incoming: true});
           gtag('js', new Date());
           gtag('config', '${GA_MEASUREMENT_ID}', new URLSearchParams(window.location.search).has('analytics_test') ? {debug_mode: true} : {});
+          }
         `}</Script>
         <link
           href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap"

@@ -34,3 +34,8 @@ Run `node --test tests/analytics.test.mjs tests/newsletter-signup.test.mjs tests
 For live checks, use a distinct self-addressed test alias and a URL with `utm_source=analytics_verification&utm_medium=qa&utm_campaign=20261019&analytics_test=qa20261019`. The last parameter enables GA debug mode and labels custom events with `test_run_id`; it does not fabricate success. Check one event per successful action, full page URL, confirmation email, and the actual Mailchimp member. Repeat the same newsletter email: no new signup event should fire. Invalid/failed submissions must not fire success events.
 
 Google Calendar is a separate origin. A completed appointment cannot be inferred from the website click. Verify an actual test booking in Calendar and remove that test booking afterward. Counting confirmed appointments in GA4 requires a separate Calendar-to-GA server integration with explicit source matching; do not mark `booking_open` as a conversion or represent it as a completed booking.
+
+## Reporting for Ian's site
+
+Filter every GA4 report to Hostname exactly ianmcdonald.ai or www.ianmcdonald.ai. Keep the shared stream for cross-domain attribution. Earlier data may include preview hosts.
+Count inquiry_started once per form per page load at the first trusted input. The form_location values are contact, speaking, workshops and open (Book Ian). Compare with speaking_inquiry, workshop_inquiry and generate_lead after successful responses. Event counts are directional. Use a user sequence for a conversion rate. Exclude generic form_submit and booking clicks from confirmed leads.

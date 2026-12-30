@@ -45,7 +45,7 @@
    page_referrer:previous||externalSource(),site_version:'v2'}
  }
  const labels=new Set(['home','learn','archive','other','speaking','workshops','open','newsletter','contact','cohort','intake','assessment','class','task','leads','meetings','suppliers','community','event','replay','launchbox','calendar','disruptiv','consulting','header','footer','content','dialog','video','speaker_kit','workbook','download','prompt','plan','lesson','exercise','document','guide','contact_card','demo','project','check_in','game_plan','training','full','series','talk','first','second','theme','both','custom','workshop','any','general','pricing'])
- const events=new Set(('ai_assessment_started ai_assessment_completed ai_snapshot_request newsletter_signup newsletter_existing speaking_inquiry workshop_inquiry generate_lead consulting_request cohort_inquiry free_class_signup booking_open booking_form_open consulting_click speaker_kit_download community_visit lesson_view lesson_step resource_view resource_download prompt_copy supplier_kit_request lesson_video_start').split(' '))
+ const events=new Set(('inquiry_started ai_assessment_started ai_assessment_completed ai_snapshot_request newsletter_signup newsletter_existing speaking_inquiry workshop_inquiry generate_lead consulting_request cohort_inquiry free_class_signup booking_open booking_form_open consulting_click speaker_kit_download community_visit lesson_view lesson_step resource_view resource_download prompt_copy supplier_kit_request lesson_video_start').split(' '))
  function emit(name,detail={}){
   if(!events.has(name)||(!audit&&(blocked||window[optout])))return
   const p=page()
@@ -150,6 +150,15 @@
   window.addEventListener('ian-site-event',e=>{const name=e.detail?.name;if(name==='prompt_copy'||name==='advent_prompt_copy')track('prompt_copy',{resource_type:'prompt'});if(name==='consulting_request')track(name,{form_location:'intake'});if(name==='community_visit'&&(page().startsWith('/resources/classes/')||page()==='/free-class/1'))track(name,{destination:'community'})})
   document.addEventListener('click',click,true)
   document.addEventListener('auxclick',click,true)
+  // One start per form per page load. Never read input values.
+  const started=new WeakSet()
+  document.addEventListener('input',e=>{
+   const form=e.target.form
+   if(!e.isTrusted||!form||started.has(form)||e.target.name==='website')return
+   if(form.id!=='contact-note'&&form.dataset.kind!=='inquiry')return
+   started.add(form)
+   track('inquiry_started',{form_location:form.id==='contact-note'?'contact':form.dataset.source})
+  },true)
   const played=new WeakSet()
   document.addEventListener('play',e=>{
    if(e.target.tagName!=='VIDEO'||played.has(e.target)||e.target.autoplay)return
