@@ -220,6 +220,16 @@ async function submit(req,env,kind){
   if(kind!=='newsletter'&&!name)return fail('Please enter your name.');
   if(kind==='register'&&(!b.day||!b.time))return fail('Please refresh to check the date.');
   if(kind==='inquiry'&&(!Object.hasOwn(labels,b.topic)||!['Speaking','Workshops & training','Book Ian','Contact Ian'].includes(b.form)||(b.form==='Contact Ian')!==(b.topic==='contact')||typeof b.note!=='string'||b.note.length>4000))return fail('Check the session type and keep your message under 4,000 characters.');
+  if(kind==='inquiry'){
+    // Never reject a name by itself.
+    const token=s=>/^[a-zA-Z]{18,}$/.test(s) && (s.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g)||[]).length>=4
+    if(token(name)&&token(b.note.trim()))return fail('Please describe your inquiry in a sentence.')
+    let verdict
+    try{verdict=await env.checkBotId()}catch{
+      return fail('Verification unavailable. Please retry or email ian@ianmcdonald.ai.',503)
+    }
+    if(!verdict?.isHuman || verdict.isBot)return fail('Please refresh to verify your browser or email ian@ianmcdonald.ai.',403)
+  }
   const snapshot=kind==='assessment'?snapshotModel():null;
   const answers=snapshot?.validate(b.answers);
   if(snapshot&&(!answers||b.consent!==true||name.length>60))return fail('Check your answers and name before requesting a copy.');

@@ -1,3 +1,4 @@
+import { checkBotId } from 'botid/server'
 import { after } from 'next/server'
 import service, { allowedSites } from '../../../../../ian-v2/service.mjs'
 import { assets } from '../../../../../ian-v2/platform.mjs'
@@ -21,7 +22,7 @@ async function handle(request, context) {
   const req = new Request(url,{method:request.method,headers,body:request.body,duplex:'half'})
   const background = task => after(async()=>{await task})
   const env = {
-    ASSETS:assets, background,
+    checkBotId, ASSETS:assets, background,
     FIREBASE_SERVICE_ACCOUNT_KEY:process.env.FIREBASE_SERVICE_ACCOUNT_KEY,
     MAILCHIMP_API_KEY:process.env.MAILCHIMP_API_KEY,
     PREF_TOKEN_SECRET:process.env.PREF_TOKEN_SECRET,

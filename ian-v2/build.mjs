@@ -3,6 +3,9 @@ import path from 'node:path'
 import service from './service.mjs'
 import { assets } from './platform.mjs'
 
+// Static pages bypass Next's instrumentation-client entry point.
+fs.copyFileSync(new URL(import.meta.resolve('botid/client/core')), 'public/inquiry-check.js')
+
 const routes=JSON.parse(fs.readFileSync('ian-v2/routes.json','utf8'))
 for (const [route,file] of Object.entries(routes)) {
   const target='public/ian-v2/'+file

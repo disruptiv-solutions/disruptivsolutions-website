@@ -1,5 +1,11 @@
 (() => {
 const $=s=>document.querySelector(s);
+const inquiryReady=document.querySelector('form[data-kind="inquiry"]')
+ ? import('/inquiry-check.js').then(({initBotId})=>{
+    initBotId({protect:[{path:'/api/inquiry',method:'POST'}]});
+    return true;
+   }).catch(()=>false)
+ : null;
 const eventForm=$('#signup');
 let next;
 const direct='https://www.launchbox.space/ianmcdonaldai/e/bVf3mwv8aSCFC4TfyTAS';
@@ -71,6 +77,10 @@ for(const form of document.querySelectorAll('form[data-kind]')){
   setMessage(status,kind==='register'?'Saving your spot…':'Sending…');
   const controls=Array.from(form.querySelectorAll('input,select,textarea'));controls.forEach(el=>el.disabled=true);
   try{
+    if(kind==='inquiry' && !(await inquiryReady)){
+      setMessage(status,'Please refresh to verify your browser or email ian@ianmcdonald.ai.');
+      status.focus();return;
+    }
     const res=await fetch('/api/'+kind,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(38000)});
     const result=await res.json();
     if(!res.ok||result.success!==true){
