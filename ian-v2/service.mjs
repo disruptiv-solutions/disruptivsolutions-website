@@ -223,7 +223,7 @@ async function submit(req,env,kind){
   if(kind==='inquiry'){
     // Never reject a name by itself.
     const token=s=>/^[a-zA-Z]{18,}$/.test(s) && (s.match(/[a-z](?=[A-Z])|[A-Z](?=[a-z])/g)||[]).length>=4
-    if(token(name)&&token(b.note.trim()))return fail('Please describe your inquiry in a sentence.')
+    if(token(name)&&token(b.note.trim().split('\n').at(-1).trim()))return fail('Please describe your inquiry in a sentence.')
     let verdict
     try{verdict=await env.checkBotId()}catch{
       return fail('Verification unavailable. Please retry or email ian@ianmcdonald.ai.',503)
