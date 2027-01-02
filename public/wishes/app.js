@@ -113,8 +113,8 @@ let countRequest=0
 function showTotal(total){
  if(!Number.isSafeInteger(total)||total<0)return
  const goal=document.createElement('span')
- goal.textContent=total.toLocaleString('en-US')+' of 1,000'
- $('wish-total').replaceChildren(goal,' wishes afloat')
+ goal.textContent=total.toLocaleString('en-US')
+ $('wish-total').replaceChildren(goal,total===1?' wish afloat':' wishes afloat')
  $('wish-total').hidden=false
 }
 async function refreshTotal(){
@@ -353,6 +353,7 @@ $('send').onclick=async()=>{
   measure('wish_sent');items.unshift(current);offset=0;draw();words.value=''
   const box=paperBox();page('home');await animate(findCrane(),false,box)
   if(motion())$('wish-total').animate([{transform:'translateY(4px)',opacity:.35},{transform:'none',opacity:.8}],{duration:550,easing:'ease-out'})
+  $('wish-story').hidden=false
   toast('Your wish is afloat.')
   if(inviteOnce()){
    $('social').classList.add('inviting')

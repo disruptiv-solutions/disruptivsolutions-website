@@ -1,0 +1,57 @@
+#wishes{background:#141619 url(/wishes/sky.webp);color:#f5eae0;overflow:hidden;position:relative}
+#wishes .wish-layout{display:grid;grid-template-columns:47% 53%;align-items:center;min-height:clamp(450px,38vw,580px)}
+#wishes .wish-intro{padding:clamp(44px,5vw,82px) 0 36px;z-index:1}
+#wishes .micro{color:#f5eae0;display:flex;align-items:center;gap:12px}
+#wishes .micro:before{content:"";width:34px;height:3px;background:#f43135}
+#wishes h2{margin:20px 0;max-width:15ch;line-height:1.01;color:inherit}
+#wishes h2 em{color:inherit;white-space:nowrap}
+#wishes .wish-intro p{max-width:46ch;font:400 clamp(16px,1.27vw,20px)/1.6 Montserrat,sans-serif}
+#wishes .wish-actions{display:flex;align-items:center;gap:clamp(18px,2.1vw,34px);margin:28px 0 14px;flex-wrap:wrap}
+#wishes .wish-actions a,#wish-reader .wish-options>*{font:700 clamp(16px,1.4vw,21px)/1.2 Rosario,sans-serif;letter-spacing:-.01em}
+#wishes .wish-actions a:first-child,#wish-reader .wish-options a{padding:14px 22px;background:#d91e24;color:white;border-radius:6px}
+#wishes .wish-actions a:hover,#wish-reader .wish-options>*:hover,#making-wishes a:hover{text-decoration:underline;text-underline-offset:4px}
+#wish-count{font:500 14px/1.5 Montserrat,sans-serif;color:#e1d5ca;display:block;min-height:21px}
+#wishes .wish-sea{position:relative;align-self:stretch;margin-right:calc(94.34% - 50vw);isolation:isolate}
+#wishes .wish-moon{position:absolute;width:34%;max-width:280px;bottom:42%;left:35%;aspect-ratio:1;border-radius:50%;background:url(/wishes/p0.webp) center/144%}
+#wishes .wish-water{position:absolute;inset:36% -8% 0 -18%;background:url(/wishes/sea.webp) center top/100% 100% no-repeat;mask-image:linear-gradient(90deg,transparent,#000 28%)}
+#wishes .wish-sea a{position:absolute;filter:drop-shadow(0 7px 5px #04060988);--delay:0s;--period:4s}
+#wishes .wish-sea a:hover img,#wishes .wish-sea a:focus-visible img{translate:0 -12px;animation-play-state:paused}
+#wishes :focus-visible{outline:3px solid #ffbf67;outline-offset:5px}
+#wishes .wish-sea a:nth-of-type(1){width:22%;bottom:22%;left:6%;--delay:-2s}
+#wishes .wish-sea a:nth-of-type(2){width:31%;bottom:10%;left:31%;--period:5.5s}
+#wishes .wish-sea a:nth-of-type(3){width:18%;bottom:32%;left:69%;--delay:-3s}
+#wishes .wish-sea img{width:100%;transition:translate .22s;animation:wish-float var(--period) ease-in-out var(--delay) alternate infinite}
+@keyframes wish-float{from{transform:translateY(4px) rotate(-2deg)}to{transform:translateY(-5px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){#wishes .wish-sea img{animation:none;transition:none}}
+#wishes #making-wishes{background:none;border:0;border-top:1px solid #efe7e04d;padding:0;margin:0 auto;scroll-margin-top:90px}
+#making-wishes summary{display:flex;align-items:center;gap:12px;cursor:pointer;font:600 16px/1.45 Montserrat,sans-serif;list-style:none;padding:22px 0}
+#making-wishes summary::-webkit-details-marker{display:none}
+#making-wishes summary:before{content:"+";font:24px Rosario,sans-serif}
+#making-wishes[open] summary:before{content:"−"}
+#making-wishes>div{max-width:68ch;padding:0 0 42px;font:400 clamp(16px,1.25vw,20px)/1.6 Montserrat,sans-serif}
+#making-wishes p{margin:0 0 16px}
+#making-wishes blockquote{border-left:3px solid #eb3839;margin:0 0 22px;padding:0 18px}
+#making-wishes a{font-weight:700}
+#wish-reader{width:min(94vw,470px);max-height:96dvh;background:transparent;color:#fff;border:0;overflow:auto;padding:0 14px 15px;margin:auto}
+#wish-reader::backdrop{background:#090d13e8}
+#wish-reader .wish-close{display:block;margin:0 0 0 auto;text-align:center;color:white;width:44px;height:44px;font:36px/1 Montserrat,sans-serif}
+#wish-reader .wish-paper{margin:10px auto 22px;width:min(100%,58svh);min-width:min(100%,275px);aspect-ratio:1;transform:rotate(-2deg);background:center/100% 100% no-repeat;container-type:inline-size;display:grid;place-items:center;grid-template:100% / 100%}
+#wish-reader .wish-paper[data-color="1"]{filter:brightness(1.12)}
+#wish-reader .wish-paper p{display:grid;align-content:safe center;height:74%;width:74%;font:600 7.5cqw/1.27 Montserrat,sans-serif;letter-spacing:-.02em;overflow-wrap:anywhere;overflow:auto;color:#120e17}
+#wish-reader .wish-options{display:flex;justify-content:space-evenly;align-items:center;flex-wrap:wrap;gap:8px}
+#wish-reader .wish-options button{color:white;padding:12px 0}
+html:has(#wish-reader[open]){overflow:hidden}
+@media(max-width:800px){
+ #wishes .wish-layout{display:block}
+ #wishes .wish-intro{padding-bottom:0;position:relative}
+ #wishes h2{max-width:20ch;font-size:clamp(35px,8.5vw,54px)}
+ #wishes .wish-sea{height:min(68vw,350px);margin:0 -5.56%}
+ #wishes .wish-water{mask-image:none;inset:30% -10% 0}
+ #wishes .wish-moon{width:min(28%,163px);left:58%;bottom:48%}
+ #wishes .wish-sea a:nth-of-type(2){width:min(31%,172px);left:34%}
+ #wishes .wish-sea a:nth-of-type(1){width:min(22%,130px)}
+ #wishes .wish-sea a:nth-of-type(3){width:min(18%,112px);left:74%}
+ #wishes .wish-actions a:first-child,#wish-reader .wish-options a{padding:13px 14px}
+ #wishes .wish-actions{gap:15px}
+ #making-wishes summary{font-size:15px}
+}

@@ -222,3 +222,6 @@ h1{font-size:min(10vw,11svh);margin:6svh 0 2.5svh}
  #wish-total{display:flex;flex-direction:column;align-items:center;font-variant-numeric:tabular-nums}
  #wish-total[hidden]{display:none}
 }
+
+#wish-story{pointer-events:auto;color:inherit;font-size:clamp(12px,3.3vw,15px);text-underline-offset:4px}
+@media(min-width:750px){#wish-story{order:1}}

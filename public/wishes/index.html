@@ -2,9 +2,9 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A Thousand Wishes · Ian McDonald AI</title>
-<meta name="theme-color" content="#121519"><meta name="description" content="Fold a wish for 2027 into a paper crane. Open a wish from someone else.">
+<meta name="theme-color" content="#121519"><meta name="description" content="Leave a wish for a stranger. Open a paper crane to find one for yourself. Help us set 1,000 wishes afloat, one at a time.">
 <link rel="preload" as="font" type="font/woff" href="/wishes/f2.woff" crossorigin>
-<link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css?v=6"><script defer src="/wishes/app.js?v=6"></script>
+<link rel="icon" href="/wishes/c0.webp"><link rel="stylesheet" href="/wishes/style.css?v=7"><script defer src="/wishes/app.js?v=7"></script>
 <link rel="stylesheet" href="/calendar-return.css">
 <link rel="canonical" href="https://www.ianmcdonald.ai/play/wishes">
 <script src="/wishes/session.js?v=2"></script>
@@ -25,7 +25,7 @@
 </header>
 <h1>A Thousand<br>Wishes<em>.</em></h1>
 <p>Leave a wish for a stranger.<br>Find one for yourself.</p>
-<div id="wish-actions"><button id="make" class="action">Make a wish</button>
+<div id="wish-actions"><a id="wish-story" href="/#making-wishes" hidden>How I built this</a><button id="make" class="action">Make a wish</button>
 </div>
 <div id="social">
 <button id="share-app" aria-label="Share A Thousand Wishes">
@@ -64,7 +64,7 @@
 <section id="note" hidden>
 <div class="step-panel">
 <button id="return" class="back" aria-label="Back">←</button>
-<div class="eyebrow">A WISH FOR 2027</div>
+<div class="eyebrow">A WISH FOR A STRANGER</div>
 <div id="paper">
 <textarea id="words" dir="auto" aria-label="Your wish for a stranger" maxlength="140" placeholder="I hope you…" spellcheck="true"></textarea>
 <div id="message" dir="auto"></div>

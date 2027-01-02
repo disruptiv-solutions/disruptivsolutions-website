@@ -851,6 +851,8 @@ form button:disabled{cursor:wait;opacity:.7}
  body.front #homepage .opening h1{font-size:min(11.1vw,7.1dvh,74px)}
 }
 </style>
+<link rel="stylesheet" href="/wishes/home.css">
+<script defer src="/wishes/home.js"></script>
 <link rel="stylesheet" href="/fold.css">
 <script src="/forms.js" defer></script>
 <script src="/idea-plans.js" defer></script>
@@ -1037,6 +1039,42 @@ form button:disabled{cursor:wait;opacity:.7}
     </figure>
   </div>
  </div>
+</section>
+<section id="wishes" aria-labelledby="wishes-title">
+ <div class="wrap wish-layout">
+  <div class="wish-intro">
+   <span class="micro">A Thousand Wishes</span>
+   <h2 id="wishes-title">It started with a <em>paper crane.</em></h2>
+   <p>I wanted to see if I could use AI to help two strangers feel a little more connected. So I made an ocean of paper cranes. Each one carries a wish someone left for a person they may never meet.</p>
+   <div class="wish-actions">
+    <a href="/play/wishes" data-open-wish>Open a wish</a>
+    <a href="/play/wishes">Leave a wish <span aria-hidden="true">↗</span></a>
+   </div>
+   <small id="wish-count" role="status"></small>
+  </div>
+  <div class="wish-sea">
+   <div class="wish-moon"></div>
+   <div class="wish-water"></div>
+   <a href="/play/wishes" data-open-wish aria-label="Open the first paper crane"><img loading="lazy" src="/wishes/c3.webp" alt=""></a>
+   <a href="/play/wishes" data-open-wish aria-label="Open the middle paper crane"><img loading="lazy" src="/wishes/c1.webp" alt=""></a>
+   <a href="/play/wishes" data-open-wish aria-label="Open the last paper crane"><img loading="lazy" src="/wishes/c2.webp" alt=""></a>
+  </div>
+ </div>
+ <details id="making-wishes" class="wrap">
+  <summary>How I built A Thousand Wishes</summary>
+  <div>
+   <p>I started this at Christmas with a goal of 1,000 wishes by New Year’s Day. We didn’t get there. So I’m leaving the ocean open. There’s no deadline.</p>
+   <p>Each crane is a button. When you tap it, I play 16 pictures of the paper unfolding, then show the words someone wrote. AI checks new wishes for kindness. People write every word.</p>
+   <p><strong>Try making one for someone you know.</strong> Write a note, then give your AI tool this prompt.</p>
+   <blockquote>Build a single web page with a folded paper note. When I tap the note or press Enter, unfold it to reveal my message. Let me fold it back up. Ask me for the words first.</blockquote>
+   <a href="#possibilities">Try your own idea below ↓</a>
+  </div>
+ </details>
+ <dialog id="wish-reader" aria-label="A wish from a stranger">
+  <button type="button" class="wish-close" aria-label="Close wish" autofocus>×</button>
+  <div class="wish-paper"><p dir="auto" aria-live="polite"></p></div>
+  <div class="wish-options"><button type="button">Open another</button><a href="/play/wishes">Leave a wish ↗</a></div>
+ </dialog>
 </section>
 <section id="possibilities" aria-labelledby="tryHeading">
  <div class="fold-wrap wrap">
